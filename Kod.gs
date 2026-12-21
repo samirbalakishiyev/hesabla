@@ -4,6 +4,7 @@
    • qeydiyyatdan 5 gün sonra avtomatik bloklanır
    • müəllim panelində "💳 Ödəniş edib" → 1, 2, 4 və ya 6 ay seçilir; müddət həmin gündən hesablanır
    • bir nömrə maksimum 2 cihazda; 3-cü cihaz üçün müəllim "+1 cihaz" icazəsi verir
+   • ✏️ Müəllim hər sualı redaktə edə bilir (düzəlişlər "Ayarlar" vərəqində)
    • Rəylər ("Oxudum"), Elan lövhəsi, İrəliləyiş (eyni nömrə ilə başqa cihazda nəticələr geri gəlir)
    QURAŞDIRMA: README.md-dəki addımlara baxın.
    ===================================================================== */
@@ -183,6 +184,23 @@ function cfgSheet() {
 function cfgGet() { const v = cfgSheet().getRange('B1').getValue(); try { return v ? JSON.parse(v) : {}; } catch (e) { return {}; } }
 function cfgSet(c) { cfgSheet().getRange('B1').setNumberFormat('@').setValue(JSON.stringify(c)); }
 
+
+/* ---------- ✏️ Sual düzəlişləri (müəllim redaktoru): "Ayarlar" vərəqinin D sütunu ---------- */
+function qxGet() {
+  const s = cfgSheet(), n = +s.getRange('D1').getValue() || 0;
+  if (!n) return {};
+  try { return JSON.parse(s.getRange(2, 4, n, 1).getValues().map(r => String(r[0])).join('')); } catch (e) { return {}; }
+}
+function qxSet(m) {
+  const s = cfgSheet(), txt = JSON.stringify(m), parts = [];
+  for (let i = 0; i < txt.length; i += 45000) parts.push([txt.slice(i, i + 45000)]);
+  if (!parts.length) parts.push(['{}']);
+  const old = +s.getRange('D1').getValue() || 0;
+  if (old > parts.length) s.getRange(2 + parts.length, 4, old - parts.length, 1).clearContent();
+  s.getRange(2, 4, parts.length, 1).setNumberFormat('@').setValues(parts);
+  s.getRange('D1').setValue(parts.length);
+}
+
 /* ---------- ☁️ İrəliləyiş (eyni nömrə ilə başqa cihazda nəticələr geri gəlir) ---------- */
 const PS_NAME = 'İrəliləyiş', PS_CH = 45000, PS_MAXV = 1500000;
 function psSheet_() {
@@ -233,6 +251,7 @@ function psHandle(o) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.a === 'cfg') { const c = cfgGet(); return out({ ok: true, note: c.note || null }); }
+  if (p.a === 'qx') return out({ ok: true, x: qxGet() });
   return out({ ok: true, app: 'HESABLA' });
 }
 function doPost(e) {
@@ -256,6 +275,8 @@ function doPost(e) {
     if (o.a === 'fbs') return out({ ok: true, rows: fbRows() });
     if (o.a === 'fbset') return out(fbSet(o, now));
     if (['pay', 'unpay', 'block', 'tch', 'devp', 'dvreset', 'ren', 'del'].indexOf(o.a) >= 0) return out(setUser(o, now));
+    if (o.a === 'qxset') { const m = qxGet(), id = String(o.id || '').slice(0, 60); if (!id) return out({ ok: false, error: 'id' });
+      if (o.v && typeof o.v === 'object') m[id] = o.v; else delete m[id]; qxSet(m); return out({ ok: true }); }
     if (o.a === 'note') { const c = cfgGet(); c.note = o.note ? { t: String(o.note.t || '').slice(0, 80), x: String(o.note.x || '').slice(0, 1500), at: now } : null; cfgSet(c); return out({ ok: true, note: c.note }); }
     return out({ ok: false, error: 'a' });
   } catch (x) { return out({ ok: false, error: String(x && x.message || x) }); }

@@ -303,7 +303,15 @@ header.home{display:none}
 .okc{color:var(--ok)}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;text-align:center;box-shadow:0 6px 18px rgba(19,40,107,.08)}
 .fact .fn{color:var(--mut);font-weight:700;font-size:13px}.fact .fe{font-size:46px;margin:8px 0}.fact h2{margin:0 0 8px;font-size:20px}.fact p{margin:0;line-height:1.55;font-size:16px}
-.acct{background:none;border:none;color:var(--g);font-weight:800;font-size:14px;padding:6px;text-decoration:underline}</style>
+.acct{background:none;border:none;color:var(--g);font-weight:800;font-size:14px;padding:6px;text-decoration:underline}.qedw{display:flex;justify-content:flex-end;margin-top:12px}.qedit{border-radius:12px;border:1px solid light-dark(#f6d796,#6b5520);background:light-dark(#fff6e3,#3a2e14);color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px}
+#qed{position:fixed;inset:0;z-index:110;background:rgba(10,20,50,.55);overflow:auto;padding:14px}
+.qedb{background:var(--card);color:var(--ink);border-radius:18px;padding:16px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.qedb h2{margin:0;font-size:19px}.qedb label{font-weight:800;font-size:14px;margin-top:6px}.qedh{margin:0;color:var(--mut);font-size:13px}
+.qee{border:2px solid var(--line);border-radius:12px;padding:10px;min-height:42px;line-height:1.5;background:var(--bg)}.qee:focus{outline:none;border-color:var(--g)}
+.qeo{display:flex;align-items:center;gap:8px}.qeo .qee{flex:1;min-height:36px;padding:7px 10px}.qeo input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--ok)}
+.qei{flex:1;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.qeb{display:flex;gap:8px;margin-top:8px}.qeb .btn{flex:1;justify-content:center}.qer{background:none;border:none;color:var(--bad);font-weight:800;padding:8px}
+</style>
 <style>
 .board{position:fixed;inset:0;z-index:50;background:#fbfbf7;display:flex;flex-direction:column;color:#14221a}
 .bq{padding:10px 16px;background:#fff;border-bottom:2px solid #dfe7e0;font-size:15px;display:flex;gap:12px;align-items:flex-start;max-height:32vh;overflow:auto}
@@ -18785,7 +18793,7 @@ function mix(q){if(!q.o)return q;const n=q.o.length,p=[...Array(n).keys()];for(l
 function nq(t){if(t.q!==undefined&&(t.o||t.f))return t;const base={q:MR.fx(t.q),e:MR.fx(t.exp||""),figf:t.fig||null,star:!!t.star};
  if(t.type==="mc")return{...base,o:t.opts.map(MR.fx),a:0};return{...base,f:[{l:"Cavab:",k:"mr",mr:t}]}}
 const figHTML=q=>q.figf?q.figf():q.fig?FIG[q.fig]():"";
-function startQ(o){Q={...o,src:o,qs:o.qs.map(mix),i:0,res:[],ans:[]};REG=[];strokesBy={};syBy={};if(st.v!=="quiz"){hist.push(st);st={v:"quiz"}}views("quiz");renderQ()}
+function startQ(o){Q={...o,src:o,qs:o.qs.map(q=>{const b={...q,__id:q.__id||qHash(q)},r=qxApply(b);return Object.assign(mix(r),{__orig:r,__src:b})}),i:0,res:[],ans:[]};REG=[];strokesBy={};syBy={};if(st.v!=="quiz"){hist.push(st);st={v:"quiz"}}views("quiz");renderQ()}
 function start11(t,k){startQ({title:TOPICS11[t][0]+" · Task "+(k+1),key:"e"+t+"-"+k,qs:BANK["e"+t+"-"+k],nextT:k+1<nT(TOPICS11[t][1])&&BANK["e"+t+"-"+(k+1)]?()=>start11(t,k+1):null})}
 function start9(t,k){startQ({title:TOPICS[t][0]+" · Task "+(k+1),key:t+"-"+k,qs:BANK[t+"-"+k],nextT:k+1<nT(TOPICS[t][1])&&BANK[t+"-"+(k+1)]?()=>start9(t,k+1):null})}
 function startMR(tp,k){startQ({title:(tp.num||tp.id)+" "+tp.name+" · Task "+(k+1),key:mrKey(tp,k),qs:tp.sets[k].map(nq),nextT:k+1<tp.sets.length?()=>startMR(tp,k+1):null})}
@@ -18805,7 +18813,8 @@ function renderQ(){
  }else body=`<div class="opts">${q.o.map((o,j)=>`<button class="op" data-j="${j}"><span class="l">${LT[j]}</span><span>${o}</span></button>`).join("")}</div><div id="fb"></div>`+(done?"":`<div class="qact" id="chk"><button class="btn skip" id="skip">Keç →</button></div>`);
  const pr=Q.res.filter(x=>x!==undefined).length;
  $("#qz").innerHTML=`<div class="qtop"><div class="prog"><i style="width:${pr/Q.qs.length*100}%"></i></div><span class="cnt">${Q.i+1}/${Q.qs.length} · ✓ ${Q.res.filter(x=>x===true).length}</span><button class="fin" id="fin">Bitir</button></div>${qnav()}
- <div class="qc">${q.star?'<span class="star">⭐ Çətin sual</span>':""}<div class="qn">Sual ${Q.i+1}</div><div class="q">${q.q}</div>${fig}${body}</div>`;
+ <div class="qc">${q.star?'<span class="star">⭐ Çətin sual</span>':""}<div class="qn">Sual ${Q.i+1}</div><div class="q">${q.q}</div>${fig}${body}${PK?`<div class="qedw"><button class="qedit" id="qedit">✏️ Redaktə et</button></div>`:""}</div>`;
+ {const qe=$("#qedit");if(qe)qe.onclick=qxEditor}
  if(q.f){q.f.forEach((_,i)=>drawF(i));if(done){hideKB();showOpen(q,Q.ans[Q.i].r,Q.res[Q.i])}else setAF(0)}
  else{hideKB();if(done)showMC(q,Q.ans[Q.i])}
  scrollTo({top:0});
@@ -18921,7 +18930,7 @@ function ping(manual){if(!HREG)return showReg();
  api({a:"ping",tel:HREG.tel,ad:HREG.ad,soyad:HREG.soyad,dev:DEV,dn:devName()}).then(r=>{if(r.ok)onPing(r);else if(r.error==="tel"){HREG=null;lsS("hs-reg",null);showReg()}}).catch(()=>{if(manual)toast("Bağlantı alınmadı")})}
 function accBoot(){
  if(!SHEET_URL){homeExtras();return}
- loadNote();
+ loadNote();qxLoad();
  if(PK&&!HREG){homeExtras();return}
  if(!HREG){if(/[?&]muellim\b/.test(location.search))return teacherOpen(true);return showReg()}
  if(AST&&!PK){if(AST.lim)showLimit();else if(AST.blok)showBlock(AST.ab);else if(AST.end&&AST.end<Date.now()&&AST.kind==="trial")showBlock("avto")}
@@ -19020,6 +19029,39 @@ const ACCV={tp:tpView,fb:fbView,facts:factsView};
 $("#hNz").onclick=()=>go({v:"izah"});$("#hTp").onclick=()=>$(".blist").scrollIntoView({behavior:"smooth",block:"start"});$("#hSn").onclick=()=>toast("Sınaqlar bölməsi tezliklə əlavə olunacaq");
 $("#openFacts").onclick=()=>go({v:"facts"});$("#tS").onclick=e=>{e.stopPropagation();teacherOpen()};
 accBoot();
+
+/* ================== ✏️ SUAL REDAKTORU (yalnız müəllim) ================== */
+let QX=lsG("hs-qx",{});
+const qHash=q=>{const s=String(q.q||"")+"¦"+(q.o?q.o.join("¦"):(q.f||[]).map(f=>f.k==="mr"?(f.mr&&f.mr.a||[]).join(","):f.a||"").join("¦"));let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return"q"+(h>>>0).toString(36)+s.length.toString(36)};
+function qxApply(q){const id=q.__id||qHash(q),x=QX[id];let r={...q,__id:id};
+ if(x){if(x.q!=null)r.q=x.q;if(x.e!=null)r.e=x.e;if(x.o&&r.o&&x.o.length===r.o.length){r.o=x.o.slice();if(x.a!=null)r.a=x.a}
+  if(x.f&&r.f)r.f=r.f.map((f,i)=>x.f[i]==null?f:f.k==="mr"?{...f,mr:{...f.mr,a:[x.f[i]].concat((f.mr.a||[]).slice(1))}}:{...f,a:x.f[i]})}
+ r.__orig=r;return r}
+function qxLoad(){if(!SHEET_URL)return;apiGet("qx").then(r=>{if(r.ok&&r.x){QX=r.x;lsS("hs-qx",QX)}}).catch(()=>{})}
+const qxClean=h=>String(h||"").replace(/<\s*(script|iframe|object|embed|style)[\s\S]*?<\/\s*\1\s*>/gi,"").replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript:/gi,"").replace(/<div><br><\/div>/g,"").trim();
+function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
+ const L="ABCDE";let o=document.createElement("div");o.id="qed";
+ o.innerHTML=`<div class="qedb"><h2>✏️ Sualı redaktə et</h2><p class="qedh">Mətnə toxunub düzəliş edin. Dəyişiklik bütün şagirdlərdə görünəcək.</p>
+  <label>Sual</label><div class="qee" contenteditable="true" id="qeQ">${q.q}</div>
+  ${q.o?`<label>Variantlar (düzgün cavabı ● ilə seçin)</label>${q.o.map((t,j)=>`<div class="qeo"><input type="radio" name="qeA" value="${j}" ${j===q.a?"checked":""} aria-label="${L[j]} düzgündür"><b>${L[j]})</b><div class="qee" contenteditable="true" data-o="${j}">${t}</div></div>`).join("")}`
+   :`<label>Düzgün cavab${q.f.length>1?"lar":""}</label>${q.f.map((f,i)=>`<div class="qeo"><b>${f.l&&f.l!=="Cavab:"?f.l:"Cavab"}</b><input class="qei" data-fa="${i}" value="${esc(f.k==="mr"?(f.mr.a||[])[0]||"":f.a||"")}"></div>`).join("")}<p class="qedh">Kəsri 3/4, onluq kəsri 2,5, kökü sqrt(2) kimi yazın.</p>`}
+  <label>İzah</label><div class="qee" contenteditable="true" id="qeE">${q.e||""}</div>
+  <div class="qeb"><button class="btn p" id="qeS">💾 Yadda saxla</button><button class="btn g" id="qeX">Bağla</button></div>${has?`<button class="qer" id="qeR">↩️ Kitabdakı orijinala qaytar</button>`:""}</div>`;
+ document.body.appendChild(o);document.body.classList.add("locked");
+ const close=()=>{o.remove();document.body.classList.remove("locked")};
+ o.querySelector("#qeX").onclick=close;
+ const put=async v=>{const id=cur.__id;
+  if(SHEET_URL&&PK&&PK!=="demo"){try{const r=await api({a:"qxset",key:PK,id,v:v||null});if(!r.ok)throw new Error(r.error)}catch(e){toast(e.message==="a"?"Google Cədvəldəki Kod.gs-i yeniləyin (yeni versiya)":"Serverə yazılmadı: "+e.message);return}}
+  else toast("Dizayn baxışı: düzəliş yalnız bu cihazda saxlanır");
+  if(v)QX[id]=v;else delete QX[id];lsS("hs-qx",QX);
+  const base=cur.__src||{...q,__id:id},fresh=qxApply(base);
+  Q.qs[Q.i]=Object.assign(mix(fresh),{__orig:fresh,__src:base});Q.res[Q.i]=undefined;Q.ans[Q.i]=undefined;close();renderQ();toast(v?"Sual yeniləndi ✓":"Orijinala qaytarıldı")};
+ o.querySelector("#qeS").onclick=()=>{const v={q:qxClean($("#qeQ").innerHTML),e:qxClean($("#qeE").innerHTML)};
+  if(!v.q){toast("Sualın mətni boş ola bilməz");return}
+  if(q.o){v.o=[...o.querySelectorAll("[data-o]")].map(d=>qxClean(d.innerHTML));const c=o.querySelector("[name=qeA]:checked");v.a=c?+c.value:q.a;if(v.o.some(t=>!t)){toast("Variantlar boş ola bilməz");return}}
+  else{v.f=[...o.querySelectorAll("[data-fa]")].map(i=>i.value.trim());if(v.f.some(t=>!t)){toast("Cavabı yazın");return}}
+  put(v)};
+ const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 // BOARD
 const cv=$("#cv"),cx=cv.getContext("2d");let color="#16182b",strokes=[],strokesBy={},syBy={},drawing=null,sy=0,scr=null;const ptrs=new Map();
