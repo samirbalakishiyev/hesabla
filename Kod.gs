@@ -4,6 +4,7 @@
    • qeydiyyatdan 5 gün sonra avtomatik bloklanır
    • müəllim panelində "💳 Ödəniş edib" → 1, 2, 4 və ya 6 ay seçilir; müddət həmin gündən hesablanır
    • bir nömrə maksimum 2 cihazda; 3-cü cihaz üçün müəllim "+1 cihaz" icazəsi verir
+   • ▶️ YouTube videoları müəllim panelindən əlavə olunur ("Ayarlar" vərəqi, B1)
    • ✏️ Müəllim hər sualı redaktə edə bilir (düzəlişlər "Ayarlar" vərəqində)
    • Rəylər ("Oxudum"), Elan lövhəsi, İrəliləyiş (eyni nömrə ilə başqa cihazda nəticələr geri gəlir)
    QURAŞDIRMA: README.md-dəki addımlara baxın.
@@ -250,7 +251,7 @@ function psHandle(o) {
 /* ---------- giriş nöqtələri ---------- */
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (p.a === 'cfg') { const c = cfgGet(); return out({ ok: true, note: c.note || null }); }
+  if (p.a === 'cfg') { const c = cfgGet(); return out({ ok: true, note: c.note || null, yt: c.yt || [] }); }
   if (p.a === 'qx') return out({ ok: true, x: qxGet() });
   return out({ ok: true, app: 'HESABLA' });
 }
@@ -277,6 +278,9 @@ function doPost(e) {
     if (['pay', 'unpay', 'block', 'tch', 'devp', 'dvreset', 'ren', 'del'].indexOf(o.a) >= 0) return out(setUser(o, now));
     if (o.a === 'qxset') { const m = qxGet(), id = String(o.id || '').slice(0, 60); if (!id) return out({ ok: false, error: 'id' });
       if (o.v && typeof o.v === 'object') m[id] = o.v; else delete m[id]; qxSet(m); return out({ ok: true }); }
+    if (o.a === 'yt') { /* ▶️ YouTube videolar siyahısı */
+      const L = (Array.isArray(o.list) ? o.list : []).slice(0, 300).map(v => ({ id: String(v.id || '').replace(/[^\w-]/g, '').slice(0, 11), t: String(v.t || '').slice(0, 120) })).filter(v => v.id.length === 11);
+      const c = cfgGet(); c.yt = L; cfgSet(c); return out({ ok: true, yt: L }); }
     if (o.a === 'note') { const c = cfgGet(); c.note = o.note ? { t: String(o.note.t || '').slice(0, 80), x: String(o.note.x || '').slice(0, 1500), at: now } : null; cfgSet(c); return out({ ok: true, note: c.note }); }
     return out({ ok: false, error: 'a' });
   } catch (x) { return out({ ok: false, error: String(x && x.message || x) }); }

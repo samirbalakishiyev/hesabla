@@ -312,7 +312,12 @@ header.home{display:none}
 .qeo{display:flex;align-items:center;gap:8px}.qeo .qee{flex:1;min-height:36px;padding:7px 10px}.qeo input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--ok)}
 .qei{flex:1;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 .qeb{display:flex;gap:8px;margin-top:8px}.qeb .btn{flex:1;justify-content:center}.qer{background:none;border:none;color:var(--bad);font-weight:800;padding:8px}
-@media(max-width:380px){.lgt b{font-size:19px}.clg{width:30px;height:30px}.hsub{letter-spacing:1.5px;font-size:9px}.h3 span{font-size:8.5px}.hslog{font-size:12px}}.tpt .rf{margin-left:auto;background:var(--g2)}</style>
+@media(max-width:380px){.lgt b{font-size:19px}.clg{width:30px;height:30px}.hsub{letter-spacing:1.5px;font-size:9px}.h3 span{font-size:8.5px}.hslog{font-size:12px}}.tpt .rf{margin-left:auto;background:var(--g2)}.post{position:relative;background:#fff;border-radius:18px;padding:8px;box-shadow:0 2px 10px rgba(20,40,120,.08);margin:6px 0 10px}.post img{width:100%;display:block;border-radius:12px;cursor:zoom-in}.post .fn{position:absolute;top:14px;right:16px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px}
+.pthumbs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.pthumbs button{border:1px solid #d9e2f7;background:#fff;border-radius:20px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:600;color:#33415c}.pthumbs button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.pzoom{position:fixed;inset:0;z-index:999;background:rgba(10,15,35,.92);overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:16px}.pzoom img{max-width:100%;border-radius:10px}.pzoom button{position:fixed;top:12px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px;font-weight:700}
+.ytl{display:grid;gap:12px;margin:8px 0 14px}.ytc{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(20,40,120,.08)}.ytt{display:block;position:relative;width:100%;border:0;padding:0;background:#000;aspect-ratio:16/9;cursor:pointer}.ytt img{width:100%;height:100%;object-fit:cover;display:block}.ytpl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:44px;border-radius:12px;background:#ff0000;color:#fff;font-size:22px;display:grid;place-items:center}.ytf{aspect-ratio:16/9}.ytf iframe{width:100%;height:100%;border:0;display:block}.ytb{padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}.ytb b{font-size:14.5px}.ytb a{font-size:12.5px;white-space:nowrap;color:var(--g);font-weight:600;text-decoration:none}
+.ytch{width:100%;justify-content:center;background:#ff0000!important;color:#fff!important;text-decoration:none}.ytp{display:flex;gap:10px;align-items:center}.ytp img{width:72px;border-radius:6px}.ytp>div:nth-child(2){flex:1;min-width:0}.ytp small{display:block;color:#7a869f}.ytk{display:flex;gap:6px}.ytk button{border:1px solid #d9e2f7;background:#fff;border-radius:10px;padding:6px 9px;font-size:14px}
+</style>
 <style>
 .board{position:fixed;inset:0;z-index:50;background:#fbfbf7;display:flex;flex-direction:column;color:#14221a}
 .bq{padding:10px 16px;background:#fff;border-bottom:2px solid #dfe7e0;font-size:15px;display:flex;gap:12px;align-items:flex-start;max-height:32vh;overflow:auto}
@@ -367,7 +372,7 @@ header.home{display:none}
       <button class="blk" id="openIz" style="--c:#0e8f8f"><span class="bi">💡</span><span class="bt"><b>Nəzəriyyə</b><small id="bizs">Mövzuların sadə dildə izahı</small></span><span class="chev">›</span></button>
       <button class="blk soon" id="openSin" style="--c:#f2a516"><span class="bi">Σ</span><span class="bt"><b>Sınaqlar</b><small>Bütün mövzulardan qarışıq sınaqlar</small></span><span class="soonb">Tezliklə</span></button>
     </div>
-    <div class="h2t"><button class="tile tdk" id="openFacts"><span class="ti">💡</span><b>Bunu bilirdinizmi?</b><span class="chev">›</span></button><a class="tile tyt" id="openYt" href="https://www.youtube.com/@balakishiyev.s5902" target="_blank" rel="noopener"><span class="ti tiy"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 7.5v9l7-4.5z"/></svg></span><b>YouTube videolar</b><span class="chev">›</span></a></div>
+    <div class="h2t"><button class="tile tdk" id="openFacts"><span class="ti">💡</span><b>Bunu bilirdinizmi?</b><span class="chev">›</span></button><button class="tile tyt" id="openYt"><span class="ti tiy"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 7.5v9l7-4.5z"/></svg></span><b>YouTube videolar</b><span class="chev">›</span></button></div>
     <button class="blk appstile" id="openApps"><span class="bi">🔗</span><span class="bt"><b>Digər tətbiqlərimiz</b><small>Riyaziyyat, İngilis dili, Tarix və daha çox…</small></span><span class="chev">›</span></button>
   </div>
 </main>
@@ -19127,7 +19132,7 @@ function accBoot(){
 
 /* ---------- ana səhifə: status + elan ---------- */
 let NOTE=lsG("hs-note-c",null);
-function loadNote(){apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-note-c",NOTE);homeExtras()}}).catch(()=>{})}
+function loadNote(){apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-note-c",NOTE);if(Array.isArray(r.yt)){YT=r.yt;lsS("hs-yt",YT)}homeExtras()}}).catch(()=>{})}
 function homeExtras(){const h=$("#hnote");if(!h)return;let s="";
  if(NOTE&&NOTE.at&&lsG("hs-note-r",0)!==NOTE.at)s+=`<div class="note"><h3>📢 ${esc(NOTE.t||"Elan")}</h3><p>${esc(NOTE.x||"")}</p><button id="ntR">Oxudum</button></div>`;
  if(SHEET_URL&&AST&&!AST.blok&&!AST.lim&&AST.end&&!PK){const d=daysLeft(AST.end);s+=`<div class="stp ${AST.kind}">${AST.kind==="pay"?`✅ Abunə aktivdir: ${fD(AST.end)}-dək (${d} gün)`:`🎁 Pulsuz istifadə: ${d} gün qalıb`}</div>`}
@@ -19155,7 +19160,7 @@ let TPD={u:null,f:null,flt:"all",q:"",payFor:"",delFor:""};
 function tpLoad(what){if(PK==="demo"){TPD.u=HDEMO.u;TPD.f=HDEMO.f;return Promise.resolve()}
  const ps=[];if(what!=="f")ps.push(api({a:"users",key:PK}).then(r=>{if(r.error==="key"){PK="";lsS("hs-pk","");throw new Error("key")}if(r.ok)TPD.u=r.rows}));
  if(what!=="u")ps.push(api({a:"fbs",key:PK}).then(r=>{if(r.ok)TPD.f=r.rows}));
- if(what!=="u"&&what!=="f")ps.push(apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-note-c",NOTE)}}));
+ if(what!=="u"&&what!=="f")ps.push(apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-note-c",NOTE);if(Array.isArray(r.yt)){YT=r.yt;lsS("hs-yt",YT)}}}));
  return Promise.all(ps)}
 function uStat(u){const n=Date.now();if(u.tch)return["tch","Müəllim"];if(u.end&&u.end>n&&!u.blok)return["pay",`Abunə: ${fD(u.end)}-dək · ${daysLeft(u.end)} gün`];
  if(u.blok)return["blk","Bloklanıb · "+(u.ab==="avto"?"sınaq bitib":u.ab==="müddət"?"abunə bitib":"əl ilə")];const e=u.qeyd+TRIAL*864e5;return e>n?["trl",`Sınaq: ${daysLeft(e)} gün qalıb`]:["blk","Bloklanıb · sınaq bitib"]}
@@ -19163,7 +19168,7 @@ async function tpAct(o,msg){if(PK==="demo"){toast("Dizayn baxışı: GitHub vers
  try{const r=await api(Object.assign({key:PK},o));if(!r.ok)throw new Error(r.error);if(msg)toast(msg);await tpLoad(st.tab==="f"?"f":"u");render()}catch(e){toast("Alınmadı: "+e.message)}}
 function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Dizayn baxışı":"HESABLA");
  const nNew=(TPD.f||[]).filter(f=>f.st!=="Oxundu").length;
- const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button><button id="tpRf" class="rf">🔄 Yenilə</button></nav>`;
+ const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button><button data-t="y" class="${tab==="y"?"on":""}">▶️ Videolar</button><button id="tpRf" class="rf">🔄 Yenilə</button></nav>`;
  if(TPD.u===null||TPD.f===null){app.innerHTML=`<h1>Müəllim paneli</h1>${tabs}<p class="lead">Yüklənir…</p>`;tpLoad().then(render).catch(e=>{if(e.message==="key"){toast("Yenidən daxil olun");go({v:"home"})}else app.innerHTML+=`<p class="accerr">Bağlantı alınmadı.</p>`});bindT();return}
  let body="";
  if(tab==="u"){const U=TPD.u.slice().sort((a,b)=>b.son-a.son),cnt={all:U.length,trl:0,pay:0,blk:0};U.forEach(u=>{const k=uStat(u)[0];if(cnt[k]!==undefined)cnt[k]++});
@@ -19178,6 +19183,8 @@ function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Diz
  if(tab==="f"){const F=TPD.f.slice().sort((a,b)=>(a.st==="Oxundu")-(b.st==="Oxundu")||b.at-a.at);
   body=F.map(f=>`<div class="tpf ${f.st==="Oxundu"?"rd":""}"><div class="tpn"><b>${esc(f.ad)} ${esc(f.soyad)}</b><small>${fDT(f.at)} · +994 ${fmtTel(f.tel)}</small></div><p>${esc(f.x)}</p>
    <div class="tpb">${f.st==="Oxundu"?`<span class="pill2 upay">✓ Oxundu</span>`:`<button data-rd="${esc(f.id)}">✓ Oxudum</button>`}<button data-fd="${esc(f.id)}">🗑 Sil</button></div></div>`).join("")||`<p class="lead">Hələ rəy yoxdur.</p>`}
+ if(tab==="y"){body=`<div class="tpe"><label>YouTube linki<input id="yU" placeholder="https://youtu.be/... və ya https://www.youtube.com/watch?v=..."></label><label>Başlıq<input id="yT" maxlength="120" placeholder="Məs: Xətti funksiya — izah"></label><button class="btn p" id="yA">▶️ Videonu əlavə et</button></div>
+  <h2 class="sec">Əlavə olunmuş videolar (${YT.length})</h2>${YT.length?YT.map((v,i)=>`<div class="tpu ytp"><img src="https://i.ytimg.com/vi/${v.id}/default.jpg" alt=""><div><b>${i+1}. ${esc(v.t||"Video")}</b><small>${v.id}</small></div><div class="ytk">${i?`<button data-yu="${i}" title="Yuxarı">↑</button>`:""}<button data-yd="${i}" title="Sil">🗑</button></div></div>`).join(""):`<p class="lead">Hələ video yoxdur. Əlavə etdiyiniz videolar ana səhifədəki «YouTube videolar» bölməsində görünəcək.</p>`}`}
  if(tab==="n"){body=`<div class="tpe"><label>Başlıq<input id="nT" maxlength="80" placeholder="Məs: Yeni mövzular əlavə olundu"></label><label>Mətn<textarea id="nX" rows="5" maxlength="1500" placeholder="Elanın mətni…"></textarea></label><button class="btn p" id="nP">📢 Elanı yerləşdir</button></div>
   <h2 class="sec">Hazırkı elan</h2>${NOTE&&NOTE.at?`<div class="note"><h3>📢 ${esc(NOTE.t||"Elan")}</h3><p>${esc(NOTE.x||"")}</p><small>${fDT(NOTE.at)}</small></div><button class="btn g" id="nD">Elanı sil</button>`:`<p class="lead">Elan yoxdur.</p>`}
   <h2 class="sec">Tətbiqin linki</h2><div class="tpl"><input readonly value="${APP_LINK}" id="lnk"><button id="lnkC">Kopyala</button></div>
@@ -19191,6 +19198,9 @@ function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Diz
  on("[data-dp]",b=>tpAct({a:"devp",tel:b.dataset.dp},"Əlavə cihaz icazəsi verildi"));on("[data-dr]",b=>tpAct({a:"dvreset",tel:b.dataset.dr},"Cihazlar sıfırlandı"));
  on("[data-del]",b=>{TPD.delFor=b.dataset.del;TPD.payFor="";render()});on("[data-del2]",b=>{TPD.delFor="";tpAct({a:"del",tel:b.dataset.del2},"Silindi")});
  on("[data-rd]",b=>tpAct({a:"fbset",id:b.dataset.rd,st:"Oxundu"}));on("[data-fd]",b=>tpAct({a:"fbset",id:b.dataset.fd,del:true},"Silindi"));
+ const ySave=async(L,msg)=>{if(PK==="demo"){YT=L;lsS("hs-yt",YT);render();toast("Dizayn baxışı: yalnız bu cihazda");return}try{const r=await api({a:"yt",key:PK,list:L});if(!r.ok)throw new Error(r.error);YT=r.yt||L;lsS("hs-yt",YT);toast(msg);render()}catch(e){toast("Alınmadı: "+(e.message||""))}};
+ const yA=$("#yA");if(yA)yA.onclick=()=>{const id=ytId($("#yU").value),t=$("#yT").value.trim();if(!id){toast("YouTube linki düzgün deyil");return}if(YT.some(v=>v.id===id)){toast("Bu video artıq var");return}ySave([{id,t:t||"Video"}].concat(YT),"Video əlavə olundu ✓")};
+ on("[data-yd]",b=>{const i=+b.dataset.yd;ySave(YT.filter((_,k)=>k!==i),"Silindi")});on("[data-yu]",b=>{const i=+b.dataset.yu,L=YT.slice();[L[i-1],L[i]]=[L[i],L[i-1]];ySave(L,"Sıra dəyişdi")});
  const nP=$("#nP");if(nP)nP.onclick=async()=>{const t=$("#nT").value.trim(),x=$("#nX").value.trim();if(!x){toast("Elanın mətnini yazın");return}if(PK==="demo"){NOTE={t,x,at:Date.now()};homeExtras();render();toast("Dizayn baxışı: elan yalnız bu cihazda göstərilir");return}
   try{const r=await api({a:"note",key:PK,note:{t,x}});if(!r.ok)throw 0;NOTE=r.note;lsS("hs-note-c",NOTE);homeExtras();toast("Elan yerləşdirildi");render()}catch(e){toast("Alınmadı")}};
  const nD=$("#nD");if(nD)nD.onclick=async()=>{if(PK==="demo"){NOTE=null;homeExtras();render();return}try{await api({a:"note",key:PK,note:null});NOTE=null;lsS("hs-note-c",null);homeExtras();render()}catch(e){toast("Alınmadı")}};
@@ -19210,13 +19220,34 @@ function fbView(){head("Təklif və rəylər","Fikriniz bizim üçün vacibdir")
  if(HREG)api({a:"fbmine",tel:HREG.tel}).then(r=>{if(!r.ok)return;FBM=r.rows;lsS("hs-fb",FBM);const l=$("#fbL");if(l)l.innerHTML=list()}).catch(()=>{})}
 
 /* ---------- 💡 Bunu bilirdinizmi? ---------- */
-function factsView(){head("Bunu bilirdinizmi?",FACTS.length+" maraqlı fakt");let k=lsG("hs-fact",0)%FACTS.length;
- const draw=()=>{app.innerHTML=`<h1>Bunu bilirdinizmi?</h1><p class="lead">Riyaziyyat haqqında maraqlı faktlar.</p><div class="fact"><span class="fn">${k+1} / ${FACTS.length}</span><div class="fe">${FACTS[k][0]}</div><h2>${FACTS[k][1]}</h2><p>${FACTS[k][2]}</p></div><div class="qact"><button class="btn g" id="fP">‹ Əvvəlki</button><button class="btn p" id="fN">Növbəti ›</button></div>`;
+const POSTERS=[["Sıfır (0) necə yaranıb?","facts/01.jpg"],["Sonsuzluğun sonu varmı?","facts/02.jpg"],["Arılar niyə altıbucaqlı yuva qururlar?","facts/03.jpg"],["9 rəqəminin sirri","facts/04.jpg"],["Təbiətdə Fibonaççi ədədləri","facts/05.jpg"],["Pi (π) ədədinin dünyası","facts/06.jpg"]];
+function factsView(){head("Bunu bilirdinizmi?",POSTERS.length+" poster · "+FACTS.length+" fakt");let k=lsG("hs-fact",0)%FACTS.length,p=lsG("hs-post",0)%POSTERS.length;
+ const draw=()=>{app.innerHTML=`<h1>Bunu bilirdinizmi?</h1><p class="lead">Riyaziyyat haqqında maraqlı məlumatlar.</p>
+ <div class="post"><span class="fn">${p+1} / ${POSTERS.length}</span><img src="${POSTERS[p][1]}" alt="${esc(POSTERS[p][0])}" id="pImg"></div>
+ <div class="qact"><button class="btn g" id="pP">‹ Əvvəlki</button><button class="btn p" id="pN">Növbəti ›</button></div>
+ <div class="pthumbs">${POSTERS.map((x,i)=>`<button data-pi="${i}" class="${i===p?"on":""}">${i+1}. ${esc(x[0])}</button>`).join("")}</div>
+ <h2 class="sec">Qısa faktlar</h2>
+ <div class="fact"><span class="fn">${k+1} / ${FACTS.length}</span><div class="fe">${FACTS[k][0]}</div><h2>${FACTS[k][1]}</h2><p>${FACTS[k][2]}</p></div><div class="qact"><button class="btn g" id="fP">‹ Əvvəlki</button><button class="btn p" id="fN">Növbəti ›</button></div>`;
+  const P=i=>{p=(i+POSTERS.length)%POSTERS.length;lsS("hs-post",p);draw();window.scrollTo(0,0)};
+  $("#pP").onclick=()=>P(p-1);$("#pN").onclick=()=>P(p+1);app.querySelectorAll("[data-pi]").forEach(b=>b.onclick=()=>P(+b.dataset.pi));
+  $("#pImg").onclick=()=>{const o=document.createElement("div");o.className="pzoom";o.innerHTML=`<img src="${POSTERS[p][1]}"><button>✕</button>`;o.onclick=()=>o.remove();document.body.appendChild(o)};
   $("#fP").onclick=()=>{k=(k+FACTS.length-1)%FACTS.length;lsS("hs-fact",k);draw()};$("#fN").onclick=()=>{k=(k+1)%FACTS.length;lsS("hs-fact",k);draw()}};draw()}
-const ACCV={tp:tpView,fb:fbView,facts:factsView};
+
+/* ---------- ▶️ YouTube videolar (müəllim paneldən əlavə edir) ---------- */
+const YT_CH="https://www.youtube.com/@balakishiyev.s5902";
+let YT=lsG("hs-yt",[]);
+const ytId=u=>{u=String(u||"").trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")};
+function ytLoad(){return apiGet("cfg").then(r=>{if(r.ok){YT=Array.isArray(r.yt)?r.yt:[];lsS("hs-yt",YT)}})}
+function ytView(){head("YouTube videolar",YT.length?YT.length+" video":"");let play=st.play||"";
+ const draw=()=>{app.innerHTML=`<h1>YouTube videolar</h1><p class="lead">Müəllimin hazırladığı dərs videoları.</p>
+ ${YT.length?`<div class="ytl">${YT.map((v,i)=>`<div class="ytc">${play===v.id?`<div class="ytf"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<button class="ytt" data-yp="${v.id}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span class="ytpl">▶</span></button>`}<div class="ytb"><b>${i+1}. ${esc(v.t||"Video")}</b><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube-da aç ↗</a></div></div>`).join("")}</div>`:`<p class="lead">Hələ video əlavə olunmayıb.</p>`}
+ <a class="btn p ytch" href="${YT_CH}" target="_blank" rel="noopener">📺 YouTube kanalına keç</a>`;
+  app.querySelectorAll("[data-yp]").forEach(b=>b.onclick=()=>{play=b.dataset.yp;draw()})};
+ draw();if(SHEET_URL)ytLoad().then(()=>{if(st.v==="yt"){head("YouTube videolar",YT.length?YT.length+" video":"");draw()}}).catch(()=>{})}
+const ACCV={tp:tpView,fb:fbView,facts:factsView,yt:ytView};
 
 $("#hNz").onclick=()=>go({v:"izah"});$("#hTp").onclick=()=>$(".blist").scrollIntoView({behavior:"smooth",block:"start"});$("#hSn").onclick=()=>toast("Sınaqlar bölməsi tezliklə əlavə olunacaq");
-$("#appLink").onclick=()=>{const u=APP_LINK,ok=()=>toast("Link kopyalandı ✓"),fb=()=>{const t=document.createElement("textarea");t.value=u;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){toast(u)}t.remove()};try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}};$("#openFacts").onclick=()=>go({v:"facts"});$("#tS").onclick=e=>{e.stopPropagation();teacherOpen()};
+$("#appLink").onclick=()=>{const u=APP_LINK,ok=()=>toast("Link kopyalandı ✓"),fb=()=>{const t=document.createElement("textarea");t.value=u;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){toast(u)}t.remove()};try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}};$("#openYt").onclick=()=>go({v:"yt"});$("#openFacts").onclick=()=>go({v:"facts"});$("#tS").onclick=e=>{e.stopPropagation();teacherOpen()};
 accBoot();
 
 /* ================== ✏️ SUAL REDAKTORU (yalnız müəllim) ================== */
