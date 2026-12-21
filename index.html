@@ -312,7 +312,7 @@ header.home{display:none}
 .qeo{display:flex;align-items:center;gap:8px}.qeo .qee{flex:1;min-height:36px;padding:7px 10px}.qeo input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--ok)}
 .qei{flex:1;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 .qeb{display:flex;gap:8px;margin-top:8px}.qeb .btn{flex:1;justify-content:center}.qer{background:none;border:none;color:var(--bad);font-weight:800;padding:8px}
-@media(max-width:380px){.lgt b{font-size:19px}.clg{width:30px;height:30px}.hsub{letter-spacing:1.5px;font-size:9px}.h3 span{font-size:8.5px}.hslog{font-size:12px}}</style>
+@media(max-width:380px){.lgt b{font-size:19px}.clg{width:30px;height:30px}.hsub{letter-spacing:1.5px;font-size:9px}.h3 span{font-size:8.5px}.hslog{font-size:12px}}.tpt .rf{margin-left:auto;background:var(--g2)}</style>
 <style>
 .board{position:fixed;inset:0;z-index:50;background:#fbfbf7;display:flex;flex-direction:column;color:#14221a}
 .bq{padding:10px 16px;background:#fff;border-bottom:2px solid #dfe7e0;font-size:15px;display:flex;gap:12px;align-items:flex-start;max-height:32vh;overflow:auto}
@@ -18956,7 +18956,7 @@ function hsSync(){if(!SHEET_URL||!HREG||!syOn)return;clearTimeout(syT);syT=setTi
 
 /* ---------- müəllim girişi (S hərfi) ---------- */
 function teacherOpen(fromReg){
- if(PK)return go({v:"tp",tab:"u"});
+ if(PK){TPD.u=TPD.f=null;return go({v:"tp",tab:"u"})}
  if(!SHEET_URL){PK="demo";return go({v:"tp",tab:"u"})}
  const o=ov(`<div class="acci">🔐</div><h2>Müəllim paneli</h2><label>Şifrə<input id="tpP" type="password" autocomplete="current-password"></label><p class="accerr" id="tpE"></p><button class="btn p" id="tpB">Daxil ol</button><button class="btn g" id="tpX">${fromReg?"‹ Geri":"Bağla"}</button>`);
  o.querySelector("#tpX").onclick=()=>{if(fromReg||!HREG)return showReg();ovHide();if(AST&&AST.blok&&!PK)showBlock(AST.ab)};
@@ -18976,7 +18976,7 @@ async function tpAct(o,msg){if(PK==="demo"){toast("Dizayn baxışı: GitHub vers
  try{const r=await api(Object.assign({key:PK},o));if(!r.ok)throw new Error(r.error);if(msg)toast(msg);await tpLoad(st.tab==="f"?"f":"u");render()}catch(e){toast("Alınmadı: "+e.message)}}
 function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Dizayn baxışı":"HESABLA");
  const nNew=(TPD.f||[]).filter(f=>f.st!=="Oxundu").length;
- const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button></nav>`;
+ const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button><button id="tpRf" class="rf">🔄 Yenilə</button></nav>`;
  if(TPD.u===null||TPD.f===null){app.innerHTML=`<h1>Müəllim paneli</h1>${tabs}<p class="lead">Yüklənir…</p>`;tpLoad().then(render).catch(e=>{if(e.message==="key"){toast("Yenidən daxil olun");go({v:"home"})}else app.innerHTML+=`<p class="accerr">Bağlantı alınmadı.</p>`});bindT();return}
  let body="";
  if(tab==="u"){const U=TPD.u.slice().sort((a,b)=>b.son-a.son),cnt={all:U.length,trl:0,pay:0,blk:0};U.forEach(u=>{const k=uStat(u)[0];if(cnt[k]!==undefined)cnt[k]++});
@@ -19009,7 +19009,7 @@ function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Diz
  const nD=$("#nD");if(nD)nD.onclick=async()=>{if(PK==="demo"){NOTE=null;homeExtras();render();return}try{await api({a:"note",key:PK,note:null});NOTE=null;lsS("hs-note-c",null);homeExtras();render()}catch(e){toast("Alınmadı")}};
  const lc=$("#lnkC");if(lc)lc.onclick=()=>{const i=$("#lnk");i.select();try{navigator.clipboard.writeText(i.value).then(()=>toast("Link kopyalandı"))}catch(e){document.execCommand("copy");toast("Link kopyalandı")}};
  const tO=$("#tpO");if(tO)tO.onclick=()=>{PK="";lsS("hs-pk","");TPD.u=TPD.f=null;go({v:"home"});if(SHEET_URL)accBoot()}}
-function bindT(){app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;TPD.payFor=TPD.delFor="";render()})}
+function bindT(){app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;TPD.payFor=TPD.delFor="";render()});const rf=$("#tpRf");if(rf)rf.onclick=()=>{rf.disabled=true;rf.textContent="⏳ Yenilənir…";tpLoad().then(()=>{render();toast("Yeniləndi ✓")}).catch(()=>{toast("Bağlantı alınmadı");render()})}}
 
 /* ---------- ✍️ Təklif və rəylər (şagird) ---------- */
 let FBM=lsG("hs-fb",[]);
