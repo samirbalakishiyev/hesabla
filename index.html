@@ -18894,8 +18894,8 @@ function showReg(err){
   <label>Ad<input id="rgA" maxlength="40" autocomplete="given-name"></label><label>Soyad<input id="rgS" maxlength="40" autocomplete="family-name"></label>
   <label>Telefon (WhatsApp)<span class="telw"><span>+994</span><input id="rgT" inputmode="numeric" maxlength="13" placeholder="55 123 45 67"></span></label>
   <p class="accerr" id="rgE">${err||""}</p><button class="btn p" id="rgB">Qeydiyyatdan keç</button>
-  <p class="accs">İlk ${TRIAL} gün pulsuzdur.</p><button class="acct" id="rgM">👨‍🏫 Müəllim kimi daxil ol</button>`);
- o.querySelector("#rgM").onclick=()=>teacherOpen(true);
+  <p class="accs">İlk ${TRIAL} gün pulsuzdur.</p>`);
+ {const lg=o.querySelector(".acclg .clg");if(lg)lg.onclick=()=>teacherOpen(true)}
  o.querySelector("#rgB").onclick=()=>{const ad=$("#rgA").value.trim(),so=$("#rgS").value.trim(),tel=$("#rgT").value.replace(/\D/g,"").replace(/^994/,"").replace(/^0/,"");
   if(ad.length<2||so.length<2){$("#rgE").textContent="Ad və soyadı yazın.";return}
   if(!/^[1-9]\d{8}$/.test(tel)){$("#rgE").textContent="Telefon nömrəsini düzgün yazın: məs. 55 123 45 67";return}
@@ -18923,7 +18923,7 @@ function accBoot(){
  if(!SHEET_URL){homeExtras();return}
  loadNote();
  if(PK&&!HREG){homeExtras();return}
- if(!HREG)return showReg();
+ if(!HREG){if(/[?&]muellim\b/.test(location.search))return teacherOpen(true);return showReg()}
  if(AST&&!PK){if(AST.lim)showLimit();else if(AST.blok)showBlock(AST.ab);else if(AST.end&&AST.end<Date.now()&&AST.kind==="trial")showBlock("avto")}
  ping()}
 
