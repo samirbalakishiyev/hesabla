@@ -20552,7 +20552,7 @@ const ACCV={tp:tpView,fb:fbView,facts:factsView,yt:ytView};
 
 $("#hNz").onclick=()=>go({v:"izah"});$("#hTp").onclick=()=>$(".blist").scrollIntoView({behavior:"smooth",block:"start"});$("#hSn").onclick=()=>toast("Sınaqlar bölməsi tezliklə əlavə olunacaq");
 $("#appLink").onclick=()=>{const u=APP_LINK,ok=()=>toast("Link kopyalandı ✓"),fb=()=>{const t=document.createElement("textarea");t.value=u;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){toast(u)}t.remove()};try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}};$("#openYt").onclick=()=>go({v:"yt"});$("#openAnim").onclick=()=>go({v:"anim"});$("#openFacts").onclick=()=>go({v:"facts"});$("#tS").onclick=e=>{e.stopPropagation();teacherOpen()};
-accBoot();
+/* accBoot() — skriptin sonunda çağırılır (TDZ xətası olmasın) */
 
 /* ================== ✏️ SUAL REDAKTORU (yalnız müəllim) ================== */
 let QX=lsG("hs-qx",{});
@@ -20588,14 +20588,14 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222092025";
+const HVER="20261222092435";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(f){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
   VPEND=v;verGo(f)}).catch(()=>{})}
 let VPEND="",LACT=Date.now();
 ["pointerdown","keydown","touchstart"].forEach(e=>document.addEventListener(e,()=>{LACT=Date.now()},true));
-function verGo(f){if(!VPEND)return;if(st.v==="quiz"||document.querySelector("#board:not(.hidden)"))return;if(st.v!=="home")return;if(!f&&Date.now()-LACT<6e4)return;let t={};try{t=JSON.parse(localStorage.getItem("hs-vtry")||"{}")}catch(e){}if(t.v===VPEND&&Date.now()-t.at<6e5)return;try{localStorage.setItem("hs-vtry",JSON.stringify({v:VPEND,at:Date.now()}))}catch(e){}location.replace(verURL(VPEND))}
+function verGo(f){if(!VPEND)return;try{if(new URLSearchParams(location.search).get("v")===VPEND||sessionStorage.getItem("hs-vt")===VPEND)return}catch(e){}if(st.v==="quiz"||document.querySelector("#board:not(.hidden)"))return;if(st.v!=="home")return;if(!f&&Date.now()-LACT<6e4)return;let t={};try{t=JSON.parse(localStorage.getItem("hs-vtry")||"{}")}catch(e){}if(t.v===VPEND&&Date.now()-t.at<6e5)return;try{localStorage.setItem("hs-vtry",JSON.stringify({v:VPEND,at:Date.now()}))}catch(e){}try{sessionStorage.setItem("hs-vt",VPEND)}catch(e){}location.replace(verURL(VPEND))}
 let TN=null,TNS=lsG("hs-tns",null)||{u:Date.now(),f:0};
 function tnCalc(){if(!TPD.u||!TPD.f)return;TN={u:TPD.u.filter(u=>u.qeyd>TNS.u&&!u.tch).length,f:TPD.f.filter(f=>f.st!=="Oxundu").length,n:TPD.u.length}}
 function tnCard(){if(!PK||PK==="demo"||!TN)return"";
@@ -20890,6 +20890,7 @@ $("#gfb").onclick=()=>{const s=$("#gfx").value.trim().replace(/^y\s*=\s*/i,"");i
  if(!G)G=geoBy[Q.i]||(geoBy[Q.i]=gNew());gSave();if(!G.grid)G.grid=true;G.O.push({id:gid(),t:"fn",f,s:s.replace(/\^2/g,"²").replace(/\^3/g,"³").replace(/\*/g,"·").replace(/-/g,"−").replace(/\./g,",")});$("#gfx").value="";geoUI();redraw()};
 $("#gfx").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#gfb").click()}});
 
+accBoot();
 render();
 }
 
