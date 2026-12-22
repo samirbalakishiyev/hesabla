@@ -24444,7 +24444,7 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222201833";
+const HVER="20261222202634";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(f){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
@@ -24590,11 +24590,236 @@ const AN_PER={id:"perimetr",t:"Perimetr",g:"Həndəsə",f:"P = 2(a + b)",
  res:P=>`P = 2(${P.a} + ${P.b}) = <b>${2*(P.a+P.b)}</b><br><small>S = ${P.a} · ${P.b} = ${P.a*P.b}</small>`,
  tog:{k:"s",on:"Fiqur",off:"Açılış"}};
 function anN(x){return String(Math.round(x*100)/100).replace(".",",")}
-const ANIMS=[AN_RECT,AN_PER,AN_CIRCLE,AN_CYL];
-const AN_PLAN=[["Çevrənin uzunluğu","C = 2πr"],["Kubun həcmi","V = a³"],["Kub və paralelepipedin səthi","S = 2(ab + bc + ac)"],["Silindrin həcmi","V = πr²h"],["Konusun yan səthi","S = πrl"],["Konusun həcmi","V = ⅓πr²h"],["Kürənin səthi və həcmi","S = 4πr²"],["Pifaqor teoremi","c² = a² + b²"],["Üçbucağın bucaqlarının cəmi","180°"],["Trapesin sahəsi","S = (a + b)h/2"],["Vahid çevrə və sinusoid","y = sin x"]];
+/* ---------- 🎬 əlavə animasiyalar (v3) ---------- */
+function anPoly(c,pts,fill,stroke,lw,al){c.save();if(al!=null)c.globalAlpha=al;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw||1;c.lineJoin="round";c.stroke()}c.restore()}
+function anLine(c,x1,y1,x2,y2,col,lw,dash){c.save();c.strokeStyle=col;c.lineWidth=lw;c.lineCap="round";if(dash)c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.restore()}
+function anDot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=col;c.fill()}
+const anCl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const anSeg=(p,a,b)=>anCl((p-a)/(b-a),0,1);
+/* izometrik proyeksiya */
+function anIso(ox,oy,s){const cs=Math.cos(Math.PI/6)*s,sn=Math.sin(Math.PI/6)*s;return (x,y,z)=>[ox+(x-y)*cs,oy+(x+y)*sn-z*s]}
+function anCube(c,P,x,y,z,col,u,al){const T=[P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)],R=[P(x+1,y,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x+1,y,z+1)],L=[P(x,y+1,z),P(x+1,y+1,z),P(x+1,y+1,z+1),P(x,y+1,z+1)];
+ const k=.45*u;anPoly(c,L,col[1],AN_C.cream,k,al);anPoly(c,R,col[2],AN_C.cream,k,al);anPoly(c,T,col[0],AN_C.cream,k,al)}
+const AN_CC=[AN_C.teal2,AN_C.tealD,AN_C.teal];
+function anCubes(c,P,n,m,l,cnt,u,lift){const L=[];for(let z=0;z<l;z++)for(let y=0;y<m;y++)for(let x=0;x<n;x++)L.push([x,y,z]);
+ const sh=L.slice(0,cnt);sh.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[2]-b[2]);
+ sh.forEach(([x,y,z])=>{const dz=lift?lift(z):0;anCube(c,P,x,y,z+dz,AN_CC,u)})}
+function anBox(c,P,a,b,h,u,hi,al){const f={top:[P(0,0,h),P(a,0,h),P(a,b,h),P(0,b,h)],rx:[P(a,0,0),P(a,b,0),P(a,b,h),P(a,0,h)],ry:[P(0,b,0),P(a,b,0),P(a,b,h),P(0,b,h)]};
+ const col=k=>hi===k?AN_C.gold:k==="top"?AN_C.teal2:k==="rx"?AN_C.tealD:AN_C.teal;
+ ["ry","rx","top"].forEach(k=>anPoly(c,f[k],col(k),AN_C.cream,.6*u,al));return f}
+
+/* ---- 1. Çevrənin uzunluğu ---- */
+function anRoll(c,u,s,o){const{R,x0,y}=o,L=2*Math.PI*R,cx=x0+L*s,cy=y-R,ang=s*2*Math.PI;
+ anLine(c,x0-4*u,y,x0+L+6*u,y,AN_C.mut,.4*u);anLine(c,x0,y,cx,y,AN_C.gold,1.2*u);
+ c.beginPath();c.arc(cx,cy,R,0,7);c.fillStyle=AN_C.teal;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.7*u;c.stroke();
+ const px=cx-R*Math.sin(ang),py=cy+R*Math.cos(ang);anLine(c,cx,cy,px,py,AN_C.cream,.4*u);anDot(c,px,py,1.4*u,AN_C.red)}
+const AN_CIRCL={id:"cevre",t:"Çevrənin uzunluğu",g:"Həndəsə",f:"C = 2πr",
+ scenes:[
+ {d:5.4,cap:"Radiusu r, diametri d = 2r olan çevrə",draw(c,p,W,H,u){const cx=50*u,cy=40*u,r=20*u;c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+2*Math.PI*anE(anSeg(p,0,.55)));c.strokeStyle=AN_C.cream;c.lineWidth=.9*u;c.stroke();
+   if(p>.55){anLine(c,cx,cy,cx+r,cy,AN_C.gold,.6*u,[2*u,1.4*u]);anT(c,"r",cx+r/2,cy-3.5*u,5.5*u,AN_C.gold);anDot(c,cx,cy,u,AN_C.gold)}
+   if(p>.75){anLine(c,cx-r,cy+9*u,cx+r,cy+9*u,AN_C.teal2,.6*u);anT(c,"d = 2r",cx,cy+13*u,4.6*u,AN_C.teal2)}}},
+ {d:7.2,cap:"Çevrəni düz xətt üzrə bir dəfə diyirlədək",draw(c,p,W,H,u){anRoll(c,u,anE(p),{R:7.6*u,x0:26*u,y:44*u})}},
+ {d:7.5,cy:66,cap:"Qət edilən yol çevrənin uzunluğudur. Ona diametri neçə dəfə sığır?",card:p=>p>.75?`C ≈ 3,14 · d = <b>π · d</b>`:null,draw(c,p,W,H,u){const R=7.6*u,x0=26*u,y=44*u,L=2*Math.PI*R,d=2*R;anRoll(c,u,1,{R,x0,y});
+   const k=anSeg(p,.05,.7)*Math.PI;for(let i=0;i<4;i++){const a=i*d,b=Math.min(k*d,(i+1)*d);if(b<=a)break;anLine(c,x0+a,y+5*u,x0+b,y+5*u,i%2?AN_C.teal2:AN_C.cream,1.4*u);if(b-a>d*.6)anT(c,i<3?"d":"",x0+(a+b)/2,y+9.5*u,4.4*u,AN_C.cream)}
+   if(p>.7)anT(c,"0,14d",x0+3*d+.07*d+4*u,y+9.5*u,3.6*u,AN_C.mut);anBrace(c,x0,y-2*R-4*u,x0+L,y-2*R-4*u,"C",u,-1)}},
+ {d:7,cy:62,cap:"Diametr d = 2r olduğundan",card:p=>p>.3?`C = πd = <b>2πr</b><br><small>π ≈ 3,14</small>`:null,draw(c,p,W,H,u){const cx=50*u,cy=34*u,r=17*u;c.beginPath();c.arc(cx,cy,r,0,7);c.strokeStyle=AN_C.gold;c.lineWidth=1.1*u;c.stroke();anLine(c,cx-r,cy,cx+r,cy,AN_C.teal2,.6*u);anT(c,"d",cx,cy-3.5*u,5*u,AN_C.teal2)}},
+ {d:8.1,cy:66,cap:"Misal: radius 5 sm-dir",card:p=>p<.45?`C = 2π · 5`:`C = 2π · 5 = <b>10π</b> ≈ 31,4 sm`,draw(c,p,W,H,u){const cx=50*u,cy=36*u,r=18*u;c.beginPath();c.arc(cx,cy,r,0,7);c.strokeStyle=AN_C.gold;c.lineWidth=1.1*u;c.stroke();anLine(c,cx,cy,cx+r,cy,AN_C.cream,.5*u);anT(c,"5 sm",cx+r/2,cy-3.5*u,4.6*u,AN_C.cream)}},
+ {d:6.6,cy:57,tc:AN_C.red,cap:"Diqqət! Çevrənin uzunluğu ilə dairənin sahəsini qarışdırmayın",card:()=>`<i class="anred">DİQQƏT</i>C = 2πr — uzunluq (sm)<br><small>S = πr² — sahə (sm²)</small>`,draw(c,p,W,H,u){const cx=50*u,cy=30*u,r=14*u;c.beginPath();c.arc(cx,cy,r,0,7);c.fillStyle=AN_C.teal;c.fill();c.strokeStyle=AN_C.gold;c.lineWidth=1.2*u;c.stroke()}}],
+ sl:[{k:"r",t:"Radius r",min:1,max:6,st:.5,v:3}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const R=P.r*1.9*u;c.save();c.translate(0,10*u);anRoll(c,u,P.s,{R,x0:50*u-Math.PI*R,y:60*u});if(P.s>.98)anBrace(c,50*u-Math.PI*R,60*u+4*u,50*u+Math.PI*R,60*u+4*u,"2π·"+anN(P.r),u,1);c.restore()},
+ res:P=>`C = 2π · ${anN(P.r)} = <b>${anN(2*P.r)}π</b> ≈ ${anN(Math.round(2*Math.PI*P.r*100)/100)}`,
+ tog:{k:"s",on:"Çevrə",off:"Diyirlət"}};
+
+/* ---- 2. Kubun həcmi ---- */
+const AN_CUBEV={id:"kubv",t:"Kubun həcmi",g:"Həndəsə",f:"V = a³",
+ scenes:[
+ {d:5.4,cap:"Tili a olan kub",draw(c,p,W,H,u){const P=anIso(50*u,36*u,9*u);anBox(c,P,3,3,3,u,null,anSeg(p,0,.5));if(p>.5){const a=P(3,0,0),b=P(3,3,0),d=P(0,3,0);anT(c,"a",(a[0]+b[0])/2+4*u,(a[1]+b[1])/2+3*u,5.5*u,AN_C.gold);anT(c,"a",(b[0]+d[0])/2-4*u,(b[1]+d[1])/2+3*u,5.5*u,AN_C.gold);const t=P(3,0,3);anT(c,"a",a[0]+4*u,(a[1]+t[1])/2,5.5*u,AN_C.gold)}}},
+ {d:7.5,cy:76,cap:"Alt qatı 1 × 1 × 1 ölçülü vahid kublarla dolduraq",card:p=>p>.75?`1 qat: 3 · 3 = <b>9</b> kub`:null,draw(c,p,W,H,u){const P=anIso(50*u,36*u,9*u);anCubes(c,P,3,3,1,Math.floor(9.99*anSeg(p,0,.75)),u)}},
+ {d:8.4,cy:76,cap:"Belə qatlardan 3 dənə üst-üstə qoyaq",card:p=>p>.8?`9 · 3 = <b>27</b> vahid kub`:null,draw(c,p,W,H,u){const P=anIso(50*u,36*u,9*u),k=anSeg(p,0,.8)*2,n=9+Math.floor(k)*9+(k%1>0?9:0);anCubes(c,P,3,3,3,Math.min(27,n),u,z=>Math.max(0,z-k)*1.6)}},
+ {d:7,cy:76,cap:"Həcm = uzunluq · en · hündürlük",card:p=>p>.3?`V = a · a · a = <b>a³</b><br><small>3³ = 27</small>`:null,draw(c,p,W,H,u){const P=anIso(50*u,36*u,9*u);anCubes(c,P,3,3,3,27,u)}},
+ {d:8,cy:76,cap:"Misal: kubun tili 4 sm-dir",card:p=>p<.45?`V = 4³`:`V = 4 · 4 · 4 = <b>64 sm³</b>`,draw(c,p,W,H,u){const P=anIso(50*u,34*u,7*u);anCubes(c,P,4,4,4,64,u)}},
+ {d:6.6,cy:60,tc:AN_C.red,cap:"Diqqət! Həcm kub vahidlərlə ölçülür",card:()=>`<i class="anred">DİQQƏT</i>sm³, dm³, m³<br><small>1 dm³ = 1000 sm³ = 1 litr</small>`,draw(c,p,W,H,u){const P=anIso(50*u,26*u,11*u);anCube(c,P,0,0,0,AN_CC,u)}}],
+ sl:[{k:"a",t:"Til a",min:1,max:6,st:1,v:3}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const s=Math.min(9*u,40*u/P.a),Pr=anIso(50*u,44*u,s);anCubes(c,Pr,P.a,P.a,P.a,P.a*P.a*P.a,u)},
+ res:P=>`V = ${P.a}³ = ${P.a} · ${P.a} · ${P.a} = <b>${P.a**3}</b>`};
+
+/* ---- 3. Paralelepipedin səthi ---- */
+function anNet(c,u,a,b,h,g,x0,y0,al){const R=(x,y,w,hh,col)=>{anPoly(c,[[x,y],[x+w,y],[x+w,y+hh],[x,y+hh]],col,AN_C.cream,.5*u,al)};
+ const A=a*g,B=b*g,Hh=h*g;R(x0,y0,A,Hh,AN_C.teal);R(x0,y0+Hh,A,B,AN_C.teal2);R(x0,y0+Hh+B,A,Hh,AN_C.teal);R(x0,y0+2*Hh+B,A,B,AN_C.teal2);R(x0-Hh,y0+Hh,Hh,B,AN_C.tealD);R(x0+A,y0+Hh,Hh,B,AN_C.tealD);
+ c.save();c.globalAlpha=al??1;anT(c,"ab",x0+A/2,y0+Hh+B/2,4.4*u,AN_C.cream);anT(c,"ab",x0+A/2,y0+2*Hh+1.5*B,4.4*u,AN_C.cream);anT(c,"ac",x0+A/2,y0+Hh/2,4.4*u,AN_C.cream);anT(c,"ac",x0+A/2,y0+1.5*Hh+B,4.4*u,AN_C.cream);anT(c,"bc",x0-Hh/2,y0+Hh+B/2,4*u,AN_C.cream);anT(c,"bc",x0+A+Hh/2,y0+Hh+B/2,4*u,AN_C.cream);c.restore()}
+const AN_BOXS={id:"kubs",t:"Kub və paralelepipedin səthi",g:"Həndəsə",f:"S = 2(ab + bc + ac)",
+ scenes:[
+ {d:5.7,cap:"Ölçüləri a, b, c olan düzbucaqlı paralelepiped",draw(c,p,W,H,u){const P=anIso(46*u,38*u,6.5*u);anBox(c,P,5,3,4,u,null,anSeg(p,0,.5));if(p>.5){const q=P(5,0,0),r=P(5,3,0),s=P(0,3,0),t=P(5,0,4);anT(c,"a",(s[0]+r[0])/2-3*u,(s[1]+r[1])/2+4*u,5.5*u,AN_C.gold);anT(c,"b",(q[0]+r[0])/2+4*u,(q[1]+r[1])/2+3*u,5.5*u,AN_C.gold);anT(c,"c",q[0]+4*u,(q[1]+t[1])/2,5.5*u,AN_C.gold)}}},
+ {d:6,cy:76,cap:"Üst və alt üzlər: hər birinin sahəsi a · b",card:p=>p>.4?`2 · <b>ab</b>`:null,draw(c,p,W,H,u){const P=anIso(46*u,38*u,6.5*u);anBox(c,P,5,3,4,u,Math.sin(p*14)>-.3?"top":null)}},
+ {d:6,cy:76,cap:"Ön və arxa üzlər: a · c",card:p=>p>.4?`2ab + 2 · <b>ac</b>`:null,draw(c,p,W,H,u){const P=anIso(46*u,38*u,6.5*u);anBox(c,P,5,3,4,u,Math.sin(p*14)>-.3?"ry":null)}},
+ {d:6,cy:76,cap:"Yan üzlər: b · c",card:p=>p>.4?`2ab + 2ac + 2 · <b>bc</b>`:null,draw(c,p,W,H,u){const P=anIso(46*u,38*u,6.5*u);anBox(c,P,5,3,4,u,Math.sin(p*14)>-.3?"rx":null)}},
+ {d:8.1,cy:84,cap:"Paralelepipedin açılışı — 6 düzbucaqlı",card:p=>p>.4?`S = <b>2(ab + bc + ac)</b>`:null,draw(c,p,W,H,u){anNet(c,u,5,3,2,4.4*u,39*u,12*u,anSeg(p,0,.4))}},
+ {d:8.1,cy:76,cap:"Misal: a = 4, b = 3, c = 2",card:p=>p<.45?`S = 2(4·3 + 3·2 + 4·2)`:`S = 2(12 + 6 + 8) = <b>52</b>`,draw(c,p,W,H,u){const P=anIso(46*u,38*u,8*u);anBox(c,P,4,3,2,u)}},
+ {d:7.2,cy:76,cap:"Kubun 6 üzü bərabər kvadratdır",card:p=>p>.3?`S = <b>6a²</b><br><small>a = 3 ⇒ S = 54</small>`:null,draw(c,p,W,H,u){const P=anIso(50*u,36*u,9*u);anBox(c,P,3,3,3,u)}}],
+ sl:[{k:"a",t:"a",min:1,max:6,st:1,v:4},{k:"b",t:"b",min:1,max:6,st:1,v:3},{k:"c",t:"c",min:1,max:6,st:1,v:2}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");if(P.s>.5){const g=Math.min(80*u/(P.a+2*P.c),82*u/(2*P.b+2*P.c));anNet(c,u,P.a,P.b,P.c,g,50*u-P.a*g/2,16*u)}else{const s=Math.min(6.5*u,30*u/Math.max(P.a,P.b,P.c)),Pr=anIso(48*u,40*u,s);anBox(c,Pr,P.a,P.b,P.c,u)}},
+ res:P=>`S = 2(${P.a}·${P.b} + ${P.b}·${P.c} + ${P.a}·${P.c}) = <b>${2*(P.a*P.b+P.b*P.c+P.a*P.c)}</b>${P.a===P.b&&P.b===P.c?`<br><small>Kub: 6 · ${P.a}² = ${6*P.a*P.a}</small>`:""}`,
+ tog:{k:"s",on:"Fiqur",off:"Açılış"}};
+
+/* ---- 4. Silindrin həcmi ---- */
+function anCylO(c,u,o){const{cx,ty,h,r,ry,lev,al}=o,by=ty+h;c.save();c.globalAlpha=al??1;
+ c.beginPath();c.ellipse(cx,by,r,ry,0,0,Math.PI);c.lineTo(cx-r,ty);c.ellipse(cx,ty,r,ry,0,Math.PI,2*Math.PI);c.closePath();c.fillStyle="rgba(63,162,141,.18)";c.fill();
+ if(lev>0){const wy=by-h*lev;c.beginPath();c.ellipse(cx,by,r,ry,0,0,Math.PI);c.lineTo(cx-r,wy);c.ellipse(cx,wy,r,ry,0,Math.PI,2*Math.PI);c.closePath();c.fillStyle="rgba(90,170,230,.75)";c.fill();c.beginPath();c.ellipse(cx,wy,r,ry,0,0,7);c.fillStyle="rgba(150,205,245,.9)";c.fill()}
+ c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.beginPath();c.ellipse(cx,ty,r,ry,0,0,7);c.stroke();c.beginPath();c.ellipse(cx,by,r,ry,0,0,Math.PI);c.stroke();c.save();c.setLineDash([1.2*u,1.2*u]);c.beginPath();c.ellipse(cx,by,r,ry,0,Math.PI,2*Math.PI);c.stroke();c.restore();
+ anLine(c,cx-r,ty,cx-r,by,AN_C.cream,.6*u);anLine(c,cx+r,ty,cx+r,by,AN_C.cream,.6*u);c.restore()}
+const AN_CYLV={id:"silv",t:"Silindrin həcmi",g:"Həndəsə",f:"V = πr²h",
+ scenes:[
+ {d:6,cy:74,cap:"Silindrin oturacağı radiusu r olan dairədir",card:p=>p>.45?`S<sub>otur</sub> = <b>πr²</b>`:null,draw(c,p,W,H,u){const cx=50*u,y=58*u,r=22*u,ry=7*u;c.save();c.globalAlpha=anSeg(p,0,.4);c.beginPath();c.ellipse(cx,y,r,ry,0,0,7);c.fillStyle=AN_C.teal2;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();c.restore();if(p>.4){anLine(c,cx,y,cx+r,y,AN_C.gold,.6*u,[2*u,1.4*u]);anT(c,"r",cx+r/2,y-3*u,5*u,AN_C.gold)}}},
+ {d:8.4,cap:"Oturacağı hündürlük boyu yuxarı qaldıraq — dairələr üst-üstə yığılır",draw(c,p,W,H,u){const k=anE(p),h=Math.max(.5*u,40*k*u);anCyl(c,u,{cx:50*u,ty:60*u-h,h,r:22*u,ry:7*u,s:0});
+   for(let i=1;i<8;i++){const y=60*u-i*5*u;if(y<60*u-h)break;c.save();c.strokeStyle="rgba(244,233,201,.35)";c.lineWidth=.35*u;c.beginPath();c.ellipse(50*u,y,22*u,7*u,0,0,Math.PI);c.stroke();c.restore()}
+   if(p>.85)anBrace(c,76*u,20*u,76*u,60*u,"h",u,-1)}},
+ {d:7.5,cy:76,cap:"Həcm = oturacağın sahəsi · hündürlük",card:p=>p>.3?`V = S<sub>otur</sub> · h = <b>πr²h</b>`:null,draw(c,p,W,H,u){anCyl(c,u,{cx:50*u,ty:20*u,h:40*u,r:22*u,ry:7*u,s:0});anBrace(c,76*u,20*u,76*u,60*u,"h",u,-1)}},
+ {d:8.4,cy:76,cap:"Misal: r = 3, h = 4",card:p=>p<.45?`V = π · 3² · 4`:`V = π · 9 · 4 = <b>36π</b> ≈ 113`,draw(c,p,W,H,u){anCyl(c,u,{cx:50*u,ty:22*u,h:30*u,r:20*u,ry:6*u,s:0});anT(c,"r = 3",50*u,62*u,4.6*u,AN_C.gold);anT(c,"h = 4",80*u,37*u,4.6*u,AN_C.gold)}},
+ {d:6.6,cy:62,tc:AN_C.red,cap:"Diqqət! Diametr verilibsə, əvvəl radiusu tapın",card:()=>`<i class="anred">DİQQƏT</i>d = 6 ⇒ r = 3<br><small>V = π · 3² · h</small>`,draw(c,p,W,H,u){anCyl(c,u,{cx:50*u,ty:24*u,h:26*u,r:18*u,ry:5.6*u,s:0});anLine(c,32*u,24*u,68*u,24*u,AN_C.red,.7*u);anT(c,"d",50*u,20*u,5*u,AN_C.red)}}],
+ sl:[{k:"r",t:"Radius r",min:1,max:6,st:.5,v:3},{k:"h",t:"Hündürlük h",min:1,max:10,st:.5,v:4}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const r=Math.min(P.r*4*u,26*u),h=Math.min(P.h*5*u,52*u);anCyl(c,u,{cx:50*u,ty:76*u-h,h,r,ry:r*.3,s:0})},
+ res:P=>`V = π · ${anN(P.r)}² · ${anN(P.h)} = <b>${anN(P.r*P.r*P.h)}π</b> ≈ ${anN(Math.round(Math.PI*P.r*P.r*P.h*100)/100)}`};
+
+/* ---- 5. Konusun yan səthi ---- */
+function anCone(c,u,o){const{cx,ay,by,r,ry,al,fill,lev}=o;c.save();c.globalAlpha=al??1;
+ c.beginPath();c.moveTo(cx,ay);c.lineTo(cx-r,by);c.ellipse(cx,by,r,ry,0,Math.PI,0,true);c.closePath();c.fillStyle=fill||AN_C.teal;c.fill();
+ if(lev!=null&&lev>0){c.save();c.clip();const wy=ay+(by-ay)*(1-lev);c.fillStyle="rgba(90,170,230,.85)";c.fillRect(cx-r-2,wy,2*r+4,by-wy+ry+2);c.restore()}
+ c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.beginPath();c.moveTo(cx-r,by);c.lineTo(cx,ay);c.lineTo(cx+r,by);c.stroke();c.beginPath();c.ellipse(cx,by,r,ry,0,0,Math.PI);c.stroke();c.save();c.setLineDash([1.2*u,1.2*u]);c.beginPath();c.ellipse(cx,by,r,ry,0,Math.PI,2*Math.PI);c.stroke();c.restore();c.restore()}
+function anSector(c,u,x,y,R,a0,a1,col,al){c.save();c.globalAlpha=al??1;c.beginPath();c.moveTo(x,y);c.arc(x,y,R,a0,a1);c.closePath();c.fillStyle=col||AN_C.teal;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();c.restore()}
+function anWedges(c,u,n,s,o){const{R,th,sx,sy,mid,cx,cy}=o,ph=th/n,w=R*ph,X0=cx-(n*w/2+w/2)/2;
+ for(let i=0;i<n;i++){const a0=mid-th/2+(i+.5)*ph,ev=i%2===0,tx=X0+w/2+i*w/2,ta=ev?-Math.PI/2:Math.PI/2,ty=ev?cy+R/2*Math.cos(ph/2):cy-R/2*Math.cos(ph/2);
+  let d=ta-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const ax=anL(sx,tx,s),ay=anL(sy,ty,s),ang=a0+d*s;
+  c.beginPath();c.moveTo(ax,ay);c.arc(ax,ay,R,ang-ph/2,ang+ph/2);c.closePath();c.fillStyle=ev?AN_C.teal:AN_C.teal2;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=Math.max(.5,.3*u);c.stroke()}}
+const AN_CONES={id:"konuss",t:"Konusun yan səthi",g:"Həndəsə",f:"S = πrl",
+ scenes:[
+ {d:6,cap:"Oturacağının radiusu r, doğuranı l olan konus",draw(c,p,W,H,u){const o={cx:50*u,ay:10*u,by:56*u,r:18*u,ry:5.5*u,al:anSeg(p,0,.4)};anCone(c,u,o);if(p>.45){anLine(c,50*u,56*u,68*u,56*u,AN_C.gold,.6*u,[2*u,1.4*u]);anT(c,"r",59*u,52.5*u,5*u,AN_C.gold);anT(c,"l",63*u,30*u,5.5*u,AN_C.gold)}}},
+ {d:5.4,cap:"Yan səthi doğuran boyu kəsək",draw(c,p,W,H,u){anCone(c,u,{cx:50*u,ay:10*u,by:56*u,r:18*u,ry:5.5*u});const k=anSeg(p,.1,.8);anLine(c,50*u,10*u,anL(50*u,50*u,k),anL(10*u,61.5*u,k),AN_C.red,.8*u,[2*u,1.2*u])}},
+ {d:7.5,cap:"Açılış — radiusu l olan dairə sektorudur, qövsü isə 2πr",draw(c,p,W,H,u){const k=anE(anSeg(p,0,.6)),R=34*u,th=2*Math.PI*18/34;anCone(c,u,{cx:50*u,ay:20*u,by:60*u,r:18*u,ry:5.5*u,al:1-k});
+   anSector(c,u,50*u,20*u,R,Math.PI/2-th/2*k,Math.PI/2+th/2*k,AN_C.teal,k);if(p>.65){anT(c,"l",38*u,34*u,5.5*u,AN_C.gold);anT(c,"2πr",50*u,59*u,5*u,AN_C.gold)}}},
+ {d:8.4,cy:74,cap:"Sektoru kiçik hissələrə bölüb növbə ilə düzək",card:p=>p>.7?`Uzunluq πr, en l`:null,draw(c,p,W,H,u){const R=34*u,th=2*Math.PI*18/34;anWedges(c,u,16,anE(anSeg(p,.1,.7)),{R,th,sx:50*u,sy:20*u,mid:Math.PI/2,cx:50*u,cy:40*u})}},
+ {d:7.5,cy:74,cap:"Fiqur paraleloqrama bənzəyir",card:p=>p>.25?`S = πr · l = <b>πrl</b>`:null,draw(c,p,W,H,u){const R=34*u,th=2*Math.PI*18/34;anWedges(c,u,16,1,{R,th,sx:50*u,sy:20*u,mid:Math.PI/2,cx:50*u,cy:40*u});const w=R*th/16,L=8*w;anBrace(c,50*u-L/2-w/4,40*u-R/2-3*u,50*u+L/2-w/4,40*u-R/2-3*u,"πr",u,-1)}},
+ {d:8.4,cy:74,cap:"Misal: r = 3, l = 5",card:p=>p<.45?`S<sub>yan</sub> = π · 3 · 5 = <b>15π</b>`:`S<sub>yan</sub> = 15π<br>S<sub>tam</sub> = 15π + π · 3² = <b>24π</b>`,draw(c,p,W,H,u){anCone(c,u,{cx:50*u,ay:12*u,by:54*u,r:16*u,ry:5*u});anT(c,"3",58*u,51*u,4.6*u,AN_C.gold);anT(c,"5",62*u,31*u,4.6*u,AN_C.gold)}},
+ {d:6.6,cy:62,tc:AN_C.red,cap:"Diqqət! l — doğurandır, hündürlük deyil",card:()=>`<i class="anred">DİQQƏT</i>l² = r² + h²<br><small>r = 3, h = 4 ⇒ l = 5</small>`,draw(c,p,W,H,u){anCone(c,u,{cx:50*u,ay:20*u,by:54*u,r:14*u,ry:4.4*u});anLine(c,50*u,20*u,50*u,54*u,AN_C.red,.6*u,[1.6*u,1.2*u]);anT(c,"h",47*u,40*u,5*u,AN_C.red);anT(c,"l",61*u,35*u,5*u,AN_C.gold)}}],
+ sl:[{k:"r",t:"Radius r",min:1,max:6,st:.5,v:3},{k:"l",t:"Doğuran l",min:2,max:10,st:.5,v:5}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const l=Math.max(P.l,P.r+.5),k=Math.min(4.4*u,40*u/l),r=P.r*k,L=l*k,h=Math.sqrt(L*L-r*r);
+   if(P.s<.5)anCone(c,u,{cx:50*u,ay:30*u,by:30*u+h,r,ry:r*.3});else{const th=2*Math.PI*P.r/l;anSector(c,u,50*u,24*u,L,Math.PI/2-th/2,Math.PI/2+th/2,AN_C.teal)}},
+ res:P=>{const l=Math.max(P.l,P.r+.5);return `S<sub>yan</sub> = π · ${anN(P.r)} · ${anN(l)} = <b>${anN(P.r*l)}π</b><br><small>S<sub>tam</sub> = ${anN(P.r*l+P.r*P.r)}π</small>`},
+ tog:{k:"s",on:"Konus",off:"Açılış"}};
+
+/* ---- 6. Konusun həcmi ---- */
+const AN_CONEV={id:"konusv",t:"Konusun həcmi",g:"Həndəsə",f:"V = ⅓πr²h",
+ scenes:[
+ {d:6,cap:"Oturacaqları və hündürlükləri eyni olan konus və silindr",draw(c,p,W,H,u){const a=anSeg(p,0,.5);anCone(c,u,{cx:27*u,ay:20*u,by:58*u,r:13*u,ry:4*u,al:a});anCylO(c,u,{cx:70*u,ty:20*u,h:38*u,r:13*u,ry:4*u,lev:0,al:a});if(p>.5){anT(c,"h",9*u,35*u,5*u,AN_C.gold);anT(c,"h",89*u,35*u,5*u,AN_C.gold)}}},
+ {d:6.6,cap:"Konusu su ilə doldurub silindrə tökək…",draw(c,p,W,H,u){const k=anSeg(p,.15,.9);anCone(c,u,{cx:27*u,ay:20*u,by:58*u,r:13*u,ry:4*u,lev:1-k});anCylO(c,u,{cx:70*u,ty:20*u,h:38*u,r:13*u,ry:4*u,lev:k/3});anT(c,"➜",49*u,32*u,7*u,AN_C.gold)}},
+ {d:5.4,cap:"İkinci dəfə…",draw(c,p,W,H,u){const k=anSeg(p,.15,.9);anCone(c,u,{cx:27*u,ay:20*u,by:58*u,r:13*u,ry:4*u,lev:1-k});anCylO(c,u,{cx:70*u,ty:20*u,h:38*u,r:13*u,ry:4*u,lev:(1+k)/3});anT(c,"➜",49*u,32*u,7*u,AN_C.gold)}},
+ {d:6.6,cy:74,cap:"Üçüncü dəfə — silindr tam doldu!",card:p=>p>.85?`3 konus = 1 silindr`:null,draw(c,p,W,H,u){const k=anSeg(p,.1,.8);anCone(c,u,{cx:27*u,ay:20*u,by:58*u,r:13*u,ry:4*u,lev:1-k});anCylO(c,u,{cx:70*u,ty:20*u,h:38*u,r:13*u,ry:4*u,lev:(2+k)/3});anT(c,"➜",49*u,32*u,7*u,AN_C.gold)}},
+ {d:7.5,cy:74,cap:"Deməli, konusun həcmi silindrin həcminin üçdə biridir",card:p=>p>.25?`V = ⅓ · πr² · h = <b>⅓πr²h</b>`:null,draw(c,p,W,H,u){anCone(c,u,{cx:27*u,ay:20*u,by:58*u,r:13*u,ry:4*u});anCylO(c,u,{cx:70*u,ty:20*u,h:38*u,r:13*u,ry:4*u,lev:1})}},
+ {d:8.4,cy:74,cap:"Misal: r = 3, h = 5",card:p=>p<.45?`V = ⅓ · π · 3² · 5`:`V = ⅓ · 45π = <b>15π</b>`,draw(c,p,W,H,u){anCone(c,u,{cx:50*u,ay:12*u,by:54*u,r:17*u,ry:5*u});anLine(c,50*u,12*u,50*u,54*u,AN_C.gold,.5*u,[1.6*u,1.2*u]);anT(c,"5",46*u,34*u,4.6*u,AN_C.gold);anLine(c,50*u,54*u,67*u,54*u,AN_C.gold,.5*u);anT(c,"3",58*u,50.5*u,4.6*u,AN_C.gold)}},
+ {d:6.6,cy:62,tc:AN_C.red,cap:"Diqqət! Düsturda hündürlük h var, doğuran l yox",card:()=>`<i class="anred">DİQQƏT</i>l verilibsə: h = √(l² − r²)`,draw(c,p,W,H,u){anCone(c,u,{cx:50*u,ay:20*u,by:54*u,r:14*u,ry:4.4*u});anLine(c,50*u,20*u,50*u,54*u,AN_C.gold,.6*u,[1.6*u,1.2*u]);anT(c,"h",47*u,40*u,5*u,AN_C.gold);anT(c,"l",61*u,35*u,5*u,AN_C.red)}}],
+ sl:[{k:"r",t:"Radius r",min:1,max:6,st:.5,v:3},{k:"h",t:"Hündürlük h",min:1,max:10,st:.5,v:5}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const r=Math.min(P.r*3.4*u,22*u),h=Math.min(P.h*5*u,52*u);anCone(c,u,{cx:50*u,ay:78*u-h,by:78*u,r,ry:r*.3})},
+ res:P=>`V = ⅓ · π · ${anN(P.r)}² · ${anN(P.h)} = <b>${anN(Math.round(P.r*P.r*P.h/3*100)/100)}π</b>`};
+
+/* ---- 7. Kürə ---- */
+function anBall(c,u,x,y,r,al){c.save();c.globalAlpha=al??1;const g=c.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,AN_C.teal2);g.addColorStop(1,AN_C.tealD);c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=g;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();
+ c.beginPath();c.ellipse(x,y,r,r*.28,0,0,Math.PI);c.stroke();c.save();c.setLineDash([1.2*u,1.2*u]);c.beginPath();c.ellipse(x,y,r,r*.28,0,Math.PI,2*Math.PI);c.stroke();c.restore();c.restore()}
+const AN_SPH={id:"kure",t:"Kürənin səthi və həcmi",g:"Həndəsə",f:"S = 4πr²,  V = ⁴⁄₃πr³",
+ scenes:[
+ {d:5.4,cap:"Radiusu r olan kürə",draw(c,p,W,H,u){anBall(c,u,50*u,38*u,22*u,anSeg(p,0,.4));if(p>.45){anLine(c,50*u,38*u,72*u,38*u,AN_C.gold,.6*u,[2*u,1.4*u]);anT(c,"r",61*u,34.5*u,5*u,AN_C.gold);anDot(c,50*u,38*u,u,AN_C.gold)}}},
+ {d:6.6,cy:74,cap:"Kürənin mərkəzindən keçən kəsik — böyük dairədir",card:p=>p>.4?`S<sub>dairə</sub> = <b>πr²</b>`:null,draw(c,p,W,H,u){anBall(c,u,30*u,38*u,17*u);const k=anSeg(p,0,.5);c.save();c.globalAlpha=k;c.beginPath();c.arc(72*u,38*u,17*u*.75,0,7);c.fillStyle=AN_C.gold;c.fill();c.restore();anT(c,"πr²",72*u,38*u,5*u,AN_C.ink)}},
+ {d:8.4,cy:76,cap:"Kürənin səthi düz 4 böyük dairənin sahəsinə bərabərdir",card:p=>p>.75?`S = 4 · πr² = <b>4πr²</b>`:null,draw(c,p,W,H,u){anBall(c,u,50*u,24*u,14*u);for(let i=0;i<4;i++){const k=anSeg(p,i*.17,i*.17+.17),x=17*u+i*22*u;c.save();c.globalAlpha=k;c.beginPath();c.arc(x,58*u,9.5*u,0,7);c.fillStyle=AN_C.gold;c.fill();c.restore();if(k>.5)anT(c,"πr²",x,58*u,4.2*u,AN_C.ink)}}},
+ {d:7.5,cy:76,cap:"Kürəni hündürlüyü 2r olan silindrin içinə qoyaq",card:p=>p>.4?`V<sub>sil</sub> = πr² · 2r = <b>2πr³</b>`:null,draw(c,p,W,H,u){anCylO(c,u,{cx:50*u,ty:20*u,h:44*u,r:22*u,ry:6*u,lev:0});anBall(c,u,50*u,42*u,21.5*u,anSeg(p,0,.4));if(p>.4)anBrace(c,78*u,20*u,78*u,64*u,"2r",u,-1)}},
+ {d:8.4,cy:76,cap:"Arximed: kürə silindrin həcminin 2/3 hissəsini tutur",card:p=>p>.3?`V = ⅔ · 2πr³ = <b>⁴⁄₃πr³</b>`:null,draw(c,p,W,H,u){anCylO(c,u,{cx:50*u,ty:20*u,h:44*u,r:22*u,ry:6*u,lev:0});anBall(c,u,50*u,42*u,21.5*u)}},
+ {d:8.4,cy:74,cap:"Misal: r = 3",card:p=>p<.45?`S = 4π · 3² = <b>36π</b>`:`S = 36π<br>V = ⁴⁄₃π · 3³ = <b>36π</b>`,draw(c,p,W,H,u){anBall(c,u,50*u,36*u,20*u);anLine(c,50*u,36*u,70*u,36*u,AN_C.gold,.6*u);anT(c,"3",60*u,32.5*u,4.6*u,AN_C.gold)}},
+ {d:6.6,cy:62,tc:AN_C.red,cap:"Diqqət! Səthdə r², həcmdə r³ var",card:()=>`<i class="anred">DİQQƏT</i>S = 4πr² — sahə (sm²)<br><small>V = ⁴⁄₃πr³ — həcm (sm³)</small>`,draw(c,p,W,H,u){anBall(c,u,50*u,30*u,15*u)}}],
+ sl:[{k:"r",t:"Radius r",min:1,max:6,st:.5,v:3}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");anBall(c,u,50*u,52*u,P.r*5.5*u)},
+ res:P=>`S = 4π · ${anN(P.r)}² = <b>${anN(4*P.r*P.r)}π</b><br>V = ⁴⁄₃π · ${anN(P.r)}³ = <b>${anN(Math.round(4*P.r**3/3*100)/100)}π</b>`};
+
+/* ---- 8. Pifaqor ---- */
+function anPyth(c,u,a,b,g,x0,y0,st){/* st: {sa,sb,sc} 0..1 */const C=[x0,y0],A=[x0,y0-b*g],B=[x0+a*g,y0],cc=Math.hypot(a,b),n=[b*g,-a*g];
+ const cell=(pts,col,al)=>anPoly(c,pts,col,"rgba(244,233,201,.6)",.3*u,al);
+ if(st.sb>0){const k=Math.floor(b*b*st.sb+.999);for(let q=0;q<k;q++){const i=q%b,j=Math.floor(q/b);const x=x0-b*g+i*g,y=y0-b*g+j*g;cell([[x,y],[x+g,y],[x+g,y+g],[x,y+g]],(i+j)%2?AN_C.teal:AN_C.teal2)}}
+ if(st.sa>0){const k=Math.floor(a*a*st.sa+.999);for(let q=0;q<k;q++){const i=q%a,j=Math.floor(q/a);const x=x0+i*g,y=y0+j*g;cell([[x,y],[x+g,y],[x+g,y+g],[x,y+g]],(i+j)%2?AN_C.teal:AN_C.teal2)}}
+ if(st.sc>0){const N=Math.round(cc),e1=[(B[0]-A[0])/N,(B[1]-A[1])/N],e2=[n[0]/N,n[1]/N],k=Math.floor(N*N*st.sc+.999);
+  for(let q=0;q<k;q++){const i=q%N,j=Math.floor(q/N),o=[A[0]+i*e1[0]+j*e2[0],A[1]+i*e1[1]+j*e2[1]];cell([o,[o[0]+e1[0],o[1]+e1[1]],[o[0]+e1[0]+e2[0],o[1]+e1[1]+e2[1]],[o[0]+e2[0],o[1]+e2[1]]],(i+j)%2?"#c9963d":AN_C.gold)}}
+ anPoly(c,[A,B,C],AN_C.bg2,AN_C.cream,.8*u);c.save();c.strokeStyle=AN_C.cream;c.lineWidth=.5*u;c.strokeRect(x0,y0-3*u,3*u,3*u);c.restore();return{A,B,C,n}}
+const AN_PYTH={id:"pifaqor",t:"Pifaqor teoremi",g:"Həndəsə",f:"c² = a² + b²",
+ scenes:[
+ {d:6,cap:"Katetləri a, b, hipotenuzu c olan düzbucaqlı üçbucaq",draw(c,p,W,H,u){const g=6*u,r=anPyth(c,u,3,4,g,41*u,50*u,{sa:0,sb:0,sc:0});if(p>.35){anT(c,"a = 3",50*u,54*u,4.4*u,AN_C.gold);anT(c,"b = 4",34*u,38*u,4.4*u,AN_C.gold);anT(c,"c",(r.A[0]+r.B[0])/2+3*u,(r.A[1]+r.B[1])/2-2*u,5*u,AN_C.gold)}}},
+ {d:8.4,cy:85,cap:"Katetlər üzərində kvadratlar quraq",card:p=>p>.8?`a² = 9,  b² = 16`:null,draw(c,p,W,H,u){anPyth(c,u,3,4,6*u,41*u,54*u,{sa:anSeg(p,0,.4),sb:anSeg(p,.4,.8),sc:0})}},
+ {d:8.4,cy:85,cap:"Hipotenuz üzərində də kvadrat quraq",card:p=>p>.8?`c² = 25`:null,draw(c,p,W,H,u){anPyth(c,u,3,4,6*u,41*u,54*u,{sa:1,sb:1,sc:anSeg(p,0,.8)})}},
+ {d:7.5,cy:85,cap:"Kiçik kvadratların cəmi böyük kvadrata bərabərdir",card:p=>p>.3?`9 + 16 = 25 ⇒ <b>a² + b² = c²</b>`:null,draw(c,p,W,H,u){anPyth(c,u,3,4,6*u,41*u,54*u,{sa:1,sb:1,sc:1})}},
+ {d:8.4,cy:74,cap:"Misal: katetlər 6 və 8",card:p=>p<.45?`c² = 6² + 8² = 100`:`c = √100 = <b>10</b>`,draw(c,p,W,H,u){const A=[30*u,18*u],C=[30*u,56*u],B=[70*u,56*u];anPoly(c,[A,B,C],AN_C.teal,AN_C.cream,.8*u);anT(c,"8",26*u,37*u,5*u,AN_C.gold);anT(c,"6",50*u,61*u,5*u,AN_C.gold);anT(c,"c = ?",54*u,33*u,5*u,AN_C.gold)}},
+ {d:6.6,cy:62,tc:AN_C.red,cap:"Diqqət! Yalnız düzbucaqlı üçbucaq üçün",card:()=>`<i class="anred">DİQQƏT</i>c — düz bucağın qarşısındakı ən böyük tərəfdir`,draw(c,p,W,H,u){const A=[30*u,12*u],C=[30*u,42*u],B=[72*u,42*u];anPoly(c,[A,B,C],AN_C.teal,AN_C.cream,.8*u);anLine(c,A[0],A[1],B[0],B[1],AN_C.red,1.2*u);anT(c,"c",54*u,24*u,5.5*u,AN_C.red)}}],
+ sl:[{k:"a",t:"Katet a",min:1,max:8,st:1,v:3},{k:"b",t:"Katet b",min:1,max:8,st:1,v:4}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const g=Math.min(70*u/(P.a+2*P.b),62*u/(P.a+P.b),7*u),x0=50*u-(P.a+2*P.b)*g/2+P.b*g;const A=[x0,70*u-P.b*g],B=[x0+P.a*g,70*u],C=[x0,70*u];
+   anPoly(c,[[x0-P.b*g,A[1]],[x0,A[1]],[x0,70*u],[x0-P.b*g,70*u]],AN_C.teal2,AN_C.cream,.5*u);anPoly(c,[C,B,[B[0],70*u+P.a*g],[x0,70*u+P.a*g]],AN_C.teal,AN_C.cream,.5*u);
+   const n=[P.b*g,-P.a*g];anPoly(c,[A,B,[B[0]+n[0],B[1]+n[1]],[A[0]+n[0],A[1]+n[1]]],AN_C.gold,AN_C.cream,.5*u);anPoly(c,[A,B,C],AN_C.bg2,AN_C.cream,.7*u)},
+ res:P=>{const c2=P.a*P.a+P.b*P.b,cr=Math.sqrt(c2);return `c² = ${P.a}² + ${P.b}² = ${P.a*P.a} + ${P.b*P.b} = <b>${c2}</b><br><small>c = ${Number.isInteger(cr)?cr:"√"+c2}</small>`}};
+
+/* ---- 9. Üçbucağın bucaqlarının cəmi ---- */
+function anTriAng(c,u,A,B,C,s1,s2,showLine){const rr=7*u,aAB=Math.atan2(B[1]-A[1],B[0]-A[0]),aCB=Math.atan2(B[1]-C[1],B[0]-C[0]),aBC=Math.atan2(C[1]-B[1],C[0]-B[0]),aBA=Math.atan2(A[1]-B[1],A[0]-B[0]);
+ anPoly(c,[A,B,C],AN_C.teal,AN_C.cream,.8*u);
+ if(showLine)anLine(c,B[0]-34*u,B[1],B[0]+34*u,B[1],AN_C.gold,.5*u,[2*u,1.4*u]);
+ let b0=aBC,b1=aBA;while(b1<b0)b1+=2*Math.PI;anSector(c,u,B[0],B[1],rr,b0,b1,"#5aa7e6");
+ const ax=anL(A[0],B[0],anE(s1)),ay=anL(A[1],B[1],anE(s1)),rot=Math.PI*anE(s1);anSector(c,u,ax,ay,rr,aAB+rot,0+rot,AN_C.red);
+ let g0=Math.PI,g1=aCB;while(g1<g0)g1+=2*Math.PI;const cx=anL(C[0],B[0],anE(s2)),cy=anL(C[1],B[1],anE(s2)),r2=Math.PI*anE(s2);anSector(c,u,cx,cy,rr,g0+r2,g1+r2,AN_C.gold)}
+const AN_TRI={id:"ucbucaq",t:"Üçbucağın bucaqlarının cəmi",g:"Həndəsə",f:"α + β + γ = 180°",
+ scenes:[
+ {d:6,cap:"Bucaqları α, β, γ olan üçbucaq",draw(c,p,W,H,u){const A=[16*u,58*u],B=[42*u,22*u],C=[84*u,58*u];anTriAng(c,u,A,B,C,0,0,false);if(p>.35){anT(c,"α",24*u,54*u,4.6*u,AN_C.white);anT(c,"β",43*u,32*u,4.6*u,AN_C.white);anT(c,"γ",75*u,54*u,4.6*u,AN_C.white)}}},
+ {d:5.4,cap:"Təpədən qarşı tərəfə paralel düz xətt çəkək",draw(c,p,W,H,u){anTriAng(c,u,[16*u,58*u],[42*u,22*u],[84*u,58*u],0,0,p>.3)}},
+ {d:7.5,cap:"α bucağı yuxarıya keçir (çarpaz bucaqlar bərabərdir)",draw(c,p,W,H,u){anTriAng(c,u,[16*u,58*u],[42*u,22*u],[84*u,58*u],anSeg(p,.1,.8),0,true)}},
+ {d:7.5,cap:"γ bucağı da yuxarıya keçir",draw(c,p,W,H,u){anTriAng(c,u,[16*u,58*u],[42*u,22*u],[84*u,58*u],1,anSeg(p,.1,.8),true)}},
+ {d:7.5,cy:76,cap:"Üç bucaq birlikdə açıq bucaq əmələ gətirir",card:p=>p>.3?`α + β + γ = <b>180°</b>`:null,draw(c,p,W,H,u){anTriAng(c,u,[16*u,58*u],[42*u,22*u],[84*u,58*u],1,1,true);anT(c,"180°",42*u,14*u,5*u,AN_C.gold)}},
+ {d:8.4,cy:74,cap:"Misal: iki bucaq 50° və 60°-dir",card:p=>p<.45?`γ = 180° − (50° + 60°)`:`γ = 180° − 110° = <b>70°</b>`,draw(c,p,W,H,u){anPoly(c,[[16*u,58*u],[44*u,20*u],[84*u,58*u]],AN_C.teal,AN_C.cream,.8*u);anT(c,"50°",26*u,54*u,4.4*u,AN_C.gold);anT(c,"70°",44*u,30*u,4.4*u,AN_C.mut);anT(c,"60°",73*u,54*u,4.4*u,AN_C.gold)}},
+ {d:6.6,cy:62,tc:AN_C.red,cap:"Diqqət! Xarici bucaq qonşu olmayan iki daxili bucağın cəminə bərabərdir",card:()=>`<i class="anred">DİQQƏT</i>Xarici bucaq = α + β`,draw(c,p,W,H,u){const A=[14*u,46*u],B=[40*u,14*u],C=[70*u,46*u];anPoly(c,[A,B,C],AN_C.teal,AN_C.cream,.8*u);anLine(c,C[0],C[1],88*u,46*u,AN_C.cream,.6*u);anSector(c,u,C[0],C[1],6*u,Math.atan2(B[1]-C[1],B[0]-C[0])+2*Math.PI,2*Math.PI,AN_C.red)}}],
+ sl:[{k:"a",t:"α",min:10,max:120,st:5,v:50},{k:"b",t:"β",min:10,max:120,st:5,v:70}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const g=180-P.a-P.b;if(g<=0){anT(c,"Belə üçbucaq yoxdur",50*u,50*u,5.5*u,AN_C.red);return}
+   const al=P.a*Math.PI/180,ga=g*Math.PI/180,L=70*u,ta=Math.tan(al),tg=Math.tan(ga),x=L*tg/(ta+tg);let h=x*ta;const sc=Math.min(1,55*u/h);const A=[15*u,80*u],C=[15*u+L*sc,80*u],B=[15*u+x*sc,80*u-h*sc];
+   anPoly(c,[A,B,C],AN_C.teal,AN_C.cream,.8*u);anT(c,P.a+"°",A[0]+8*u,A[1]-3*u,4.2*u,AN_C.gold);anT(c,P.b+"°",B[0],B[1]+7*u,4.2*u,AN_C.gold);anT(c,g+"°",C[0]-8*u,C[1]-3*u,4.2*u,AN_C.gold)},
+ res:P=>{const g=180-P.a-P.b;return g>0?`γ = 180° − ${P.a}° − ${P.b}° = <b>${g}°</b>`:`α + β ≥ 180° — üçbucaq yoxdur`}};
+
+/* ---- 10. Trapesiyanın sahəsi ---- */
+function anTrap(c,u,o){const{x0,y0,a,b,h,p,g,rot}=o;const T=(X,Y)=>[x0+X*g,y0-Y*g];const pts=[T(0,0),T(a,0),T(p+b,h),T(p,h)];anPoly(c,pts,AN_C.teal,AN_C.cream,.7*u);
+ if(rot!=null){const M=[(a+p+b)/2,h/2],th=Math.PI*rot,ct=Math.cos(th),s=Math.sin(th);const R=([X,Y])=>{const dx=X-M[0],dy=Y-M[1];return T(M[0]+dx*ct-dy*s,M[1]+dx*s+dy*ct)};anPoly(c,[[0,0],[a,0],[p+b,h],[p,h]].map(R),AN_C.teal2,AN_C.cream,.7*u,.92)}}
+const AN_TRAP={id:"trapesiya",t:"Trapesiyanın sahəsi",g:"Həndəsə",f:"S = (a + b)h / 2",
+ scenes:[
+ {d:6,cap:"Oturacaqları a, b, hündürlüyü h olan trapesiya",draw(c,p,W,H,u){const g=5*u;anTrap(c,u,{x0:22*u,y0:56*u,a:10,b:5,h:6,p:2,g});if(p>.35){anT(c,"a",47*u,60*u,5*u,AN_C.gold);anT(c,"b",44.5*u,22*u,5*u,AN_C.gold);anLine(c,40*u,26*u,40*u,56*u,AN_C.gold,.5*u,[1.6*u,1.2*u]);anT(c,"h",43*u,42*u,5*u,AN_C.gold)}}},
+ {d:8.4,cap:"Eyni trapesiyanın surətini çevirib yanına qoyaq",draw(c,p,W,H,u){anTrap(c,u,{x0:13*u,y0:56*u,a:10,b:5,h:6,p:2,g:4.6*u,rot:anE(anSeg(p,.1,.85))})}},
+ {d:7.5,cy:76,cap:"Paraleloqram alındı: oturacağı a + b, hündürlüyü h",card:p=>p>.3?`S<sub>par</sub> = (a + b) · h`:null,draw(c,p,W,H,u){const g=4.6*u;anTrap(c,u,{x0:13*u,y0:56*u,a:10,b:5,h:6,p:2,g,rot:1});anBrace(c,13*u,60*u,13*u+15*g,60*u,"a + b",u,1)}},
+ {d:7.5,cy:76,cap:"Trapesiya paraleloqramın yarısıdır",card:p=>p>.3?`S = <b>(a + b) · h / 2</b>`:null,draw(c,p,W,H,u){const g=4.6*u;anTrap(c,u,{x0:13*u,y0:56*u,a:10,b:5,h:6,p:2,g,rot:1})}},
+ {d:8.4,cy:74,cap:"Misal: a = 10, b = 6, h = 4",card:p=>p<.45?`S = (10 + 6) · 4 / 2`:`S = 16 · 4 / 2 = <b>32</b>`,draw(c,p,W,H,u){const g=5.5*u;anTrap(c,u,{x0:22*u,y0:54*u,a:10,b:6,h:4,p:2,g});anT(c,"10",49.5*u,58.5*u,4.6*u,AN_C.gold);anT(c,"6",49.5*u,27*u,4.6*u,AN_C.gold);anLine(c,33*u,32*u,33*u,54*u,AN_C.gold,.5*u,[1.6*u,1.2*u]);anT(c,"4",30*u,43*u,4.6*u,AN_C.gold)}},
+ {d:6.6,cy:62,tc:AN_C.red,cap:"Diqqət! h — oturacaqlar arasındakı perpendikulyardır, yan tərəf deyil",card:()=>`<i class="anred">DİQQƏT</i>Orta xətt m = (a + b)/2 ⇒ S = m · h`,draw(c,p,W,H,u){const g=5*u;anTrap(c,u,{x0:22*u,y0:46*u,a:10,b:5,h:5,p:2,g});anLine(c,22*u,46*u,32*u,21*u,AN_C.red,1*u)}}],
+ sl:[{k:"a",t:"Oturacaq a",min:2,max:12,st:1,v:10},{k:"b",t:"Oturacaq b",min:1,max:12,st:1,v:6},{k:"h",t:"Hündürlük h",min:1,max:8,st:1,v:4}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const pp=(P.a-P.b)/2,g=Math.min(80*u/(P.a+P.b+Math.abs(pp)),40*u/P.h,6*u);anTrap(c,u,{x0:50*u-(P.a+P.b+pp)*g/2,y0:72*u,a:P.a,b:P.b,h:P.h,p:pp,g,rot:P.s})},
+ res:P=>`S = (${P.a} + ${P.b}) · ${P.h} / 2 = <b>${anN((P.a+P.b)*P.h/2)}</b>`,
+ tog:{k:"s",on:"Trapesiya",off:"Paraleloqram"}};
+
+/* ---- 11. Vahid çevrə və sinusoid ---- */
+function anUnit(c,u,ang,tr,o){const{cx,cy,R,gx,gw}=o;anLine(c,cx-R-4*u,cy,cx+R+4*u,cy,AN_C.mut,.4*u);anLine(c,cx,cy-R-4*u,cx,cy+R+4*u,AN_C.mut,.4*u);
+ c.beginPath();c.arc(cx,cy,R,0,7);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();const px=cx+R*Math.cos(ang),py=cy-R*Math.sin(ang);
+ anLine(c,cx,cy,px,py,AN_C.cream,.5*u);anLine(c,px,cy,px,py,"#ff6fae",1*u);anLine(c,cx,cy,px,cy,"#5aa7e6",1*u);anDot(c,px,py,1.4*u,AN_C.gold);
+ if(tr){anLine(c,gx,cy,gx+gw+3*u,cy,AN_C.mut,.4*u);anLine(c,gx,cy-R-3*u,gx,cy+R+3*u,AN_C.mut,.4*u);c.save();c.strokeStyle="#ff6fae";c.lineWidth=.9*u;c.beginPath();const N=80;for(let k=0;k<=N;k++){const t=ang*k/N,x=gx+gw*t/(2*Math.PI),y=cy-R*Math.sin(t);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();c.restore();
+  const gxp=gx+gw*ang/(2*Math.PI);anLine(c,px,py,gxp,py,AN_C.gold,.3*u,[1*u,1*u]);anDot(c,gxp,py,1.2*u,"#ff6fae");
+  [["π",Math.PI],["2π",2*Math.PI]].forEach(([l,v])=>anT(c,l,gx+gw*v/(2*Math.PI),cy+4*u,3.6*u,AN_C.mut))}}
+const AN_SIN={id:"sinus",t:"Vahid çevrə və sinusoid",g:"Triqonometriya",f:"y = sin x",
+ scenes:[
+ {d:5.4,cap:"Radiusu 1 olan vahid çevrə",draw(c,p,W,H,u){anUnit(c,u,0,false,{cx:50*u,cy:40*u,R:24*u});anT(c,"1",62*u,37*u,4.6*u,AN_C.gold)}},
+ {d:8.4,cy:76,cap:"P nöqtəsi çevrə üzrə α bucağı qədər dönür",card:p=>p>.5?`<span style="color:#d9478a">sin α</span> — P-nin ordinatı<br><span style="color:#2f7fc4">cos α</span> — P-nin absisi`:null,draw(c,p,W,H,u){const a=anE(anSeg(p,0,.6))*Math.PI/3;anUnit(c,u,a,false,{cx:50*u,cy:40*u,R:24*u});c.save();c.strokeStyle=AN_C.gold;c.lineWidth=.5*u;c.beginPath();c.arc(50*u,40*u,5*u,0,-a,true);c.stroke();c.restore();anT(c,"α",57*u,36*u,4.4*u,AN_C.gold)}},
+ {d:7.5,cy:76,cap:"Deməli, P nöqtəsinin koordinatları",card:p=>p>.3?`P(<b>cos α</b>; <b>sin α</b>)<br><small>sin²α + cos²α = 1</small>`:null,draw(c,p,W,H,u){anUnit(c,u,Math.PI/3,false,{cx:50*u,cy:40*u,R:24*u})}},
+ {d:10.5,cap:"sin α qiymətlərini qrafikə köçürək",draw(c,p,W,H,u){anUnit(c,u,2*Math.PI*anSeg(p,.05,.95),true,{cx:20*u,cy:40*u,R:13*u,gx:38*u,gw:56*u})}},
+ {d:7.5,cy:72,cap:"Alınan əyri — sinusoid",card:p=>p>.3?`y = sin x:  −1 ≤ sin x ≤ 1<br><small>Dövr T = 2π</small>`:null,draw(c,p,W,H,u){anUnit(c,u,2*Math.PI,true,{cx:20*u,cy:40*u,R:13*u,gx:38*u,gw:56*u})}},
+ {d:7.5,cy:76,tc:AN_C.red,cap:"Diqqət! Rüblərdə sinusun işarəsi",card:()=>`<i class="anred">DİQQƏT</i>I, II rüb: sin α > 0<br><small>III, IV rüb: sin α < 0</small>`,draw(c,p,W,H,u){anUnit(c,u,Math.PI*1.25,false,{cx:50*u,cy:40*u,R:24*u});anT(c,"+",62*u,28*u,6*u,AN_C.gold);anT(c,"+",38*u,28*u,6*u,AN_C.gold);anT(c,"−",38*u,52*u,6*u,AN_C.red);anT(c,"−",62*u,52*u,6*u,AN_C.red)}}],
+ sl:[{k:"a",t:"Bucaq α (°)",min:0,max:360,st:5,v:30}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");c.save();c.translate(0,14*u);anUnit(c,u,P.a*Math.PI/180,true,{cx:20*u,cy:40*u,R:13*u,gx:38*u,gw:56*u});c.restore()},
+ res:P=>{const r=P.a*Math.PI/180,f=x=>anN(Math.round(x*1000)/1000);return `sin ${P.a}° ≈ <b>${f(Math.sin(r))}</b><br>cos ${P.a}° ≈ <b>${f(Math.cos(r))}</b>`}};
+
+const ANIMS=[AN_RECT,AN_PER,AN_CIRCL,AN_CIRCLE,AN_TRAP,AN_TRI,AN_PYTH,AN_CUBEV,AN_BOXS,AN_CYL,AN_CYLV,AN_CONES,AN_CONEV,AN_SPH,AN_SIN];
+const AN_PLAN=[];
 /* ---- siyahı ---- */
 function animList(){head("Animasiyalı izahlar",ANIMS.length+" izah hazırdır");
- app.innerHTML=`<h1>🎬 Animasiyalı izahlar</h1><p class="lead">Düsturun haradan gəldiyini canlı animasiya ilə gör, sonra özün sına.</p><h2 class="sec">Həndəsə</h2><div class="angrid">${ANIMS.map((a,i)=>`<button class="ancard2" data-an="${i}"><canvas class="anthumb" data-th="${i}"></canvas><b>${esc(a.t)}</b><small>${esc(a.f)}</small></button>`).join("")}${AN_PLAN.map(a=>`<div class="ancard2 soon"><span class="ansoon">Tezliklə</span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div>`).join("")}</div>`;
+ app.innerHTML=`<h1>🎬 Animasiyalı izahlar</h1><p class="lead">Düsturun haradan gəldiyini canlı animasiya ilə gör, sonra özün sına.</p>${[...new Set(ANIMS.map(a=>a.g))].map(gn=>`<h2 class="sec">${esc(gn)}</h2><div class="angrid">${ANIMS.map((a,i)=>a.g!==gn?"":`<button class="ancard2" data-an="${i}"><canvas class="anthumb" data-th="${i}"></canvas><b>${esc(a.t)}</b><small>${esc(a.f)}</small></button>`).join("")}</div>`).join("")}<div class="angrid">${AN_PLAN.map(a=>`<div class="ancard2 soon"><span class="ansoon">Tezliklə</span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div>`).join("")}</div>`;
  app.querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>go({v:"an",i:+b.dataset.an}));
  AN_FONT=getComputedStyle(document.body).fontFamily||AN_FONT;
  app.querySelectorAll("[data-th]").forEach(cv=>{const A=ANIMS[+cv.dataset.th],W=cv.clientWidth||150,H=W*1.15,dp=devicePixelRatio||1;cv.width=W*dp;cv.height=H*dp;const c=cv.getContext("2d");c.scale(dp,dp);const u=W/100;anBg(c,W,H);const s=A.scenes[A.scenes.length>4?4:0];try{s.draw(c,1,W,H,u)}catch(e){}})}
