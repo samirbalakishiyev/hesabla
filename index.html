@@ -439,6 +439,10 @@ header.home{display:none}
 </div>
 
 <script>
+window.__errs=[];window.onerror=function(m,src,l,c,e){try{var t=(e&&e.stack?String(e.stack).split("\n").slice(0,3).join(" | "):"")||"";window.__errs.push(m+" @"+l+":"+c+" "+t);var b=document.getElementById("__eb");if(!b){b=document.createElement("div");b.id="__eb";b.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#b00020;color:#fff;font:12px/1.35 monospace;padding:8px 10px;border-radius:10px;max-height:40vh;overflow:auto;white-space:pre-wrap";b.onclick=function(){b.remove()};document.body.appendChild(b)}b.textContent="Xəta (bu şəkli müəllimə göndərin):\n"+window.__errs.slice(-3).join("\n")}catch(x){}};
+window.addEventListener("unhandledrejection",function(ev){var r=ev.reason;if(r&&r.message&&!/fetch|network|Load failed|key/i.test(r.message))window.onerror(r.message,"",0,0,r)});
+</script>
+<script>
 
 {
 const TOPICS=[
@@ -20126,7 +20130,8 @@ const doneT=(key,n)=>{let d=0;for(let k=0;k<n;k++)if(prog[key(k)])d++;return d};
 const stars=p=>`<span class="stars">${"★".repeat(p.s)}${"☆".repeat(3-p.s)}</span>`;
 const mrKey=(t,k)=>"g:"+t.id+"#"+k;
 
-function render(){
+function render(){try{render0()}catch(e){window.onerror&&window.onerror(e.message,"",0,0,e);try{app.innerHTML=`<p class="lead">Səhifə açılmadı. <button class="btn p" onclick="location.reload()">🔄 Yenidən yüklə</button></p>`}catch(x){}}}
+function render0(){
  const v=st.v;views(v);if(typeof ACCV!=="undefined"&&ACCV[v])return ACCV[v]();
  if(v==="home"){head("HESABLA","");const d=Object.keys(prog).filter(k=>/^\d+-\d+$/.test(k)).length;$("#b9s").textContent=TOPICS.length+" mövzu · "+d+" / "+totalT+" task tamamlanıb";$("#p9").style.width=(d/totalT*100)+"%";
   {const r=TOPICS11.filter((t,i)=>ready11(i)).length,d=Object.keys(prog).filter(k=>/^e\d+-\d+$/.test(k)).length;$("#b11s").textContent=TOPICS11.length+" mövzu · "+r+" mövzu hazırdır"+(d?" · "+d+" task işlənib":"");$("#p11").style.width=(totalT11?d/totalT11*100:0)+"%"}
@@ -20583,7 +20588,7 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222090911";
+const HVER="20261222092025";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(f){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
