@@ -243,7 +243,7 @@ footer b{color:var(--ink)}
 .isq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:600;line-height:1.5;margin-bottom:14px}.isl{display:block;font-weight:800;margin:6px 0}.isym{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.isym button{min-width:40px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--g2);color:var(--ink);font-size:17px;font-weight:700}#isw{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:14px;padding:12px;font-family:inherit;font-size:16px;line-height:1.5;background:var(--card);color:var(--ink);resize:vertical}#isw:focus{outline:none;border-color:var(--g)}.isnote{color:var(--mut);font-size:13px;margin-top:14px}.isres{border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:700}.isres.ok{background:var(--ok2)}.isres.mid{background:light-dark(#fff3d9,#3a2e14)}.isres.bad{background:light-dark(#fde6e6,#3a1818)}.issc{font-size:24px;font-weight:900}.isst{list-style:none;padding:0;margin:12px 0}.isst li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.isst li span{font-weight:900;min-width:18px}.isst li.y span{color:var(--ok)}.isst li.n span{color:var(--bad)}.ism{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;line-height:1.6}.ism summary{font-weight:800;cursor:pointer}
 header.home{display:none}
 .hero{padding:10px 0 4px}
-.hlb{position:relative;z-index:2;margin-top:12px;max-width:200px}.hlb .pfb,.hlb .plk{box-shadow:0 4px 10px rgba(31,79,191,.12)}
+.hlb{position:relative;z-index:2;margin-top:8px;margin-bottom:34px;max-width:200px}.hlb .pfb,.hlb .plk{height:36px;margin-top:7px;padding:0 6px;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.hlb .pfb{margin-top:0;font-size:12.5px}.hlb .pfb,.hlb .plk{box-shadow:0 4px 10px rgba(31,79,191,.12)}
 .hbox{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#2457c5,#13307e);display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:8px;padding:14px 12px 36px 14px;box-shadow:0 10px 26px rgba(19,40,107,.25)}
 .hbg{position:absolute;inset:0;width:100%;height:100%}
 .hgr{position:absolute;left:44%;bottom:30px;width:70px;opacity:.7}
@@ -287,7 +287,7 @@ header.home{display:none}
 .ancardo{position:absolute;left:8%;right:8%;top:62%;transform:translateY(12px);opacity:0;transition:opacity .35s,transform .35s;background:#f4e9c9;color:#1d2b25;border-radius:12px;padding:12px 14px;text-align:center;font-weight:800;font-size:20px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid #d6b25e}
 .ancardo.show{opacity:1;transform:none}.ancardo small{font-size:15px;font-weight:700;color:#41564d}.ancardo .anred{display:block;font-style:normal;color:#d9473a;font-size:17px;letter-spacing:.06em;margin-bottom:2px}
 .ancardo .fr{font-size:.8em}
-.ancap{position:absolute;left:5%;right:5%;bottom:3.5%;background:#f4e9c9;color:#1d2b25;border-radius:10px;padding:8px 12px;text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:20px}
+.ancap{display:none;position:absolute;left:5%;right:5%;bottom:3.5%;background:#f4e9c9;color:#1d2b25;border-radius:10px;padding:8px 12px;text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:20px}
 .anbar{display:flex;justify-content:center;gap:12px;margin:14px 0 6px}.anbar button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}.anbar .anpl{background:#1f7a63;color:#fff;border-color:#1f7a63;width:60px;height:60px;font-size:24px}
 .andots{display:flex;justify-content:center;gap:7px;margin:6px 0 14px}.andots i{width:26px;height:6px;border-radius:3px;background:var(--line);cursor:pointer}.andots i.done{background:#7fbfae}.andots i.on{background:#1f7a63}
 .antry{width:100%}.anx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}.ansl{display:block;margin-bottom:12px;font-weight:700}.ansl input{width:100%;accent-color:#1f7a63;margin-top:6px}.anres{background:#f4e9c9;color:#1d2b25;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:18px;line-height:1.6;margin-top:6px}.anx .btn.g{width:100%;margin-bottom:10px}
@@ -384,7 +384,7 @@ header.home{display:none}
      <p class="hslog">Riyaziyyatı asan, anlaşılan və maraqlı öyrən!</p>
      <div class="hlb">
       <button class="pfb" id="openFb">✍️ Təklif və rəylər</button>
-      <button class="plk" id="appLink"><b>🔗 Tətbiqin linki</b><small>samirbalakishiyev.github.io/hesabla</small></button>
+      <button class="plk" id="appLink"><b>🔗 Tətbiqin linki</b></button>
      </div>
     </div>
     <div class="hr">
@@ -20355,7 +20355,7 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222083200";
+const HVER="20261222084042";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
@@ -20391,6 +20391,9 @@ function anBg(c,W,H){c.fillStyle=AN_C.bg;c.fillRect(0,0,W,H);c.save();c.strokeSt
  c.strokeStyle="rgba(214,178,94,.35)";c.lineWidth=1.5;c.strokeRect(6,6,W-12,H-12);c.restore()}
 function anT(c,t,x,y,sz,col,al,wt){c.save();c.fillStyle=col||AN_C.white;c.font=`${wt||800} ${sz}px ${AN_FONT}`;c.textAlign=al||"center";c.textBaseline="middle";c.fillText(t,x,y);c.restore()}
 let AN_FONT="system-ui,sans-serif";
+function anTop(c,W,u,txt,col,al){c.save();c.globalAlpha=al;let sz=6.2*u;c.font=`800 ${sz}px ${AN_FONT}`;const words=txt.split(" ");const lines=[];let cur="";
+ words.forEach(w=>{const t=cur?cur+" "+w:w;if(c.measureText(t).width>W*.86&&cur){lines.push(cur);cur=w}else cur=t});lines.push(cur);
+ if(lines.length>3){sz=5.2*u}const lh=sz*1.18,y0=9*u;lines.forEach((l,i)=>anT(c,l,W/2,y0+i*lh,sz,col||AN_C.gold));c.restore();return lines.length}
 function anTitle(c,W,u,t,col){anT(c,t,W/2,9*u,6.2*u,col||AN_C.gold)}
 /* ---- dairə: sektorlar ---- */
 function anSectors(c,u,n,s,o){const r=o.r,cx=o.cx,cy=o.cy,th=2*Math.PI/n,w=r*th,X0=cx-(Math.PI*r+w/2)/2;
@@ -20405,18 +20408,18 @@ function anBrace(c,x1,y1,x2,y2,lab,u,side){c.save();c.strokeStyle=AN_C.gold;c.li
  c.restore();anT(c,lab,(x1+x2)/2+nx*5*u,(y1+y2)/2+ny*5*u,4.6*u,AN_C.gold)}
 const AN_CIRCLE={id:"dairə",t:"Dairənin sahəsi",g:"Həndəsə",f:"S = πr²",
  scenes:[
- {d:3.6,cap:"Radiusu r olan dairəyə baxaq.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");const cx=50*u,cy=46*u,r=24*u;
+ {d:5.4,cap:"Radiusu r olan dairəyə baxaq.",draw(c,p,W,H,u){const cx=50*u,cy=46*u,r=24*u;
    c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+2*Math.PI*anE(Math.min(1,p*1.4)));c.strokeStyle=AN_C.cream;c.lineWidth=.8*u;c.stroke();
    if(p>.45){c.globalAlpha=Math.min(1,(p-.45)*3);c.beginPath();c.arc(cx,cy,r,0,2*Math.PI);c.fillStyle=AN_C.teal;c.fill();c.globalAlpha=1;c.stroke()}
    if(p>.65){c.save();c.setLineDash([2*u,1.5*u]);c.strokeStyle=AN_C.gold;c.lineWidth=.6*u;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+r,cy);c.stroke();c.restore();anT(c,"r",cx+r/2,cy-3.5*u,5.5*u,AN_C.gold);c.beginPath();c.arc(cx,cy,u,0,7);c.fillStyle=AN_C.gold;c.fill()}}},
- {d:3.2,cap:"Dairəni 8 bərabər sektora bölək.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");anSectors(c,u,8,0,{r:24*u,cx:50*u,cy:46*u,al:Math.min(1,.4+p)})}},
- {d:4.6,cap:"Sektorları növbə ilə üz-üzə düzək.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");anSectors(c,u,8,anE(p),{r:24*u,cx:50*u,cy:46*u})}},
- {d:4.6,cap:"Sektor çox olduqca fiqur düzbucaqlıya bənzəyir.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");const n=p<.5?16:40;anSectors(c,u,n,1,{r:24*u,cx:50*u,cy:46*u});anT(c,n+" sektor",50*u,72*u,4.4*u,AN_C.mut)}},
- {d:5.4,cap:"Uzunluğu yarım çevrə (πr), eni isə r-dir.",card:p=>p>.35?`S = πr · r = <b>πr²</b>`:null,draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");const r=24*u,cx=50*u,cy=42*u;anSectors(c,u,48,1,{r,cx,cy});
+ {d:4.8,cap:"Dairəni 8 bərabər sektora bölək.",draw(c,p,W,H,u){anSectors(c,u,8,0,{r:24*u,cx:50*u,cy:51*u,al:Math.min(1,.4+p)})}},
+ {d:6.9,cap:"Sektorları növbə ilə üz-üzə düzək.",draw(c,p,W,H,u){anSectors(c,u,8,anE(p),{r:24*u,cx:50*u,cy:51*u})}},
+ {d:6.9,cap:"Sektor çox olduqca fiqur düzbucaqlıya bənzəyir.",draw(c,p,W,H,u){const n=p<.5?16:40;anSectors(c,u,n,1,{r:24*u,cx:50*u,cy:51*u});anT(c,n+" sektor",50*u,72*u,4.4*u,AN_C.mut)}},
+ {d:8.1,cy:65,cap:"Uzunluğu yarım çevrə (πr), eni isə r-dir",card:p=>p>.35?`S = πr · r = <b>πr²</b>`:null,draw(c,p,W,H,u){const r=24*u,cx=50*u,cy=42*u;anSectors(c,u,48,1,{r,cx,cy});
    const L=Math.PI*r+r*Math.PI/48;const x1=cx-L/2,x2=cx+L/2;anBrace(c,x1,cy-r/2-3*u,x2,cy-r/2-3*u,"πr",u,-1);anBrace(c,x2+2.5*u,cy-r/2,x2+2.5*u,cy+r/2,"r",u,-1)}},
- {d:5.6,cap:"Misal: radius 3 sm-dir.",card:p=>p<.45?`S = π · 3²`:`S = π · 3² = <b>9π</b> ≈ 28,26 sm²`,draw(c,p,W,H,u){anTitle(c,W,u,"MİSAL");const cx=50*u,cy=40*u,r=18*u;
+ {d:8.4,cy:68,cap:"Misal: radius 3 sm-dir.",card:p=>p<.45?`S = π · 3²`:`S = π · 3² = <b>9π</b> ≈ 28,26 sm²`,draw(c,p,W,H,u){const cx=50*u,cy=40*u,r=18*u;
    c.beginPath();c.arc(cx,cy,r,0,7);c.fillStyle=AN_C.teal;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();c.strokeStyle=AN_C.gold;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+r,cy);c.stroke();anT(c,"3",cx+r/2,cy-3.5*u,5.5*u,AN_C.gold)}},
- {d:4.2,cy:50,cap:"Diametr verilibsə, əvvəlcə onu 2-yə bölün.",card:()=>`<i class="anred">DİQQƏT</i>r = d : 2<br><small>d = 10 ⇒ r = 5 ⇒ S = 25π</small>`,draw(c,p,W,H,u){anTitle(c,W,u,"DİQQƏT",AN_C.red);const cx=50*u,cy=34*u,r=14*u;
+ {d:6.3,cy:57,tc:AN_C.red,cap:"Diqqət! Diametr verilibsə, əvvəlcə onu 2-yə bölün.",card:()=>`<i class="anred">DİQQƏT</i>r = d : 2<br><small>d = 10 ⇒ r = 5 ⇒ S = 25π</small>`,draw(c,p,W,H,u){const cx=50*u,cy=34*u,r=14*u;
    c.beginPath();c.arc(cx,cy,r,0,7);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();c.strokeStyle=AN_C.red;c.beginPath();c.moveTo(cx-r,cy);c.lineTo(cx+r,cy);c.stroke();anT(c,"d",cx,cy-3.5*u,5*u,AN_C.red)}}],
  sl:[{k:"r",t:"Radius r",min:1,max:8,st:.5,v:3}],
  ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const r=P.r*2.5*u;c.beginPath();c.arc(50*u,36*u,r,0,7);c.fillStyle=AN_C.teal;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.5*u;c.stroke();c.strokeStyle=AN_C.gold;c.beginPath();c.moveTo(50*u,36*u);c.lineTo(50*u+r,36*u);c.stroke();anT(c,"r = "+anN(P.r),50*u,36*u-r-4*u,4.4*u,AN_C.gold);
@@ -20436,25 +20439,69 @@ function anCyl(c,u,o){const {cx,ty,h,r,ry,s,al}=o,N=72,x0=cx-Math.PI*r;const pt=
  if(s<.02){c.beginPath();c.moveTo(cx+r,ty);c.lineTo(cx+r,ty+h);c.stroke()}c.restore()}
 const AN_CYL={id:"silindr",t:"Silindrin yan səthi",g:"Həndəsə",f:"S = 2πrh",
  scenes:[
- {d:3.8,cap:"Radiusu r, hündürlüyü h olan silindr.",draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");const o={cx:50*u,ty:24*u,h:36*u,r:13*u,ry:4.2*u,s:0,al:Math.min(1,p*2)};anCyl(c,u,o);
+ {d:5.7,cap:"Radiusu r, hündürlüyü h olan silindr.",draw(c,p,W,H,u){const o={cx:50*u,ty:24*u,h:36*u,r:13*u,ry:4.2*u,s:0,al:Math.min(1,p*2)};anCyl(c,u,o);
    if(p>.5){c.save();c.setLineDash([1.6*u,1.2*u]);c.strokeStyle=AN_C.gold;c.lineWidth=.5*u;c.beginPath();c.moveTo(o.cx,o.ty);c.lineTo(o.cx+o.r,o.ty);c.stroke();c.restore();anT(c,"r",o.cx+o.r/2,o.ty-3*u,5*u,AN_C.gold);anBrace(c,o.cx+o.r+3*u,o.ty,o.cx+o.r+3*u,o.ty+o.h,"h",u,-1)}}},
- {d:3.6,cap:"Yan səthi şaquli xətt üzrə kəsək.",draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");const o={cx:50*u,ty:24*u,h:36*u,r:13*u,ry:4.2*u,s:0,hi:Math.sin(p*9)>0};anCyl(c,u,o);
+ {d:5.4,cap:"Yan səthi şaquli xətt üzrə kəsək.",draw(c,p,W,H,u){const o={cx:50*u,ty:24*u,h:36*u,r:13*u,ry:4.2*u,s:0,hi:Math.sin(p*9)>0};anCyl(c,u,o);
    c.save();c.strokeStyle=AN_C.red;c.lineWidth=.8*u;c.setLineDash([2*u,1.2*u]);c.beginPath();c.moveTo(o.cx-o.r,o.ty);c.lineTo(o.cx-o.r,o.ty+o.h*Math.min(1,p*1.6));c.stroke();c.restore();anT(c,"✂",o.cx-o.r-5*u,o.ty+o.h*Math.min(1,p*1.6),5*u,AN_C.red)}},
- {d:5,cap:"Yan səthi açırıq…",draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");anCyl(c,u,{cx:50*u,ty:24*u,h:34*u,r:11*u,ry:3.6*u,s:anE(p)})}},
- {d:5.4,cap:"Alınan düzbucaqlının uzunluğu oturacağın çevrəsinə bərabərdir: 2πr.",card:p=>p>.3?`S<sub>yan</sub> = 2πr · h`:null,draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");const r=11*u,ty=24*u,h=34*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:3.6*u,s:1});
+ {d:7.5,cap:"Yan səthi açırıq…",draw(c,p,W,H,u){anCyl(c,u,{cx:50*u,ty:24*u,h:34*u,r:11*u,ry:3.6*u,s:anE(p)})}},
+ {d:8.1,cy:68,cap:"Düzbucaqlının uzunluğu oturacağın çevrəsidir: 2πr",card:p=>p>.3?`S<sub>yan</sub> = 2πr · h`:null,draw(c,p,W,H,u){const r=11*u,ty=24*u,h=34*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:3.6*u,s:1});
    const x0=50*u-Math.PI*r,x1=50*u+Math.PI*r;anBrace(c,x0,ty-3*u,x1,ty-3*u,"2πr",u,-1);anBrace(c,x1+2.5*u,ty,x1+2.5*u,ty+h,"h",u,-1)}},
- {d:5.4,cap:"Tam səth üçün iki oturacağı (dairəni) da əlavə edirik.",card:p=>p>.35?`S<sub>tam</sub> = 2πrh + <b>2πr²</b>`:null,draw(c,p,W,H,u){anTitle(c,W,u,"TAM SƏTH");const r=8*u,ty=28*u,h=22*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:2.5*u,s:1});
+ {d:8.1,cy:69,cap:"Tam səth üçün iki oturacağı da əlavə edirik",card:p=>p>.35?`S<sub>tam</sub> = 2πrh + <b>2πr²</b>`:null,draw(c,p,W,H,u){const r=8*u,ty=28*u,h=22*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:2.5*u,s:1});
    const k=anE(Math.min(1,p*1.5));[[ty-r,1],[ty+h+r,1]].forEach(([y])=>{c.save();c.globalAlpha=k;c.beginPath();c.arc(50*u,y,r,0,7);c.fillStyle=AN_C.teal2;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.55*u;c.stroke();c.restore()})}},
- {d:6,cy:56,cap:"Misal: r = 2, h = 5.",card:p=>p<.4?`S<sub>yan</sub> = 2π · 2 · 5 = <b>20π</b>`:`S<sub>yan</sub> = 20π<br>S<sub>tam</sub> = 20π + 2π · 2² = <b>28π</b>`,draw(c,p,W,H,u){anTitle(c,W,u,"MİSAL");const o={cx:50*u,ty:18*u,h:24*u,r:9*u,ry:3*u,s:0};anCyl(c,u,o);anT(c,"r = 2",o.cx+o.r+9*u,o.ty,4.6*u,AN_C.gold);anT(c,"h = 5",o.cx+o.r+9*u,o.ty+o.h/2,4.6*u,AN_C.gold)}},
- {d:4.2,cy:50,cap:"Yan səthə oturacaqlar daxil deyil!",card:()=>`<i class="anred">DİQQƏT</i>Yan səth = 2πrh<br><small>Tam səth = yan səth + 2 oturacaq</small>`,draw(c,p,W,H,u){anTitle(c,W,u,"DİQQƏT",AN_C.red);anCyl(c,u,{cx:50*u,ty:18*u,h:22*u,r:9*u,ry:3*u,s:0})}}],
+ {d:9.0,cy:61,cap:"Misal: r = 2, h = 5.",card:p=>p<.4?`S<sub>yan</sub> = 2π · 2 · 5 = <b>20π</b>`:`S<sub>yan</sub> = 20π<br>S<sub>tam</sub> = 20π + 2π · 2² = <b>28π</b>`,draw(c,p,W,H,u){const o={cx:50*u,ty:18*u,h:24*u,r:9*u,ry:3*u,s:0};anCyl(c,u,o);anT(c,"r = 2",o.cx+o.r+9*u,o.ty,4.6*u,AN_C.gold);anT(c,"h = 5",o.cx+o.r+9*u,o.ty+o.h/2,4.6*u,AN_C.gold)}},
+ {d:6.3,cy:57,tc:AN_C.red,cap:"Diqqət! Yan səthə oturacaqlar daxil deyil!",card:()=>`<i class="anred">DİQQƏT</i>Yan səth = 2πrh<br><small>Tam səth = yan səth + 2 oturacaq</small>`,draw(c,p,W,H,u){anCyl(c,u,{cx:50*u,ty:18*u,h:22*u,r:9*u,ry:3*u,s:0})}}],
  sl:[{k:"r",t:"Radius r",min:1,max:6,st:.5,v:2},{k:"h",t:"Hündürlük h",min:1,max:10,st:.5,v:5}],
  ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const r=Math.min(P.r*2.2*u,13*u),h=Math.min(P.h*4.4*u,44*u),ty=20*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:Math.max(1.2*u,r*.3),s:P.s});
    if(P.s>.98){const x0=50*u-Math.PI*r,x1=50*u+Math.PI*r;anBrace(c,x0,ty-3*u,x1,ty-3*u,"2π·"+anN(P.r),u,-1);anBrace(c,x1+2.5*u,ty,x1+2.5*u,ty+h,anN(P.h),u,-1)}},
  res:P=>`S<sub>yan</sub> = 2π · ${anN(P.r)} · ${anN(P.h)} = <b>${anN(2*P.r*P.h)}π</b><br>S<sub>tam</sub> = ${anN(2*P.r*P.h)}π + ${anN(2*P.r*P.r)}π = <b>${anN(2*P.r*P.h+2*P.r*P.r)}π</b>`,
  tog:{k:"s",on:"Silindr",off:"Açılış"}};
+
+/* ---- düzbucaqlı / kvadrat ---- */
+function anRectPath(c,x,y,w,h,pr){const L=2*(w+h);let d=pr*L;const pts=[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];c.beginPath();c.moveTo(x,y);let last=[x,y];
+ for(let i=0;i<4&&d>0;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1],l=Math.hypot(x2-x1,y2-y1),t=Math.min(1,d/l);last=[x1+(x2-x1)*t,y1+(y2-y1)*t];c.lineTo(...last);d-=l}c.stroke();return last}
+function anGrid(c,u,x,y,n,m,g,o){o=o||{};const fill=o.fill??n*m,ga=o.ga??1;
+ for(let k=0;k<Math.min(fill,n*m);k++){const i=k%n,j=Math.floor(k/n);c.fillStyle=(i+j)%2?AN_C.teal:AN_C.teal2;c.fillRect(x+i*g,y+j*g,g,g);if(o.num)anT(c,String(k+1),x+i*g+g/2,y+j*g+g/2,g*.42,AN_C.cream)}
+ c.save();c.globalAlpha=ga;c.strokeStyle="rgba(244,233,201,.55)";c.lineWidth=.35*u;for(let i=1;i<n;i++){c.beginPath();c.moveTo(x+i*g,y);c.lineTo(x+i*g,y+m*g);c.stroke()}for(let j=1;j<m;j++){c.beginPath();c.moveTo(x,y+j*g);c.lineTo(x+n*g,y+j*g);c.stroke()}c.restore();
+ c.strokeStyle=AN_C.cream;c.lineWidth=.7*u;c.strokeRect(x,y,n*g,m*g)}
+const AN_RECT={id:"sahə",t:"Kvadrat və düzbucaqlının sahəsi",g:"Həndəsə",f:"S = a · b",
+ scenes:[
+ {d:6,cap:"Tərəfləri a və b olan düzbucaqlıya baxaq",draw(c,p,W,H,u){const x=25*u,y=16*u,g=10*u;c.strokeStyle=AN_C.cream;c.lineWidth=.7*u;anRectPath(c,x,y,5*g,3*g,anE(Math.min(1,p*1.6)));
+   if(p>.6){anT(c,"a",x+2.5*g,y+3*g+5*u,5.5*u,AN_C.gold);anT(c,"b",x+5*g+5*u,y+1.5*g,5.5*u,AN_C.gold)}}},
+ {d:6,cap:"Onu 1 × 1 ölçülü vahid kvadratlara bölək",draw(c,p,W,H,u){const x=25*u,y=16*u,g=10*u;anGrid(c,u,x,y,5,3,g,{fill:0,ga:anE(p)});anT(c,"a = 5",x+2.5*g,y+3*g+5*u,5*u,AN_C.gold);anT(c,"b = 3",x+5*g+8*u,y+1.5*g,5*u,AN_C.gold)}},
+ {d:8,cap:"Vahid kvadratları sayaq: 3 sıra, hər sırada 5 kvadrat",draw(c,p,W,H,u){const x=25*u,y=16*u,g=10*u;anGrid(c,u,x,y,5,3,g,{fill:Math.floor(15.99*Math.min(1,p*1.15)),num:true});anT(c,"a = 5",x+2.5*g,y+3*g+5*u,5*u,AN_C.gold);anT(c,"b = 3",x+5*g+8*u,y+1.5*g,5*u,AN_C.gold)}},
+ {d:7,cap:"Sahə = uzunluq × en",card:p=>p>.25?`S = a · b = 5 · 3 = <b>15</b> kv. vahid`:null,draw(c,p,W,H,u){const x=25*u,y=16*u,g=10*u;anGrid(c,u,x,y,5,3,g,{num:true});anT(c,"a = 5",x+2.5*g,y+3*g+5*u,5*u,AN_C.gold);anT(c,"b = 3",x+5*g+8*u,y+1.5*g,5*u,AN_C.gold)}},
+ {d:8,cap:"Kvadratda bütün tərəflər bərabərdir",card:p=>p>.6?`S = a · a = <b>a²</b> = 4² = 16`:null,draw(c,p,W,H,u){const x=32*u,y=12*u,g=8.5*u;anGrid(c,u,x,y,4,4,g,{fill:Math.floor(16.99*Math.min(1,p*1.6)),num:true});anT(c,"a = 4",x+2*g,y+4*g+5*u,5*u,AN_C.gold);anT(c,"a = 4",x+4*g+8*u,y+2*g,5*u,AN_C.gold)}},
+ {d:8,cap:"Misal: uzunluğu 8 sm, eni 6 sm",card:p=>p<.45?`S = 8 · 6`:`S = 8 · 6 = <b>48 sm²</b>`,draw(c,p,W,H,u){const x=26*u,y=13*u,g=6*u;anGrid(c,u,x,y,8,6,g);anT(c,"8 sm",x+4*g,y+6*g+5*u,5*u,AN_C.gold);anT(c,"6 sm",x+8*g+8*u,y+3*g,5*u,AN_C.gold)}},
+ {d:7,tc:AN_C.red,cy:61,cap:"Diqqət! Tərəflər eyni vahiddə olmalıdır",card:()=>`<i class="anred">DİQQƏT</i>2 m = 200 sm<br><small>200 sm · 50 sm = 10 000 sm²</small>`,draw(c,p,W,H,u){const x=24*u,y=14*u;c.fillStyle=AN_C.teal;c.fillRect(x,y,52*u,16*u);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.strokeRect(x,y,52*u,16*u);anT(c,"2 m",x+26*u,y+21*u,5*u,AN_C.red);anT(c,"50 sm",x+61*u,y+8*u,4.6*u,AN_C.red)}}],
+ sl:[{k:"a",t:"Uzunluq a",min:1,max:10,st:1,v:5},{k:"b",t:"En b",min:1,max:10,st:1,v:3}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const g=Math.min(76*u/P.a,52*u/P.b,10*u),x=50*u-P.a*g/2,y=22*u;anGrid(c,u,x,y,P.a,P.b,g,{num:g>5*u});anT(c,"a = "+P.a,50*u,y+P.b*g+5*u,5*u,AN_C.gold);anT(c,"b = "+P.b,x+P.a*g+7*u,y+P.b*g/2,4.6*u,AN_C.gold)},
+ res:P=>`S = ${P.a} · ${P.b} = <b>${P.a*P.b}</b> kv. vahid${P.a===P.b?`<br><small>Kvadrat: S = ${P.a}² = ${P.a*P.a}</small>`:""}`};
+/* ---- perimetr ---- */
+function anUnfold(c,u,x,y,w,h,s,lx,ly,labs){const segs=[[[x,y],[x+w,y],w],[[x+w,y],[x+w,y+h],h],[[x+w,y+h],[x,y+h],w],[[x,y+h],[x,y],h]];let cx=lx;
+ segs.forEach(([a,b,l],i)=>{const t0=[cx,ly],t1=[cx+l,ly];cx+=l;const p1=[anL(a[0],t0[0],s),anL(a[1],t0[1],s)],p2=[anL(b[0],t1[0],s),anL(b[1],t1[1],s)];
+  c.strokeStyle=i%2?AN_C.teal2:AN_C.gold;c.lineWidth=1.1*u;c.lineCap="round";c.beginPath();c.moveTo(...p1);c.lineTo(...p2);c.stroke();
+  if(labs&&s>.95)anT(c,labs[i],(t0[0]+t1[0])/2,ly-4*u,4.4*u,i%2?AN_C.teal2:AN_C.gold)})}
+const AN_PER={id:"perimetr",t:"Perimetr",g:"Həndəsə",f:"P = 2(a + b)",
+ scenes:[
+ {d:6,cap:"Tərəfləri a və b olan düzbucaqlı",draw(c,p,W,H,u){const x=30*u,y=14*u,w=40*u,h=24*u;c.fillStyle=AN_C.teal;c.globalAlpha=Math.min(1,p*2);c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.strokeRect(x,y,w,h);
+   if(p>.4){anT(c,"a",x+w/2,y+h+5*u,5.5*u,AN_C.gold);anT(c,"b",x+w+5*u,y+h/2,5.5*u,AN_C.gold)}}},
+ {d:8,cap:"Perimetr — fiqurun ətrafının uzunluğudur",draw(c,p,W,H,u){const x=30*u,y=14*u,w=40*u,h=24*u;c.fillStyle=AN_C.teal;c.fillRect(x,y,w,h);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.strokeRect(x,y,w,h);
+   c.strokeStyle=AN_C.gold;c.lineWidth=1.2*u;c.lineCap="round";const e=anRectPath(c,x,y,w,h,anE(p));c.beginPath();c.arc(e[0],e[1],1.8*u,0,7);c.fillStyle=AN_C.red;c.fill()}},
+ {d:8,cap:"Tərəfləri bir düz xəttə düzək",draw(c,p,W,H,u){const x=38*u,y=10*u,w=24*u,h=14*u;c.globalAlpha=1-anE(p)*.7;c.fillStyle=AN_C.teal;c.fillRect(x,y,w,h);c.globalAlpha=1;anUnfold(c,u,x,y,w,h,anE(p),12*u,46*u,["a","b","a","b"])}},
+ {d:7,cy:65,cap:"Bütün tərəflərin cəmi",card:p=>p>.25?`P = a + b + a + b = <b>2(a + b)</b>`:null,draw(c,p,W,H,u){anUnfold(c,u,38*u,10*u,24*u,14*u,1,12*u,40*u,["a","b","a","b"])}},
+ {d:8,cy:65,cap:"Kvadratın 4 tərəfi bərabərdir",card:p=>p>.55?`P = a + a + a + a = <b>4a</b>`:null,draw(c,p,W,H,u){const x=37*u,y=14*u,a=26*u;c.fillStyle=AN_C.teal;c.fillRect(x,y,a,a);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.strokeRect(x,y,a,a);
+   c.strokeStyle=AN_C.gold;c.lineWidth=1.2*u;c.lineCap="round";const e=anRectPath(c,x,y,a,a,anE(Math.min(1,p*1.6)));c.beginPath();c.arc(e[0],e[1],1.8*u,0,7);c.fillStyle=AN_C.red;c.fill();
+   anT(c,"a",x+a/2,y-4*u,5*u,AN_C.gold);anT(c,"a",x+a+5*u,y+a/2,5*u,AN_C.gold);anT(c,"a",x+a/2,y+a+5*u,5*u,AN_C.gold);anT(c,"a",x-5*u,y+a/2,5*u,AN_C.gold)}},
+ {d:8,cy:63,cap:"Misal: uzunluğu 7 sm, eni 4 sm",card:p=>p<.45?`P = 2(7 + 4)`:`P = 2(7 + 4) = 2 · 11 = <b>22 sm</b>`,draw(c,p,W,H,u){const x=27*u,y=12*u,g=6.5*u;c.fillStyle=AN_C.teal;c.fillRect(x,y,7*g,4*g);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.strokeRect(x,y,7*g,4*g);anT(c,"7 sm",x+3.5*g,y+4*g+5*u,5*u,AN_C.gold);anT(c,"4 sm",x+7*g+7*u,y+2*g,5*u,AN_C.gold)}},
+ {d:7,tc:AN_C.red,cy:57,cap:"Diqqət! Sahə ilə perimetri qarışdırmayın",card:()=>`<i class="anred">DİQQƏT</i>Perimetr — uzunluqdur: <b>sm</b><br><small>Sahə — kvadrat vahiddir: sm²</small>`,draw(c,p,W,H,u){const x=34*u,y=10*u,w=32*u,h=20*u;c.fillStyle=AN_C.teal;c.fillRect(x,y,w,h);c.strokeStyle=AN_C.gold;c.lineWidth=1.2*u;c.strokeRect(x,y,w,h);anT(c,"S",x+w/2,y+h/2,6*u,AN_C.cream);anT(c,"P",x+w+5*u,y-3*u,5.5*u,AN_C.gold)}}],
+ sl:[{k:"a",t:"Uzunluq a",min:1,max:10,st:1,v:5},{k:"b",t:"En b",min:1,max:10,st:1,v:3}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const g=Math.min(84*u/(2*(P.a+P.b)),50*u/P.a,8*u),w=P.a*g,h=P.b*g,x=50*u-w/2,y=22*u;c.fillStyle=AN_C.teal;c.fillRect(x,y,w,h);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.strokeRect(x,y,w,h);
+   const L=2*(w+h);anUnfold(c,u,x,y,w,h,P.s,50*u-L/2,y+h+18*u,[P.a,P.b,P.a,P.b].map(String))},
+ res:P=>`P = 2(${P.a} + ${P.b}) = <b>${2*(P.a+P.b)}</b><br><small>S = ${P.a} · ${P.b} = ${P.a*P.b}</small>`,
+ tog:{k:"s",on:"Fiqur",off:"Açılış"}};
 function anN(x){return String(Math.round(x*100)/100).replace(".",",")}
-const ANIMS=[AN_CIRCLE,AN_CYL];
-const AN_PLAN=[["Kvadrat və düzbucaqlının sahəsi","S = a · b"],["Perimetr","P = 2(a + b)"],["Çevrənin uzunluğu","C = 2πr"],["Kubun həcmi","V = a³"],["Kub və paralelepipedin səthi","S = 2(ab + bc + ac)"],["Silindrin həcmi","V = πr²h"],["Konusun yan səthi","S = πrl"],["Konusun həcmi","V = ⅓πr²h"],["Kürənin səthi və həcmi","S = 4πr²"],["Pifaqor teoremi","c² = a² + b²"],["Üçbucağın bucaqlarının cəmi","180°"],["Trapesin sahəsi","S = (a + b)h/2"],["Vahid çevrə və sinusoid","y = sin x"]];
+const ANIMS=[AN_RECT,AN_PER,AN_CIRCLE,AN_CYL];
+const AN_PLAN=[["Çevrənin uzunluğu","C = 2πr"],["Kubun həcmi","V = a³"],["Kub və paralelepipedin səthi","S = 2(ab + bc + ac)"],["Silindrin həcmi","V = πr²h"],["Konusun yan səthi","S = πrl"],["Konusun həcmi","V = ⅓πr²h"],["Kürənin səthi və həcmi","S = 4πr²"],["Pifaqor teoremi","c² = a² + b²"],["Üçbucağın bucaqlarının cəmi","180°"],["Trapesin sahəsi","S = (a + b)h/2"],["Vahid çevrə və sinusoid","y = sin x"]];
 /* ---- siyahı ---- */
 function animList(){head("Animasiyalı izahlar",ANIMS.length+" izah hazırdır");
  app.innerHTML=`<h1>🎬 Animasiyalı izahlar</h1><p class="lead">Düsturun haradan gəldiyini canlı animasiya ilə gör, sonra özün sına.</p><h2 class="sec">Həndəsə</h2><div class="angrid">${ANIMS.map((a,i)=>`<button class="ancard2" data-an="${i}"><canvas class="anthumb" data-th="${i}"></canvas><b>${esc(a.t)}</b><small>${esc(a.f)}</small></button>`).join("")}${AN_PLAN.map(a=>`<div class="ancard2 soon"><span class="ansoon">Tezliklə</span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div>`).join("")}</div>`;
@@ -20477,10 +20524,11 @@ function animView(){const A=ANIMS[st.i];head(A.t,"Animasiyalı izah");AN_FONT=ge
  const frame=now=>{if(st.v!=="an"||ANP.A!==A)return;const dt=(now-ANP.last)/1000;ANP.last=now;
   if(ANP.ex){A.ex(c,ANP.P,W,H,u);setK(null);setCap("Sürgüləri hərəkət etdir");}
   else{if(ANP.play){ANP.T+=dt;if(ANP.T>=tot){ANP.T=tot;ANP.play=false;$("#anPlay").textContent="▶"}}
-   const[k,p]=at(ANP.T),S=A.scenes[k];anBg(c,W,H);S.draw(c,Math.min(1,p),W,H,u);setK(S.card?S.card(p):null);setCap(S.cap);
+   const[k,p]=at(ANP.T),S=A.scenes[k];anBg(c,W,H);const pp=Math.min(1,p),intro=k===0&&pp<.38,txt=intro?A.t.toLocaleUpperCase("az"):S.cap,fa=intro?Math.min(1,pp*8):k===0?Math.min(1,(pp-.38)*6):Math.min(1,pp*5);
+   anTop(c,W,u,txt,S.tc||AN_C.gold,fa);c.save();c.translate(0,16*u);S.draw(c,pp,W,H,u);c.restore();setK(S.card?S.card(p):null);
    $("#anD").querySelectorAll("i").forEach((d,j)=>d.className=j<k?"done":j===k?"on":"")}
   ANP.raf=requestAnimationFrame(frame)};
- const setK=h=>{if(h===ANP.kH)return;ANP.kH=h;const K=$("#anK");const[k0]=at(ANP.T);K.style.top=((A.scenes[k0]||{}).cy||58)+"%";if(!h){K.classList.remove("show");return}K.innerHTML=h;K.classList.add("show")};
+ const setK=h=>{if(h===ANP.kH)return;ANP.kH=h;const K=$("#anK");const[k0]=at(ANP.T);K.style.top=((A.scenes[k0]||{}).cy||63)+"%";if(!h){K.classList.remove("show");return}K.innerHTML=h;K.classList.add("show")};
  const setCap=h=>{if(h===ANP.cH)return;ANP.cH=h;$("#anCap").textContent=h};
  $("#anPlay").onclick=()=>{if(ANP.ex)return;if(ANP.T>=tot)ANP.T=0;ANP.play=!ANP.play;$("#anPlay").textContent=ANP.play?"⏸":"▶"};
  $("#anRe").onclick=()=>{ANP.ex=false;$("#anX").classList.add("hidden");ANP.T=0;ANP.play=true;$("#anPlay").textContent="⏸"};
