@@ -20293,7 +20293,7 @@ function fbView(){head("Təklif və rəylər","Fikriniz bizim üçün vacibdir")
  if(HREG)api({a:"fbmine",tel:HREG.tel}).then(r=>{if(!r.ok)return;FBM=r.rows;lsS("hs-fb",FBM);const l=$("#fbL");if(l)l.innerHTML=list()}).catch(()=>{})}
 
 /* ---------- 💡 Bunu bilirdinizmi? ---------- */
-const POSTERS=[["Sıfır (0) necə yaranıb?","facts/01.jpg"],["Sonsuzluğun sonu varmı?","facts/02.jpg"],["Arılar niyə altıbucaqlı yuva qururlar?","facts/03.jpg"],["9 rəqəminin sirri","facts/04.jpg"],["Təbiətdə Fibonaççi ədədləri","facts/05.jpg"],["Pi (π) ədədinin dünyası","facts/06.jpg"]];
+const POSTERS=[["Sıfır (0) necə yaranıb?","facts/01.jpg"],["Sonsuzluğun sonu varmı?","facts/02.jpg"],["Arılar niyə altıbucaqlı yuva qururlar?","facts/03.jpg"],["9 rəqəminin sirri","facts/04.jpg"],["Təbiətdə Fibonaççi ədədləri","facts/05.jpg"],["Pi (π) ədədinin dünyası","facts/06.jpg"],["1089 ədədinin sirri","facts/07.jpg"],["Düşünülən ədədi tapmaq","facts/08.jpg"],["Eyfel qülləsində riyaziyyat","facts/09.jpg"],["Kağızı 42 dəfə qatlasaq?","facts/10.jpg"],["Futbol topunun həndəsəsi","facts/11.jpg"],["Musiqidə gizlənən riyaziyyat","facts/12.jpg"]];
 function factsView(){
  if(st.pi==null){head("Bunu bilirdinizmi?",POSTERS.length+" maraqlı məlumat");
   app.innerHTML=`<h1>Bunu bilirdinizmi?</h1><p class="lead">Riyaziyyat haqqında maraqlı məlumatlar. Oxumaq üçün birinə toxunun.</p><div class="pgrid">${POSTERS.map((x,i)=>`<button class="pcard" data-pi="${i}"><img src="${x[1]}" alt="" loading="lazy"><b>${i+1}. ${esc(x[0])}</b></button>`).join("")}</div>`;
@@ -20355,7 +20355,7 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222084042";
+const HVER="20261222084224";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
