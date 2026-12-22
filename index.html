@@ -20117,8 +20117,8 @@ const app=$("#app");
 function head(t,s){$("#crumb").innerHTML=esc(t)+(s?`<small>${esc(s)}</small>`:"");const h=st.v==="home";document.querySelector("header").classList.toggle("home",h);$("#back").style.display=$("#homeB").style.display=h?"none":"grid"}
 function views(v){$("#v-home").classList.toggle("hidden",v!=="home");$("#app").classList.toggle("hidden",v==="home"||v==="quiz");$("#v-quiz").classList.toggle("hidden",v!=="quiz");if(v!=="quiz"){hideKB();$("#openBoard").classList.add("hidden")}}
 function tnLeave(n){if(st.v==="tp"&&(st.tab||"u")==="u"&&!(n.v==="tp"&&(n.tab||"u")==="u")){tnSeen();tnCalc()}}
-function go(s){tnLeave(s);const fresh=s.v==="tp"&&st.v!=="tp";hist.push(st);st=s;render();scrollTo(0,0);if(fresh)tnLoad();if(typeof verGo==="function")verGo()}
-$("#back").onclick=()=>{const n=hist.pop()||{v:"home"};tnLeave(n);const fresh=n.v==="tp"&&st.v!=="tp";st=n;render();if(fresh)tnLoad();verGo();scrollTo(0,0)};
+function go(s){tnLeave(s);const fresh=s.v==="tp"&&st.v!=="tp";hist.push(st);st=s;render();scrollTo(0,0);if(fresh)tnLoad()}
+$("#back").onclick=()=>{const n=hist.pop()||{v:"home"};tnLeave(n);const fresh=n.v==="tp"&&st.v!=="tp";st=n;render();if(fresh)tnLoad();scrollTo(0,0)};
 $("#homeB").onclick=()=>{tnLeave({v:"home"});hist=[];st={v:"home"};render();scrollTo(0,0)};
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 const row=(num,t,r,attr,cls="")=>`<button class="row ${cls}" ${attr}><span class="num">${num}</span><span class="t">${t}</span><span class="r">${r}</span><span class="chev">›</span></button>`;
@@ -20583,13 +20583,14 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222085900";
+const HVER="20261222090911";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
-function verCheck(){if(!/github\.io$/.test(location.hostname))return;
+function verCheck(f){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
-  VPEND=v;verGo()}).catch(()=>{})}
-let VPEND="";
-function verGo(){if(!VPEND)return;if(st.v==="quiz"||document.querySelector("#board:not(.hidden)"))return;let t={};try{t=JSON.parse(localStorage.getItem("hs-vtry")||"{}")}catch(e){}if(t.v===VPEND&&Date.now()-t.at<6e5)return;try{localStorage.setItem("hs-vtry",JSON.stringify({v:VPEND,at:Date.now()}))}catch(e){}location.replace(verURL(VPEND))}
+  VPEND=v;verGo(f)}).catch(()=>{})}
+let VPEND="",LACT=Date.now();
+["pointerdown","keydown","touchstart"].forEach(e=>document.addEventListener(e,()=>{LACT=Date.now()},true));
+function verGo(f){if(!VPEND)return;if(st.v==="quiz"||document.querySelector("#board:not(.hidden)"))return;if(st.v!=="home")return;if(!f&&Date.now()-LACT<6e4)return;let t={};try{t=JSON.parse(localStorage.getItem("hs-vtry")||"{}")}catch(e){}if(t.v===VPEND&&Date.now()-t.at<6e5)return;try{localStorage.setItem("hs-vtry",JSON.stringify({v:VPEND,at:Date.now()}))}catch(e){}location.replace(verURL(VPEND))}
 let TN=null,TNS=lsG("hs-tns",null)||{u:Date.now(),f:0};
 function tnCalc(){if(!TPD.u||!TPD.f)return;TN={u:TPD.u.filter(u=>u.qeyd>TNS.u&&!u.tch).length,f:TPD.f.filter(f=>f.st!=="Oxundu").length,n:TPD.u.length}}
 function tnCard(){if(!PK||PK==="demo"||!TN)return"";
@@ -20601,7 +20602,7 @@ function tnLoad(){if(!SHEET_URL||!PK||PK==="demo"||tnBusy)return;tnBusy=true;
 function tnSeen(){if(st.v==="tp"&&(st.tab||"u")==="u"&&TPD.u){TNS.u=Date.now();lsS("hs-tns",TNS)}}
 let tnT=0,verT=0;
 function liveTick(force){if(document.visibilityState!=="visible")return;const n=Date.now();verGo();
- if(force||n-verT>12e4){verT=n;verCheck()}
+ if(force||n-verT>12e4){verT=n;verCheck(force)}
  if(force||n-tnT>(st.v==="tp"?3e4:6e4)){tnT=n;tnLoad()}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(st.v!=="tp")tnSeen();liveTick(true)}else tnSeen()});
 window.addEventListener("pageshow",()=>liveTick(true));
