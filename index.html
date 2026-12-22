@@ -292,6 +292,7 @@ header.home{display:none}
 .andots{display:flex;justify-content:center;gap:7px;margin:6px 0 14px}.andots i{width:26px;height:6px;border-radius:3px;background:var(--line);cursor:pointer}.andots i.done{background:#7fbfae}.andots i.on{background:#1f7a63}
 .antry{width:100%}.anx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}.ansl{display:block;margin-bottom:12px;font-weight:700}.ansl input{width:100%;accent-color:#1f7a63;margin-top:6px}.anres{background:#f4e9c9;color:#1d2b25;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:18px;line-height:1.6;margin-top:6px}.anx .btn.g{width:100%;margin-bottom:10px}
 
+.tpx{border:2px solid #ef4444;background:#fef2f2;border-radius:14px;padding:12px 14px;margin:10px 0;color:#111}.tpx>b{color:#b91c1c;font-size:15px;display:block;margin-bottom:4px}.tpx small{display:block;opacity:.75;font-size:12px;margin-bottom:6px}.tpx p{margin:4px 0;font-size:14px}.tpx a{color:#1d4ed8}.tpx .wab{display:inline-flex;align-items:center;padding:7px 12px;border-radius:10px;background:#22c55e;color:#fff!important;text-decoration:none;font-weight:700;font-size:13px}.tpxb{border:1.5px solid var(--line,#dde3ee);border-radius:12px;padding:8px 12px;margin:8px 0}.tpxb summary{font-weight:700;cursor:pointer}.tpxr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line,#eee)}.tpxr small{display:block;opacity:.7;font-size:12px}.tnot b.tnx{color:#b91c1c!important}
 .tnot{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;border:1.5px solid var(--line,#dde3ee);background:var(--card,#fff);color:inherit;border-radius:14px;padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer}.tnot span{font-weight:800;font-size:14px}.tnot b{font-size:14px;font-weight:700}.tnot small{opacity:.7;font-size:12px}.tnot.hot{border-color:#f59e0b;background:#fff7e6}.tnot.hot b{color:#b45309}
 .newb{background:#16a34a;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800}
 .verb{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:9999;background:#1f4fbf;color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}.verb button{background:#fff;color:#1f4fbf;border:0;border-radius:8px;padding:6px 12px;font-weight:800}
@@ -20758,7 +20759,12 @@ function showLimit(){
   <a class="btn wa" href="${waLink(waMsg("Salam, Samir müəllim. HESABLA tətbiqinə 3-cü cihazdan daxil olmaq üçün icazə istəyirəm."))}" target="_blank" rel="noopener">WhatsApp ilə müraciət et</a>
   <button class="btn g" id="acR">🔄 Yenidən yoxla</button><button class="btn g" id="acN">Başqa nömrə ilə daxil ol</button>`);
  o.querySelector("#acR").onclick=()=>ping(true);o.querySelector("#acN").onclick=()=>{HREG=null;lsS("hs-reg",null);showReg()}}
+function showDevBlock(){
+ const o=ov(`<div class="acci">🚫</div><h2>Bu cihaz bloklanıb</h2><p>Bu cihazdan tətbiqə giriş müəllim tərəfindən bağlanıb.</p><p>Ətraflı məlumat üçün müəllimlə əlaqə saxlayın.</p>
+  <a class="btn wa" href="${waLink(waMsg("Salam, Samir müəllim. HESABLA tətbiqində cihazım bloklanıb."))}" target="_blank" rel="noopener">WhatsApp ilə müraciət et</a>
+  <button class="btn g" id="acR">🔄 Yenidən yoxla</button>`);o.querySelector("#acR").onclick=()=>ping(true)}
 function onPing(r){
+ if(r.dvblok){AST={dvb:1,at:Date.now()};lsS("hs-st",AST);if(!PK)return showDevBlock();return}
  if(r.dev==="limit"){AST={lim:1,at:Date.now()};lsS("hs-st",AST);return showLimit()}
  AST={blok:!!r.blok,ab:r.ab||"",kind:r.kind,end:r.end,at:Date.now()};lsS("hs-st",AST);
  if(r.blok&&!PK)return showBlock(r.ab);
@@ -20770,7 +20776,7 @@ function accBoot(){
  loadNote();qxLoad();
  if(PK&&!HREG){homeExtras();return}
  if(!HREG){if(/[?&]muellim\b/.test(location.search))return teacherOpen(true);return showReg()}
- if(AST&&!PK){if(AST.lim)showLimit();else if(AST.blok)showBlock(AST.ab);else if(AST.end&&AST.end<Date.now()&&AST.kind==="trial")showBlock("avto")}
+ if(AST&&!PK){if(AST.dvb)showDevBlock();else if(AST.lim)showLimit();else if(AST.blok)showBlock(AST.ab);else if(AST.end&&AST.end<Date.now()&&AST.kind==="trial")showBlock("avto")}
  ping()}
 
 /* ---------- ana səhifə: status + elan ---------- */
@@ -20778,8 +20784,8 @@ let NOTE=lsG("hs-note-c",null);
 function loadNote(){apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-note-c",NOTE);if(Array.isArray(r.yt)){YT=r.yt;lsS("hs-yt",YT)}homeExtras()}}).catch(()=>{})}
 function homeExtras(){const h=$("#hnote");if(!h)return;let s="";
  if(NOTE&&NOTE.at&&lsG("hs-note-r",0)!==NOTE.at)s+=`<div class="note"><h3>📢 ${esc(NOTE.t||"Elan")}</h3><p>${esc(NOTE.x||"")}</p><button id="ntR">Oxudum</button></div>`;
- if(SHEET_URL&&AST&&!AST.blok&&!AST.lim&&AST.end&&!PK){const d=daysLeft(AST.end);s+=`<div class="stp ${AST.kind}">${AST.kind==="pay"?`✅ Abunə aktivdir: ${fD(AST.end)}-dək (${d} gün)`:`🎁 Pulsuz istifadə: ${d} gün qalıb`}</div>`}
- s+=tnCard();h.innerHTML=s;const tc=$("#tnC");if(tc)tc.onclick=()=>go({v:"tp",tab:TN.u?"u":"f"});const b=$("#ntR");if(b)b.onclick=()=>{lsS("hs-note-r",NOTE.at);homeExtras()}}
+ if(SHEET_URL&&AST&&!AST.blok&&!AST.lim&&!AST.dvb&&AST.end&&!PK){const d=daysLeft(AST.end);s+=`<div class="stp ${AST.kind}">${AST.kind==="pay"?`✅ Abunə aktivdir: ${fD(AST.end)}-dək (${d} gün)`:`🎁 Pulsuz istifadə: ${d} gün qalıb`}</div>`}
+ s+=tnCard();h.innerHTML=s;const tc=$("#tnC");if(tc)tc.onclick=()=>go({v:"tp",tab:TN.u||TN.a?"u":"f"});const b=$("#ntR");if(b)b.onclick=()=>{lsS("hs-note-r",NOTE.at);homeExtras()}}
 
 /* ---------- ☁️ irəliləyiş ---------- */
 let syT=0,syOn=false;
@@ -20798,10 +20804,11 @@ function teacherOpen(fromReg){
  o.querySelector("#tpB").onclick=()=>{$("#tpB").disabled=true;api({a:"tlogin",p:$("#tpP").value}).then(r=>{$("#tpB").disabled=false;
    if(r.ok){PK=r.key;lsS("hs-pk",PK);ovHide();go({v:"tp",tab:"u"})}else $("#tpE").textContent=r.error==="wait"?"5 səhv cəhd: 15 dəqiqə gözləyin.":r.error==="nopass"?"Kod.gs-də şifrə yazılmayıb.":"Şifrə yanlışdır."}).catch(()=>{$("#tpB").disabled=false;$("#tpE").textContent="Bağlantı alınmadı."})}}
 const HDEMO=(()=>{const n=Date.now(),D=864e5;return{u:[{tel:"551234567",ad:"Aysu",soyad:"Məmmədova",qeyd:n-2*D,son:n-3600e3,blok:false,ab:"",pay:0,m:0,end:0,tch:false,lim:2,dv:1,dvl:[{n:"iPhone",l:n-3600e3}]},{tel:"702223344",ad:"Murad",soyad:"Əliyev",qeyd:n-9*D,son:n-D,blok:true,ab:"avto",pay:0,m:0,end:0,tch:false,lim:2,dv:2,dvl:[{n:"Android",l:n-D},{n:"Windows",l:n-2*D}]},{tel:"503334455",ad:"Leyla",soyad:"Hüseynova",qeyd:n-20*D,son:n-7200e3,blok:false,ab:"",pay:n-10*D,m:2,end:n+51*D,tch:false,lim:2,dv:1,dvl:[{n:"iPhone",l:n-7200e3}]}],
+ a:[{id:"d1",at:n-3e6,dn:"Android",dev:"demo1",tel:"709998877",ad:"Nərmin Quliyeva",otel:"702223344",oad:"Murad Əliyev"}],b:[],
  f:[{id:"1",at:n-5e6,tel:"551234567",ad:"Aysu",soyad:"Məmmədova",x:"Faiz mövzusuna daha çox məsələ əlavə edin, çox xoşuma gəldi!",st:"Yeni"},{id:"2",at:n-9e7,tel:"503334455",ad:"Leyla",soyad:"Hüseynova",x:"Lövhədə hesabla çox rahatdır, təşəkkürlər.",st:"Oxundu"}]}})();
-let TPD={u:null,f:null,flt:"all",q:"",payFor:"",delFor:""};
-function tpLoad(what){if(PK==="demo"){TPD.u=HDEMO.u;TPD.f=HDEMO.f;return Promise.resolve()}
- const ps=[];if(what!=="f")ps.push(api({a:"users",key:PK}).then(r=>{if(r.error==="key"){PK="";lsS("hs-pk","");throw new Error("key")}if(r.ok)TPD.u=r.rows}));
+let TPD={u:null,f:null,a:[],b:[],flt:"all",q:"",payFor:"",delFor:""};
+function tpLoad(what){if(PK==="demo"){TPD.u=HDEMO.u;TPD.f=HDEMO.f;TPD.a=HDEMO.a;TPD.b=HDEMO.b;return Promise.resolve()}
+ const ps=[];if(what!=="f")ps.push(api({a:"users",key:PK}).then(r=>{if(r.error==="key"){PK="";lsS("hs-pk","");throw new Error("key")}if(r.ok){TPD.u=r.rows;TPD.a=r.al||[];TPD.b=r.bl||[]}}));
  if(what!=="u")ps.push(api({a:"fbs",key:PK}).then(r=>{if(r.ok)TPD.f=r.rows}));
  if(what!=="u"&&what!=="f")ps.push(apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-note-c",NOTE);if(Array.isArray(r.yt)){YT=r.yt;lsS("hs-yt",YT)}}}));
  return Promise.all(ps).then(()=>{tnCalc()})}
@@ -20811,12 +20818,19 @@ async function tpAct(o,msg){if(PK==="demo"){toast("Dizayn baxışı: GitHub vers
  try{const r=await api(Object.assign({key:PK},o));if(!r.ok)throw new Error(r.error);if(msg)toast(msg);await tpLoad(st.tab==="f"?"f":"u");render()}catch(e){toast("Alınmadı: "+e.message)}}
 function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Dizayn baxışı":"HESABLA");
  const nNew=(TPD.f||[]).filter(f=>f.st!=="Oxundu").length;
- const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər${TN&&TN.u?` <i>${TN.u}</i>`:""}</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button><button data-t="y" class="${tab==="y"?"on":""}">▶️ Videolar</button><button id="tpRf" class="rf">🔄 Yenilə</button></nav>`;
+ const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər${TN&&(TN.u+TN.a)?` <i>${TN.u+TN.a}</i>`:""}</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button><button data-t="y" class="${tab==="y"?"on":""}">▶️ Videolar</button><button id="tpRf" class="rf">🔄 Yenilə</button></nav>`;
  if(TPD.u===null||TPD.f===null){app.innerHTML=`<h1>Müəllim paneli</h1>${tabs}<p class="lead">Yüklənir…</p>`;tpLoad().then(render).catch(e=>{if(e.message==="key"){toast("Yenidən daxil olun");go({v:"home"})}else app.innerHTML+=`<p class="accerr">Bağlantı alınmadı.</p>`});bindT();return}
  let body="";
  if(tab==="u"){const SU=TNS.u,U=TPD.u.slice().sort((a,b)=>((b.qeyd>SU)-(a.qeyd>SU))||b.son-a.son),cnt={all:U.length,trl:0,pay:0,blk:0};U.forEach(u=>{const k=uStat(u)[0];if(cnt[k]!==undefined)cnt[k]++});
   const q=TPD.q.toLowerCase(),L=U.filter(u=>(TPD.flt==="all"||uStat(u)[0]===TPD.flt)&&(!q||(u.ad+" "+u.soyad+" "+u.tel).toLowerCase().includes(q)));
-  body=`<div class="tpc">${[["all","Hamısı"],["trl","Sınaqda"],["pay","Abunəçi"],["blk","Bloklu"]].map(([k,n])=>`<button data-f="${k}" class="${TPD.flt===k?"on":""}">${n} <b>${cnt[k]}</b></button>`).join("")}</div>
+  const AL=(TPD.a||[]).slice().sort((a,b)=>b.at-a.at),BL=TPD.b||[];
+  body=AL.map(a=>`<div class="tpx"><b>⚠️ Bu cihazda 5 günlük pulsuz müddət bitib və indi fərqli nömrə ilə qeydiyyatdan keçib</b>
+   <small>📱 Cihaz: ${esc(a.dn||"?")} · ${fDT(a.at)}</small>
+   <p>Əvvəlki: <b>${esc(a.oad)}</b> · <a href="https://wa.me/994${a.otel}" target="_blank" rel="noopener">+994 ${fmtTel(a.otel)}</a> <span class="pill2 ublk">sınaq bitib, abunə yoxdur</span></p>
+   <p>Yeni: <b>${esc(a.ad)}</b> · <a href="https://wa.me/994${a.tel}" target="_blank" rel="noopener">+994 ${fmtTel(a.tel)}</a></p>
+   <div class="tpb"><a class="wab" href="https://wa.me/994${a.tel}" target="_blank" rel="noopener">📞 WhatsApp</a><button data-xb="${esc(a.dev)}">🚫 Cihazı blokla</button><button data-xo="${esc(a.id)}">✓ Normaldır</button></div></div>`).join("")
+  +(BL.length?`<details class="tpxb"><summary>🚫 Bloklanmış cihazlar (${BL.length})</summary>${BL.map(d=>`<div class="tpxr"><span>📱 ${esc(d.dn||"?")}<small>${d.tels.map(t=>"+994 "+fmtTel(t)).join(", ")}</small></span><button data-xu="${esc(d.dev)}">✅ Bloku aç</button></div>`).join("")}</details>`:"")
+  +`<div class="tpc">${[["all","Hamısı"],["trl","Sınaqda"],["pay","Abunəçi"],["blk","Bloklu"]].map(([k,n])=>`<button data-f="${k}" class="${TPD.flt===k?"on":""}">${n} <b>${cnt[k]}</b></button>`).join("")}</div>
   <input class="fsearch" id="tpQ" placeholder="Axtar: ad, soyad, nömrə" value="${esc(TPD.q)}">
   ${L.map(u=>{const[k,s]=uStat(u);return`<div class="tpu u${k}"><div class="tpn"><b>${u.qeyd>SU?`<span class="newb">🆕 Yeni</span> `:""}${esc(u.ad)} ${esc(u.soyad)}</b><a href="https://wa.me/994${u.tel}" target="_blank" rel="noopener">+994 ${fmtTel(u.tel)}</a></div>
    <div class="tps"><span class="pill2 u${k}">${s}</span><small>Qeydiyyat: ${fD(u.qeyd)} · Son giriş: ${fDT(u.son)}</small><small>📱 Cihaz: ${u.dv||0}/${u.lim||2}${(u.dvl||[]).length?" · "+u.dvl.map(d=>esc(d.n||"?")).join(", "):""}</small></div>
@@ -20840,6 +20854,7 @@ function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Diz
  on("[data-bl]",b=>tpAct({a:"block",tel:b.dataset.bl,v:true},"Bloklandı"));on("[data-ub]",b=>tpAct({a:"block",tel:b.dataset.ub,v:false},"Blok açıldı"));
  on("[data-dp]",b=>tpAct({a:"devp",tel:b.dataset.dp},"Əlavə cihaz icazəsi verildi"));on("[data-dr]",b=>tpAct({a:"dvreset",tel:b.dataset.dr},"Cihazlar sıfırlandı"));
  on("[data-del]",b=>{TPD.delFor=b.dataset.del;TPD.payFor="";render()});on("[data-del2]",b=>{TPD.delFor="";tpAct({a:"del",tel:b.dataset.del2},"Silindi")});
+ on("[data-xb]",b=>tpAct({a:"dxblk",dev:b.dataset.xb,v:true},"Cihaz bloklandı"));on("[data-xu]",b=>tpAct({a:"dxblk",dev:b.dataset.xu,v:false},"Cihazın bloku açıldı"));on("[data-xo]",b=>tpAct({a:"dxok",id:b.dataset.xo},"Xəbərdarlıq bağlandı"));
  on("[data-rd]",b=>tpAct({a:"fbset",id:b.dataset.rd,st:"Oxundu"}));on("[data-fd]",b=>tpAct({a:"fbset",id:b.dataset.fd,del:true},"Silindi"));
  const ySave=async(L,msg)=>{if(PK==="demo"){YT=L;lsS("hs-yt",YT);render();toast("Dizayn baxışı: yalnız bu cihazda");return}try{const r=await api({a:"yt",key:PK,list:L});if(!r.ok)throw new Error(r.error);YT=r.yt||L;lsS("hs-yt",YT);toast(msg);render()}catch(e){toast("Alınmadı: "+(e.message||""))}};
  const yA=$("#yA");if(yA)yA.onclick=()=>{const id=ytId($("#yU").value),t=$("#yT").value.trim();if(!id){toast("YouTube linki düzgün deyil");return}if(YT.some(v=>v.id===id)){toast("Bu video artıq var");return}ySave([{id,t:t||"Video"}].concat(YT),"Video əlavə olundu ✓")};
@@ -20925,7 +20940,7 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222093115";
+const HVER="20261222095802";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(f){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
@@ -20934,12 +20949,12 @@ let VPEND="",LACT=Date.now();
 ["pointerdown","keydown","touchstart"].forEach(e=>document.addEventListener(e,()=>{LACT=Date.now()},true));
 function verGo(f){if(!VPEND)return;try{if(new URLSearchParams(location.search).get("v")===VPEND||sessionStorage.getItem("hs-vt")===VPEND)return}catch(e){}if(st.v==="quiz"||document.querySelector("#board:not(.hidden)"))return;if(st.v!=="home")return;if(!f&&Date.now()-LACT<6e4)return;let t={};try{t=JSON.parse(localStorage.getItem("hs-vtry")||"{}")}catch(e){}if(t.v===VPEND&&Date.now()-t.at<6e5)return;try{localStorage.setItem("hs-vtry",JSON.stringify({v:VPEND,at:Date.now()}))}catch(e){}try{sessionStorage.setItem("hs-vt",VPEND)}catch(e){}location.replace(verURL(VPEND))}
 let TN=null,TNS=lsG("hs-tns",null)||{u:Date.now(),f:0};
-function tnCalc(){if(!TPD.u||!TPD.f)return;TN={u:TPD.u.filter(u=>u.qeyd>TNS.u&&!u.tch).length,f:TPD.f.filter(f=>f.st!=="Oxundu").length,n:TPD.u.length}}
+function tnCalc(){if(!TPD.u||!TPD.f)return;TN={a:(TPD.a||[]).length,u:TPD.u.filter(u=>u.qeyd>TNS.u&&!u.tch).length,f:TPD.f.filter(f=>f.st!=="Oxundu").length,n:TPD.u.length}}
 function tnCard(){if(!PK||PK==="demo"||!TN)return"";
- return`<button class="tnot${TN.u||TN.f?" hot":""}" id="tnC"><span>👩‍🏫 Müəllim paneli</span><b>👥 ${TN.u?TN.u+" yeni istifadəçi":"Yeni istifadəçi yoxdur"}</b><b>✍️ ${TN.f?TN.f+" yeni rəy":"Yeni rəy yoxdur"}</b><small>Cəmi ${TN.n} istifadəçi · toxunun ›</small></button>`}
+ return`<button class="tnot${TN.u||TN.f||TN.a?" hot":""}" id="tnC"><span>👩‍🏫 Müəllim paneli</span>${TN.a?`<b class="tnx">⚠️ ${TN.a} cihaz xəbərdarlığı</b>`:""}<b>👥 ${TN.u?TN.u+" yeni istifadəçi":"Yeni istifadəçi yoxdur"}</b><b>✍️ ${TN.f?TN.f+" yeni rəy":"Yeni rəy yoxdur"}</b><small>Cəmi ${TN.n} istifadəçi · toxunun ›</small></button>`}
 let tnBusy=false;
 function tnLoad(){if(!SHEET_URL||!PK||PK==="demo"||tnBusy)return;tnBusy=true;
- Promise.all([api({a:"users",key:PK}),api({a:"fbs",key:PK})]).then(([u,f])=>{if(u&&u.ok)TPD.u=u.rows;if(f&&f.ok)TPD.f=f.rows;tnCalc();homeExtras();
+ Promise.all([api({a:"users",key:PK}),api({a:"fbs",key:PK})]).then(([u,f])=>{if(u&&u.ok){TPD.u=u.rows;TPD.a=u.al||[];TPD.b=u.bl||[]}if(f&&f.ok)TPD.f=f.rows;tnCalc();homeExtras();
   if(st.v==="tp"&&(st.tab||"u")!=="n"&&(st.tab||"u")!=="y"&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))&&!TPD.payFor&&!TPD.delFor)render()}).catch(()=>{}).finally(()=>{tnBusy=false})}
 function tnSeen(){if(st.v==="tp"&&(st.tab||"u")==="u"&&TPD.u){TNS.u=Date.now();lsS("hs-tns",TNS)}}
 let tnT=0,verT=0;

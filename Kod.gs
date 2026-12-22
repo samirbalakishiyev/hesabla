@@ -4,6 +4,7 @@
    • qeydiyyatdan 5 gün sonra avtomatik bloklanır
    • müəllim panelində "💳 Ödəniş edib" → 1, 2, 4 və ya 6 ay seçilir; müddət həmin gündən hesablanır
    • bir nömrə maksimum 2 cihazda; 3-cü cihaz üçün müəllim "+1 cihaz" icazəsi verir
+   • 🕵️ bir cihazda 5 günlük sınaq bitib (abunə yoxdur) və sonra başqa nömrə ilə qeydiyyat olarsa → müəllim panelində xəbərdarlıq; müəllim cihazı bloklaya bilər
    • ▶️ YouTube videoları müəllim panelindən əlavə olunur ("Ayarlar" vərəqi, B1)
    • ✏️ Müəllim hər sualı redaktə edə bilir (düzəlişlər "Ayarlar" vərəqində)
    • Rəylər ("Oxudum"), Elan lövhəsi, İrəliləyiş (eyni nömrə ilə başqa cihazda nəticələr geri gəlir)
@@ -66,6 +67,9 @@ function leftOf(r, now) {
 function ping(o, now) {
   const tel = cleanTel(o.tel); if (tel.length !== 9) return { ok: false, error: 'tel' };
   const s = usersSheet(), v = allRows(s); let i = findRow(v, tel), r;
+  /* 🕵️ cihaz izi: bloklanmış cihaz / yeni nömrə xəbərdarlığı */
+  const dx = (i >= 0 && isTrue(v[i][10])) ? null : dxCheck_(tel, o, v, now);
+  if (dx && dx.blk) return { ok: true, dvblok: true };
   if (i < 0) {
     r = ["'" + tel, String(o.ad || '').slice(0, 60), String(o.soyad || '').slice(0, 60), new Date(now), new Date(now), false, '', '', '', '', false, false, DEV_MAX];
     i = v.length; v.push(r);
@@ -133,6 +137,79 @@ function dvAllow_(tel, dev, dn, now, lim) {
   return true;
 }
 function dvReset_(tel) { const s = dvSheet_(), r = dvFind_(s, tel); if (r) s.deleteRow(r); }
+
+/* ---------- 🕵️ Cihaz izi: hansı cihazdan hansı nömrələr girib ---------- */
+const XL = ['Tarix', 'Cihaz', 'Cihaz kodu', 'Yeni nömrə', 'Yeni ad', 'Əvvəlki nömrə', 'Əvvəlki ad', 'Status', 'ID'];
+function dxSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let s = ss.getSheetByName('Cihaz izi');
+  if (!s) { s = ss.insertSheet('Cihaz izi'); s.appendRow(['Cihaz kodu', 'Cihaz', 'Nömrələr (avtomatik — dəyişməyin)', 'Bloklanıb', 'Yenilənib']); s.getRange(1, 1, 1, 5).setFontWeight('bold'); s.setFrozenRows(1); s.setColumnWidth(3, 320); }
+  return s;
+}
+function xSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let s = ss.getSheetByName('Xəbərdarlıqlar');
+  if (!s) { s = ss.insertSheet('Xəbərdarlıqlar'); s.appendRow(XL); s.getRange(1, 1, 1, XL.length).setFontWeight('bold'); s.setFrozenRows(1); }
+  return s;
+}
+const dxId_ = d => String(d || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 24);
+function dxFind_(s, dev) {
+  const n = s.getLastRow(); if (n < 2) return 0;
+  const c = s.getRange(2, 1, n - 1, 1).createTextFinder(dev).matchEntireCell(true).findNext();
+  return c ? c.getRow() : 0;
+}
+function dxCheck_(tel, o, v, now) {
+  const dev = dxId_(o.dev); if (!dev) return null;
+  const s = dxSheet_(), r = dxFind_(s, dev);
+  let row = r ? s.getRange(r, 1, 1, 5).getValues()[0] : ["'" + dev, '', '[]', false, ''];
+  if (isTrue(row[3])) return { blk: true };
+  let L = []; try { L = JSON.parse(row[2] || '[]'); } catch (e) {} if (!Array.isArray(L)) L = [];
+  if (L.some(x => x.t === tel)) return null;
+  const dn = String(o.dn || row[1] || '').slice(0, 40);
+  /* əvvəlki nömrələrdən biri: müəllim deyil, heç abunə olmayıb, 5 günlük sınağı bitib */
+  const old = L.map(x => v[findRow(v, x.t)]).filter(u => u && !isTrue(u[10]) && !ms(u[9]) && now - ms(u[3]) >= TRIAL_DAYS * DAY);
+  if (old.length) {
+    const u = old[old.length - 1], xs = xSheet_(), id = dev + '|' + now;
+    xs.appendRow([new Date(now), dn, "'" + dev, "'" + tel, (String(o.ad || '') + ' ' + String(o.soyad || '')).trim().slice(0, 120),
+      "'" + cleanTel(u[0]), (String(u[1]) + ' ' + String(u[2])).trim(), 'Yeni', "'" + id]);
+    xs.getRange(xs.getLastRow(), 1).setNumberFormat(DF);
+  }
+  L.push({ t: tel, f: now });
+  const nr = ["'" + dev, dn, JSON.stringify(L), false, new Date(now)];
+  if (r) s.getRange(r, 1, 1, 5).setValues([nr]); else s.appendRow(nr);
+  s.getRange(r || s.getLastRow(), 5).setNumberFormat(DF);
+  return null;
+}
+function dxList_() {
+  const xs = SpreadsheetApp.getActive().getSheetByName('Xəbərdarlıqlar'), ds = SpreadsheetApp.getActive().getSheetByName('Cihaz izi');
+  const al = [], bl = [];
+  if (xs && xs.getLastRow() > 1) xs.getRange(2, 1, xs.getLastRow() - 1, XL.length).getValues().forEach(r => {
+    if (String(r[7]) === 'Yeni') al.push({ id: String(r[8]).replace(/^'/, ''), at: ms(r[0]), dn: String(r[1]), dev: dxId_(r[2]), tel: cleanTel(r[3]), ad: String(r[4]), otel: cleanTel(r[5]), oad: String(r[6]) });
+  });
+  if (ds && ds.getLastRow() > 1) ds.getRange(2, 1, ds.getLastRow() - 1, 5).getValues().forEach(r => {
+    if (isTrue(r[3])) { let L = []; try { L = JSON.parse(r[2] || '[]'); } catch (e) {} bl.push({ dev: dxId_(r[0]), dn: String(r[1]), tels: (Array.isArray(L) ? L : []).map(x => x.t) }); }
+  });
+  return { al: al, bl: bl };
+}
+function dxSet_(o, now) {
+  const dev = dxId_(o.dev);
+  if (o.a === 'dxblk') {
+    if (!dev) return { ok: false, error: 'dev' };
+    const s = dxSheet_(), r = dxFind_(s, dev); if (!r) return { ok: false, error: 'dev' };
+    s.getRange(r, 4).setValue(!!o.v);
+  }
+  /* xəbərdarlıq bağlanır: "Normaldır" və ya cihaz bloklananda */
+  const xs = xSheet_(), n = xs.getLastRow();
+  if (n > 1) {
+    const v = xs.getRange(2, 1, n - 1, XL.length).getValues();
+    v.forEach((r, i) => {
+      if (String(r[7]) !== 'Yeni') return;
+      if ((o.a === 'dxok' && String(r[8]).replace(/^'/, '') === String(o.id)) || (o.a === 'dxblk' && o.v && dxId_(r[2]) === dev))
+        xs.getRange(i + 2, 8).setValue(o.a === 'dxok' ? 'Normaldır' : 'Bloklandı');
+    });
+  }
+  return { ok: true };
+}
 function dvMap_() {
   const s = SpreadsheetApp.getActive().getSheetByName('Cihazlar'), m = {};
   if (!s || s.getLastRow() < 2) return m;
@@ -272,7 +349,8 @@ function doPost(e) {
     if (o.a === 'fb') return out(fbAdd(o, now));
     if (o.a === 'fbmine') { const tel = cleanTel(o.tel); return out({ ok: true, rows: tel ? fbRows().filter(f => f.tel === tel).map(f => ({ id: f.id, at: f.at, x: f.x, st: f.st })) : [] }); }
     if (String(o.key || '') !== panelKey()) return out({ ok: false, error: 'key' });
-    if (o.a === 'users') return out({ ok: true, rows: listUsers(now), now: now });
+    if (o.a === 'users') return out(Object.assign({ ok: true, rows: listUsers(now), now: now }, dxList_()));
+    if (o.a === 'dxblk' || o.a === 'dxok') return out(dxSet_(o, now));
     if (o.a === 'fbs') return out({ ok: true, rows: fbRows() });
     if (o.a === 'fbset') return out(fbSet(o, now));
     if (['pay', 'unpay', 'block', 'tch', 'devp', 'dvreset', 'ren', 'del'].indexOf(o.a) >= 0) return out(setUser(o, now));
