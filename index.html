@@ -403,7 +403,7 @@ header.home{display:none}
       <button class="blk" id="openBooks" style="--c:#7a3cff"><span class="bi">5–11</span><span class="bt"><b>Sinif dərslikləri</b><small id="bks">Dərsliklər üzrə mövzular və tasklar</small></span><span class="chev">›</span></button>
       <button class="blk" id="open9" style="--c:#2e9e4f"><span class="bi">9</span><span class="bt"><b>9 buraxılış</b><small id="b9s"></small><span class="bar"><i id="p9"></i></span></span><span class="chev">›</span></button>
       <button class="blk" id="open11" style="--c:#e5487a"><span class="bi">11</span><span class="bt"><b>11 buraxılış</b><small id="b11s"></small><span class="bar"><i id="p11"></i></span></span><span class="chev">›</span></button>
-      <button class="blk" id="openForm" style="--c:#1f6fd6"><span class="bi">📐</span><span class="bt"><b>Düsturlar</b><small>Bax, əzbərlə, yoxla · 8–11-ci siniflər</small></span><span class="chev">›</span></button>
+      <button class="blk" id="openForm" style="--c:#1f6fd6"><span class="bi">📐</span><span class="bt"><b>Düsturlar</b><small>Bax, əzbərlə, yoxla · 8–11-ci siniflər və 11 buraxılış</small></span><span class="chev">›</span></button>
       <button class="blk" id="openIz" style="--c:#0e8f8f"><span class="bi">💡</span><span class="bt"><b>Nəzəriyyə</b><small id="bizs">Mövzuların sadə dildə izahı</small></span><span class="chev">›</span></button>
       <button class="blk" id="openAnim" style="--c:#1f7a63"><span class="bi">🎬</span><span class="bt"><b>Animasiyalı izahlar</b><small>Düsturlar canlı animasiya ilə · özün sına</small></span><span class="chev">›</span></button>
       <button class="blk soon" id="openSin" style="--c:#f2a516"><span class="bi">Σ</span><span class="bt"><b>Sınaqlar</b><small>Bütün mövzulardan qarışıq sınaqlar</small></span><span class="soonb">Tezliklə</span></button>
@@ -23651,6 +23651,217 @@ const FORM={
  ],
 },
 };
+/*B11F*/FORM.b11={
+ b11s0:[
+  F('Bölünmə əlamətləri','3 və 9: rəqəmlər cəmi bölünür; 4: son iki rəqəm; 8: son üç rəqəm','25: son iki rəqəm 00, 25, 50, 75; 11: tək və cüt yerlərdəki rəqəmlər cəmlərinin fərqi 11-ə bölünür','7452 → 7 + 4 + 5 + 2 = 18 ⇒ 9-a bölünür','0',[M('Hansı ədəd 9-a bölünür?',['4365','4366','4375','4385'],'4 + 3 + 6 + 5 = 18.'),M('Hansı ədəd 4-ə bölünür?',['5732','5738','5734','5730'],'32 ədədi 4-ə bölünür.')]),
+  F('Bölənlərin sayı','a = p₁^k₁ · p₂^k₂ · … ⇒ bölənlərin sayı (k₁ + 1)(k₂ + 1)…','p₁, p₂ — sadə vuruqlar','72 = 2³ · 3² ⇒ (3 + 1)(2 + 1) = 12','0',[T('180 ədədinin neçə natural böləni var?','18','180 = 2² · 3² · 5 ⇒ 3 · 3 · 2.'),T('2⁴ · 5² ədədinin neçə natural böləni var?','15','5 · 3.')]),
+  F('ƏBOB və ƏKOK','ƏBOB(a; b) · ƏKOK(a; b) = a · b','ƏBOB — ortaq sadə vuruqların kiçik dərəcələri, ƏKOK — bütün vuruqların böyük dərəcələri','ƏBOB(12; 18) = 6, ƏKOK = 36, 6 · 36 = 12 · 18','0',[T('ƏBOB(24; 36) = ?','12','24 = 2³·3, 36 = 2²·3².'),T('ƏBOB(a; b) = 6, a · b = 540. ƏKOK(a; b) = ?','90','540/6.')]),
+  F('Qalıqlı bölmə','a = b · q + r,  0 ≤ r < b','q — tam qismət, r — qalıq','47 = 6 · 7 + 5','0',[T('100-ü 7-yə böldükdə qalıq neçədir?','2','7 · 14 = 98.'),T('Ədədi 9-a böldükdə qismət 5, qalıq 4-dür. Ədəd = ?','49','9 · 5 + 4.')]),
+  F('Ardıcıl natural ədədlərin cəmi','1 + 2 + … + n = n(n + 1)/2','n — son ədəd','1 + 2 + … + 20 = 210','0',[T('1 + 2 + … + 30 = ?','465','30 · 31/2.'),T('İlk n tək ədədin cəmi n²-dir. 1 + 3 + … + 19 = ?','100','10 tək ədəd.')]),
+ ],
+ b11s1:[
+  F('Kəsrlərin toplanması','a/b + c/d = (ad + bc)/(bd)','b, d ≠ 0; ortaq məxrəc ƏKOK ilə seçilir','1/4 + 1/6 = 3/12 + 2/12 = 5/12','1',[T('2/3 + 1/4 = ? (kəsrlə)','11/12','8/12 + 3/12.'),T('5/6 − 3/8 = ? (kəsrlə)','11/24','20/24 − 9/24.')]),
+  F('Kəsrlərin vurulması və bölünməsi','a/b · c/d = ac/(bd);  a/b : c/d = ad/(bc)','Bölmədə ikinci kəsr çevrilir','3/4 : 9/8 = 3/4 · 8/9 = 2/3','1',[T('4/5 · 15/16 = ? (kəsrlə)','3/4','60/80.'),T('2/7 : 4/21 = ? (kəsrlə)','3/2','2/7 · 21/4.')]),
+  F('Dövri kəsr','0,(a) = a/9;  0,(ab) = ab/99;  0,a(b) = (ab − a)/90','Dövr — təkrarlanan rəqəmlər qrupu','0,(36) = 36/99 = 4/11','1',[T('0,(7) adi kəsrlə = ?','7/9','a/9.'),T('0,1(6) adi kəsrlə = ?','1/6','(16 − 1)/90 = 15/90.')]),
+  F('Ədədin hissəsi','a ədədinin m/n hissəsi = a · m/n;  m/n hissəsi b olan ədəd = b : m/n','Hissəni tapmaq — vurma, ədədi tapmaq — bölmə','60-ın 3/4-ü = 45','1',[T('84-ün 5/7 hissəsi = ?','60','84 · 5/7.'),T('2/3 hissəsi 18 olan ədəd = ?','27','18 : 2/3.')]),
+ ],
+ b11s2:[
+  F('Faiz','a ədədinin p%-i = a · p/100;  p%-i b olan ədəd = b · 100/p','1% = 0,01','250-nin 12%-i = 30','2',[T('480-in 15%-i = ?','72','480 · 0,15.'),T('20%-i 36 olan ədəd = ?','180','36 · 100/20.')]),
+  F('Ədədin artırılması və azaldılması','a-nı p% artırsaq: a(1 + p/100);  azaltsaq: a(1 − p/100)','Ardıcıl dəyişmələrdə vuruqlar vurulur','200-ü 10% artırıb 10% azaltsaq: 200 · 1,1 · 0,9 = 198','2',[T('Qiymət 80 manat idi, 25% artdı. Yeni qiymət = ?','100','80 · 1,25.'),T('Qiymət əvvəl 20% artırıldı, sonra 20% endirildi. Son qiymət ilkin qiymətin neçə faizidir?','96','1,2 · 0,8 = 0,96.')]),
+  F('Mürəkkəb faiz','Aₙ = A₀(1 + p/100)ⁿ','A₀ — ilkin məbləğ, n — dövrlərin sayı','1000 manat, illik 10%, 2 il: 1000 · 1,1² = 1210','2',[T('500 manat illik 20% ilə 2 il sonra neçə manat olar?','720','500 · 1,44.'),T('Hər il 10% azalan 2000 manat 2 ildən sonra = ?','1620','2000 · 0,81.')]),
+  F('Tənasüb','a : b = c : d  ⇔  ad = bc','a, d — kənar hədlər, b, c — orta hədlər','x : 4 = 15 : 6 ⇒ x = 10','2',[T('x : 6 = 10 : 15. x = ?','4','15x = 60.'),T('3 : x = 12 : 20. x = ?','5','12x = 60.')]),
+  F('Mütənasib bölmə','S-i a : b : c nisbətində bölmək: k = S/(a + b + c), hissələr ak, bk, ck','k — bir hissənin qiyməti','60-ı 1 : 2 : 3 nisbətində: 10, 20, 30','2',[T('84-ü 3 : 4 nisbətində böldükdə böyük hissə = ?','48','84/7 · 4.'),T('90-ı 2 : 3 : 4 nisbətində böldükdə kiçik hissə = ?','20','90/9 · 2.')]),
+ ],
+ b11s3:[
+  F('Modul','|a| = a (a ≥ 0);  |a| = −a (a < 0)','|a − b| — koordinat düz xəttində məsafə','|−7| = 7,  |3 − 8| = 5','3',[T('|2 − √9| = ?','1','|2 − 3|.'),M('|x − 3| = 5 tənliyinin kökləri:',['8 və −2','8','−8 və 2','2'],'x − 3 = ±5.')]),
+  F('Ədədi orta','Ədədi orta = (a₁ + a₂ + … + aₙ)/n','n — ədədlərin sayı','2, 4, 9 → 15/3 = 5','3',[T('4, 7, 10, 15 ədədlərinin ədədi ortası = ?','9','36/4.'),T('5 ədədin ədədi ortası 8-dir. Onların cəmi = ?','40','5 · 8.')]),
+  F('Standart şəkil','a = m · 10ⁿ,  1 ≤ m < 10','n — tam ədəd','0,00052 = 5,2 · 10⁻⁴','3',[M('34 000 standart şəkildə:',['3,4 · 10⁴','34 · 10³','0,34 · 10⁵','3,4 · 10³'],'1 ≤ m < 10.'),M('0,0071 standart şəkildə:',['7,1 · 10⁻³','71 · 10⁻⁴','7,1 · 10⁻²','0,71 · 10⁻²'],'m = 7,1.')]),
+ ],
+ b11s4:[
+  F('Cəmin kvadratı','(a + b)² = a² + 2ab + b²','Fərqin kvadratı: (a − b)² = a² − 2ab + b²','(x + 3)² = x² + 6x + 9','4',[T('a + b = 7, ab = 10 olarsa, a² + b² = ?','29','49 − 20.'),T('102² = ?','10404','10000 + 400 + 4.')]),
+  F('Kvadratlar fərqi','a² − b² = (a − b)(a + b)','Tərsinə də istifadə olunur','53² − 47² = 6 · 100 = 600','4',[T('71² − 29² = ?','4200','42 · 100.'),T('a − b = 3, a + b = 8 olarsa, a² − b² = ?','24','3 · 8.')]),
+  F('Cəmin və fərqin kubu','(a ± b)³ = a³ ± 3a²b + 3ab² ± b³','İşarələr növbələşir (fərqdə)','(x + 1)³ = x³ + 3x² + 3x + 1','4',[T('(a + b)³-ün açılışında ab² hədd əmsalı = ?','3','3ab².'),T('11³ = ?','1331','1000 + 300 + 30 + 1.')]),
+  F('Kubların cəmi və fərqi','a³ ± b³ = (a ± b)(a² ∓ ab + b²)','Natamam kvadrat vuruğu','x³ − 8 = (x − 2)(x² + 2x + 4)','4',[T('a + b = 5, ab = 6 olarsa, a³ + b³ = ?','35','(a + b)³ − 3ab(a + b) = 125 − 90.'),M('x³ + 27 vuruqlara ayrılışı:',['(x + 3)(x² − 3x + 9)','(x + 3)(x² + 3x + 9)','(x − 3)(x² + 3x + 9)','(x + 3)³'],'a³ + b³.')]),
+ ],
+ b11s5:[
+  F('Ortaq vuruğu mötərizə xaricinə çıxarmaq','ab + ac = a(b + c)','Ən böyük ortaq vuruq çıxarılır','6x² − 9x = 3x(2x − 3)','5',[M('4a²b − 6ab² =',['2ab(2a − 3b)','2a(2ab − 3b²)','ab(4a − 6)','2b(2a² − 3ab)'],'Ortaq vuruq 2ab.'),M('x(y − 2) + 3(y − 2) =',['(y − 2)(x + 3)','(y + 2)(x + 3)','(y − 2)(x − 3)','3x(y − 2)'],'Ortaq vuruq y − 2.')]),
+  F('Kvadrat üçhədlinin vuruqlara ayrılması','ax² + bx + c = a(x − x₁)(x − x₂)','x₁, x₂ — ax² + bx + c = 0 tənliyinin kökləri','x² − 5x + 6 = (x − 2)(x − 3)','5',[M('x² + x − 12 =',['(x + 4)(x − 3)','(x − 4)(x + 3)','(x + 6)(x − 2)','(x − 6)(x + 2)'],'Köklər −4 və 3.'),M('2x² − 7x + 3 =',['(2x − 1)(x − 3)','(2x + 1)(x − 3)','(2x − 3)(x − 1)','(x − 1)(2x + 3)'],'Köklər 1/2 və 3.')]),
+  F('Qruplaşdırma üsulu','ax + ay + bx + by = (a + b)(x + y)','Hədlər cüt-cüt qruplaşdırılır','x³ + x² + x + 1 = (x + 1)(x² + 1)','5',[M('ab + 2a + 3b + 6 =',['(a + 3)(b + 2)','(a + 2)(b + 3)','(a + 6)(b + 1)','(a + 3)(b − 2)'],'a(b + 2) + 3(b + 2).'),M('x³ − 2x² − x + 2 =',['(x − 2)(x − 1)(x + 1)','(x − 2)(x² + 1)','(x + 2)(x − 1)(x + 1)','(x − 1)²(x + 2)'],'x²(x − 2) − (x − 2).')]),
+ ],
+ b11s6:[
+  F('Rasional kəsrin ixtisarı','(ac)/(bc) = a/b,  c ≠ 0','Surət və məxrəc vuruqlara ayrılır','(x² − 9)/(x + 3) = x − 3','6',[M('(a² − 4)/(a² + 2a) =',['(a − 2)/a','(a + 2)/a','a − 2','(a − 2)/(a + 2)'],'(a − 2)(a + 2)/(a(a + 2)).'),M('(x² − 6x + 9)/(x − 3) =',['x − 3','x + 3','1/(x − 3)','x − 9'],'(x − 3)²/(x − 3).')]),
+  F('Kəsrin təyin oblastı','A/B ifadəsi B ≠ 0 olduqda mənalıdır','Məxrəci sıfır edən qiymətlər çıxarılır','1/(x² − 4): x ≠ ±2','6',[M('(x + 1)/(x² − 5x) ifadəsi hansı qiymətlərdə mənasızdır?',['x = 0 və x = 5','x = −1','x = 5','x = 0'],'x(x − 5) = 0.'),T('5/(2x − 6) ifadəsinin mənasız olduğu x = ?','3','2x − 6 = 0.')]),
+  F('Kəsrlərin toplanması','A/B + C/D = (AD + BC)/(BD)','Məxrəclər vuruqlara ayrılıb ortaq məxrəc seçilir','1/x + 1/(x + 1) = (2x + 1)/(x(x + 1))','6',[M('1/(a − 1) − 1/(a + 1) =',['2/(a² − 1)','2a/(a² − 1)','−2/(a² − 1)','0'],'(a + 1 − a + 1)/(a² − 1).'),M('a/(a − b) + b/(b − a) =',['1','0','(a + b)/(a − b)','−1'],'(a − b)/(a − b).')]),
+ ],
+ b11s7:[
+  F('Hasilin və kəsrin kökü','ⁿ√(ab) = ⁿ√a · ⁿ√b;  ⁿ√(a/b) = ⁿ√a / ⁿ√b','a ≥ 0, b > 0 (cüt n üçün)','√18 = √9 · √2 = 3√2','7',[M('√75 sadələşdirin:',['5√3','3√5','25√3','15√5'],'√(25 · 3).'),T('√8 · √2 = ?','4','√16.')]),
+  F('Məxrəci irrasionallıqdan azad etmək','a/√b = a√b/b;  1/(√a − √b) = (√a + √b)/(a − b)','Qoşma ifadəyə vurulur','6/√3 = 2√3','7',[M('1/(√5 − 2) =',['√5 + 2','√5 − 2','(√5 + 2)/3','2 − √5'],'(√5 + 2)/(5 − 4).'),M('10/√5 =',['2√5','5√2','√5','10√5'],'10√5/5.')]),
+  F('Üstün xassələri','aᵐ · aⁿ = aᵐ⁺ⁿ;  aᵐ : aⁿ = aᵐ⁻ⁿ;  (aᵐ)ⁿ = aᵐⁿ','a ≠ 0 bölmədə','2³ · 2⁴ = 2⁷ = 128','7',[T('3⁵ : 3² = ?','27','3³.'),T('(2²)³ = ?','64','2⁶.')]),
+  F('Mənfi və kəsr üstlü qüvvət','a⁻ⁿ = 1/aⁿ;  a^(m/n) = ⁿ√(aᵐ);  a⁰ = 1','a > 0 kəsr üstdə','8^(2/3) = (∛8)² = 4','7',[T('27^(2/3) = ?','9','(∛27)².'),T('2⁻³ = ? (kəsrlə)','1/8','1/2³.')]),
+ ],
+ b11s8:[
+  F('Kvadrat tənliyin kökləri','ax² + bx + c = 0:  D = b² − 4ac,  x = (−b ± √D)/(2a)','D > 0 — iki kök, D = 0 — bir kök, D < 0 — kök yoxdur','x² − 5x + 6 = 0: D = 1, x = 2; 3','8',[T('x² − 7x + 10 = 0 tənliyinin böyük kökü = ?','5','D = 9.'),T('x² − 6x + 9 = 0 tənliyinin kökü = ?','3','D = 0.')]),
+  F('Viyet teoremi','x² + px + q = 0:  x₁ + x₂ = −p,  x₁ · x₂ = q','ax² + bx + c = 0: x₁ + x₂ = −b/a, x₁x₂ = c/a','x² − 8x + 15 = 0 → 3 + 5 = 8, 3 · 5 = 15','8',[T('x² + 3x − 10 = 0 köklərinin hasili = ?','−10','q = −10.'),T('2x² − 9x + 4 = 0 köklərinin cəmi = ?','4,5','9/2.')]),
+  F('Hərəkət məsələsi','S = v · t;  qarşı-qarşıya: v = v₁ + v₂;  eyni istiqamətdə: v = v₁ − v₂','Çay boyu: v₁ = v + v_çay, əksinə v − v_çay','120 km-ı 60 km/saat sürətlə 2 saata','8',[T('İki maşın arası 300 km, sürətləri 70 və 80 km/saat. Qarşı-qarşıya neçə saata görüşərlər?','2','300/150.'),T('Qayığın xüsusi sürəti 12, çayın sürəti 3 km/saat. Axın istiqamətində 45 km neçə saata gedər?','3','45/15.')]),
+  F('İş məsələsi','Birlikdə: 1/t = 1/t₁ + 1/t₂','t₁, t₂ — hər birinin işi ayrılıqda görmə vaxtı','6 və 3 saat: 1/t = 1/6 + 1/3 = 1/2 ⇒ t = 2','8',[T('Bir boru hovuzu 4, digəri 12 saata doldurur. Birlikdə neçə saata doldurarlar?','3','1/4 + 1/12 = 1/3.'),T('İki fəhlə birlikdə işi 6 günə, biri ayrılıqda 10 günə görür. Digəri neçə günə görər?','15','1/6 − 1/10 = 1/15.')]),
+ ],
+ b11s9:[
+  F('Əvəzetmə üsulu','Bir tənlikdən dəyişəni ifadə edib digərinə yazmaq','Xətti və qeyri-xətti sistemlərdə istifadə olunur','x + y = 5, x − y = 1 ⇒ x = 3, y = 2','9',[T('x + y = 7, x − y = 3. x = ?','5','2x = 10.'),T('y = 2x, x + y = 9. y = ?','6','3x = 9.')]),
+  F('Xətti sistemin həllərinin sayı','a₁x + b₁y = c₁, a₂x + b₂y = c₂: a₁/a₂ ≠ b₁/b₂ — bir həll; a₁/a₂ = b₁/b₂ ≠ c₁/c₂ — həll yoxdur; hamısı bərabər — sonsuz','Düz xətlər kəsişir / paraleldir / üst-üstə düşür','2x + 3y = 1, 4x + 6y = 5 — həlli yoxdur','9',[M('x + 2y = 3, 2x + 4y = 6 sisteminin neçə həlli var?',['sonsuz sayda','bir','yoxdur','iki'],'Bütün nisbətlər 1/2.'),T('a-nın hansı qiymətində 3x + ay = 1, 6x + 4y = 7 sisteminin həlli yoxdur?','2','3/6 = a/4 ≠ 1/7.')]),
+  F('Simmetrik sistem','x + y = s, xy = p ⇒ x, y — t² − st + p = 0 tənliyinin kökləri','Viyet teoremindən istifadə','x + y = 5, xy = 6 ⇒ (2; 3), (3; 2)','9',[T('x + y = 9, xy = 20. Böyük ədəd = ?','5','t² − 9t + 20 = 0.'),T('x + y = 4, xy = 3 olarsa, x² + y² = ?','10','16 − 6.')]),
+ ],
+ b11s10:[
+  F('Xətti bərabərsizlik','ax > b: a > 0 ⇒ x > b/a;  a < 0 ⇒ x < b/a','Mənfi ədədə bölərkən işarə dəyişir','−2x > 6 ⇒ x < −3','10',[M('−3x ≤ 12 bərabərsizliyinin həlli:',['x ≥ −4','x ≤ −4','x ≥ 4','x ≤ 4'],'İşarə dəyişir.'),T('5 − 2x > 1 bərabərsizliyini ödəyən ən böyük tam ədəd = ?','1','x < 2.')]),
+  F('Kvadrat bərabərsizlik','a > 0: (x − x₁)(x − x₂) < 0 ⇔ x₁ < x < x₂;  > 0 ⇔ x < x₁ və ya x > x₂','x₁ < x₂ — köklər','x² − 5x + 4 < 0 ⇔ 1 < x < 4','10',[M('x² − 9 > 0 bərabərsizliyinin həlli:',['x < −3 və ya x > 3','−3 < x < 3','x > 3','x > 9'],'(x − 3)(x + 3) > 0.'),T('x² − 4x − 5 ≤ 0 bərabərsizliyinin neçə tam həlli var?','7','−1 ≤ x ≤ 5.')]),
+  F('Modullu bərabərsizlik','|x| < a ⇔ −a < x < a;  |x| > a ⇔ x < −a və ya x > a','a > 0','|x − 2| < 3 ⇔ −1 < x < 5','10',[T('|x − 1| ≤ 2 bərabərsizliyinin neçə tam həlli var?','5','−1 ≤ x ≤ 3.'),M('|x + 3| > 1 bərabərsizliyinin həlli:',['x < −4 və ya x > −2','−4 < x < −2','x > −2','x < −4'],'x + 3 < −1 və ya x + 3 > 1.')]),
+  F('İntervallar üsulu','f(x) = (x − a)(x − b)… işarəsini köklərlə bölünmüş intervallarda yoxlamaq','Sağdan birinci intervalda (baş əmsal müsbət olduqda) işarə «+»','(x − 1)(x + 2)/(x − 3) ≥ 0','10',[M('(x − 2)/(x + 1) < 0 bərabərsizliyinin həlli:',['−1 < x < 2','x < −1','x > 2','x < −1 və ya x > 2'],'Köklər −1, 2.'),T('(x − 1)(x − 4) < 0 bərabərsizliyinin tam həllərinin cəmi = ?','5','2 + 3.')]),
+ ],
+ b11s11:[
+  F('Ədədi silsilənin n-ci həddi','aₙ = a₁ + (n − 1)d','d — fərq','a₁ = 3, d = 4: a₁₀ = 3 + 36 = 39','11',[T('a₁ = 5, d = 3. a₁₂ = ?','38','5 + 33.'),T('a₁ = 20, a₆ = 5. d = ?','−3','5d = −15.')]),
+  F('Ədədi silsilənin cəmi','Sₙ = (a₁ + aₙ)n/2 = (2a₁ + (n − 1)d)n/2','n — hədlərin sayı','2 + 4 + … + 20: S₁₀ = 22 · 10/2 = 110','11',[T('a₁ = 1, d = 2. S₁₅ = ?','225','(2 + 28) · 15/2.'),T('a₁ = 4, a₁₀ = 22. S₁₀ = ?','130','26 · 5.')]),
+  F('Ədədi silsilənin xassəsi','aₙ = (aₙ₋₁ + aₙ₊₁)/2;  aₘ + aₙ = aₖ + aₗ (m + n = k + l)','Hər hədd qonşularının ədədi ortasıdır','a₃ + a₇ = a₄ + a₆ = 2a₅','11',[T('a₄ = 7, a₆ = 15. a₅ = ?','11','(7 + 15)/2.'),T('a₂ + a₉ = 20 olarsa, S₁₀ = ?','100','a₁ + a₁₀ = 20.')]),
+  F('Həndəsi silsilənin n-ci həddi','bₙ = b₁ · qⁿ⁻¹','q — vuruq (silsilə məxrəci)','b₁ = 3, q = 2: b₅ = 48','11',[T('b₁ = 2, q = 3. b₄ = ?','54','2 · 27.'),T('b₁ = 5, b₃ = 45, q > 0. q = ?','3','q² = 9.')]),
+  F('Həndəsi silsilənin cəmi','Sₙ = b₁(qⁿ − 1)/(q − 1);  sonsuz azalan: S = b₁/(1 − q), |q| < 1','q ≠ 1','1 + 1/2 + 1/4 + … = 1/(1 − 1/2) = 2','11',[T('b₁ = 1, q = 2. S₆ = ?','63','2⁶ − 1.'),T('Sonsuz azalan silsilə: b₁ = 6, q = 1/3. S = ?','9','6/(2/3).')]),
+ ],
+ b11s12:[
+  F('Çoxluqların birləşməsi və kəsişməsi','n(A ∪ B) = n(A) + n(B) − n(A ∩ B)','n(A) — A çoxluğunun elementlərinin sayı','30 şagirddən 18-i futbol, 15-i voleybol, 8-i hər ikisi: n(A ∪ B) = 25','12',[T('n(A) = 12, n(B) = 9, n(A ∩ B) = 4. n(A ∪ B) = ?','17','12 + 9 − 4.'),T('Sinifdə 28 şagird var; 16-sı ingilis, 14-ü alman dilini öyrənir, hər şagird ən azı birini öyrənir. Hər ikisini öyrənənlər = ?','2','16 + 14 − 28.')]),
+  F('Alt çoxluqların sayı','n elementli çoxluğun 2ⁿ alt çoxluğu var','Boş çoxluq və çoxluğun özü daxildir','{a; b; c} — 8 alt çoxluq','12',[T('5 elementli çoxluğun neçə alt çoxluğu var?','32','2⁵.'),T('Alt çoxluqlarının sayı 64 olan çoxluğun neçə elementi var?','6','2⁶.')]),
+  F('Fərq və tamamlayıcı','A \\ B — A-nın B-də olmayan elementləri;  n(A \\ B) = n(A) − n(A ∩ B)','Tamamlayıcı: Ā = U \\ A','A = {1; 2; 3; 4}, B = {3; 4; 5} ⇒ A \\ B = {1; 2}','12',[T('n(A) = 15, n(A ∩ B) = 6. n(A \\ B) = ?','9','15 − 6.'),M('A = {1; 3; 5; 7}, B = {3; 6; 7}. A ∩ B =',['{3; 7}','{1; 5}','{1; 3; 5; 6; 7}','{6}'],'Ortaq elementlər.')]),
+ ],
+ b11s13:[
+  F('Qonşu və qarşılıqlı bucaqlar','Qonşu bucaqlar: α + β = 180°;  qarşılıqlı bucaqlar bərabərdir','Bitişik bucaqların tənbölənləri perpendikulyardır','Qonşu bucaqlardan biri 70° ⇒ digəri 110°','13',[T('Qonşu bucaqlardan biri digərindən 40° böyükdür. Kiçik bucaq = ?','70','2x + 40 = 180.'),T('Qarşılıqlı bucaqların cəmi 140°-dir. Hər biri = ?','70','140/2.')]),
+  F('Paralel düz xətlər və kəsən','Çarpaz bucaqlar bərabərdir, uyğun bucaqlar bərabərdir, birtərəfli daxili bucaqların cəmi 180°','a ∥ b, c — kəsən','Birtərəfli bucaqlardan biri 65° ⇒ digəri 115°','13',[T('Paralel düz xətlərin kəsənlə əmələ gətirdiyi birtərəfli daxili bucaqların fərqi 30°-dir. Böyük bucaq = ?','105','2x = 210.'),T('Çarpaz bucaqlardan biri 48° olarsa, digəri = ?','48','Bərabərdir.')]),
+  F('Parça üzərində nöqtə','C ∈ AB ⇒ AC + CB = AB;  orta nöqtə: AM = MB = AB/2','Parçaların ortaları arasındakı məsafə — parçaların yarıları cəmi','AB = 10, C ∈ AB, AC = 4 ⇒ CB = 6','13',[T('AB = 18, C nöqtəsi AB-ni 1 : 2 nisbətində bölür. Böyük hissə = ?','12','18 · 2/3.'),T('AC = 8, CB = 6 parçalarının ortaları arasındakı məsafə = ?','7','(8 + 6)/2.')]),
+ ],
+ b11s14:[
+  F('Üçbucağın bucaqlarının cəmi','α + β + γ = 180°;  xarici bucaq = qonşu olmayan iki daxili bucağın cəmi','Xarici bucaq daxili bucağa qonşudur','40° və 75° ⇒ üçüncü 65°','14',[T('Üçbucağın bucaqları 2 : 3 : 4 nisbətindədir. Böyük bucaq = ?','80','180/9 · 4.'),T('Xarici bucaq 120°, qonşu olmayan daxili bucaqdan biri 50°-dir. Digəri = ?','70','120 − 50.')]),
+  F('Pifaqor teoremi','c² = a² + b²','c — hipotenuz, a, b — katetlər','3, 4 ⇒ 5;  5, 12 ⇒ 13','14',[T('Katetləri 8 və 15 olan düzbucaqlı üçbucağın hipotenuzu = ?','17','√289.'),T('Hipotenuzu 10, bir kateti 6 olan üçbucağın digər kateti = ?','8','√64.')]),
+  F('Kosinuslar teoremi','a² = b² + c² − 2bc cos α','α — a tərəfinin qarşısındakı bucaq','b = 3, c = 5, α = 120° ⇒ a² = 9 + 25 + 15 = 49 ⇒ a = 7','14',[T('b = 5, c = 8, α = 60°. a = ?','7','25 + 64 − 40.'),T('Tərəfləri 3, 5, 7 olan üçbucağın ən böyük bucağı neçə dərəcədir?','120','cos = (9 + 25 − 49)/30 = −1/2.')]),
+  F('Sinuslar teoremi','a/sin α = b/sin β = c/sin γ = 2R','R — xaricə çəkilmiş çevrənin radiusu','a = 6, α = 30° ⇒ 2R = 12, R = 6','14',[T('a = 10, α = 30°. Xaricə çəkilmiş çevrənin radiusu = ?','10','2R = 10/0,5.'),M('a = 8, α = 45°, β = 30°. b =',['4√2','8√2','4','2√2'],'b = 8 · 0,5/(√2/2) = 8/√2.')]),
+  F('Üçbucağın sahəsi','S = ½ah = ½ab sin γ = √(p(p − a)(p − b)(p − c)) = pr = abc/(4R)','p — yarımperimetr, r — daxili, R — xarici çevrənin radiusu','13, 14, 15: p = 21, S = 84','14',[T('a = 6, b = 10, γ = 30°. S = ?','15','½ · 60 · ½.'),T('Tərəfləri 5, 5, 6 olan üçbucağın sahəsi = ?','12','Hündürlük 4.')]),
+  F('Düzbucaqlı üçbucaqda mütənasib parçalar','h² = a_c · b_c;  a² = c · a_c;  h = ab/c','a_c, b_c — katetlərin hipotenuz üzərindəki proyeksiyaları','Proyeksiyalar 4 və 9 ⇒ h = 6','14',[T('Hündürlük hipotenuzu 2 və 8 parçalarına bölür. h = ?','4','√16.'),T('Katetlər 6 və 8. Hipotenuza çəkilən hündürlük = ?','4,8','48/10.')]),
+ ],
+ b11s15:[
+  F('Çoxbucaqlının bucaqları','Daxili bucaqların cəmi: 180°(n − 2);  xarici bucaqların cəmi 360°','Düzgün n-bucaqlının bir bucağı 180°(n − 2)/n','Altıbucaqlı: 720°, bir bucağı 120°','15',[T('Düzgün səkkizbucaqlının bir daxili bucağı neçə dərəcədir?','135','1080/8.'),T('Daxili bucaqlarının cəmi 1440° olan çoxbucaqlının neçə tərəfi var?','10','n − 2 = 8.')]),
+  F('Diaqonalların sayı','d = n(n − 3)/2','n — tərəflərin sayı','Altıbucaqlı: 6 · 3/2 = 9','15',[T('Onbucaqlının neçə diaqonalı var?','35','10 · 7/2.'),T('20 diaqonalı olan çoxbucaqlının neçə tərəfi var?','8','n(n − 3) = 40.')]),
+  F('Paraleloqram','S = ah = ab sin α;  d₁² + d₂² = 2(a² + b²)','Diaqonallar kəsişmə nöqtəsində yarıya bölünür','a = 6, b = 4, α = 30° ⇒ S = 12','15',[T('Tərəfləri 8 və 5, aralarındakı bucaq 150° olan paraleloqramın sahəsi = ?','20','40 · ½.'),M('Tərəfləri 5 və 7, bir diaqonalı 8 olan paraleloqramın digər diaqonalı:',['2√21','2√11','√74','10'],'d² = 2(25 + 49) − 64 = 84.')]),
+  F('Romb','S = d₁d₂/2 = a²sin α;  a² = (d₁/2)² + (d₂/2)²','Diaqonallar perpendikulyardır','d₁ = 6, d₂ = 8 ⇒ a = 5, S = 24','15',[T('Diaqonalları 10 və 24 olan rombun tərəfi = ?','13','√(25 + 144).'),T('Diaqonalları 7 və 12 olan rombun sahəsi = ?','42','84/2.')]),
+  F('Trapesiya','S = (a + b)h/2;  orta xətt m = (a + b)/2','a, b — oturacaqlar, h — hündürlük','a = 10, b = 4, h = 5 ⇒ S = 35','15',[T('Oturacaqları 12 və 8, hündürlüyü 6 olan trapesiyanın sahəsi = ?','60','10 · 6.'),T('Orta xətti 9, hündürlüyü 4 olan trapesiyanın sahəsi = ?','36','9 · 4.')]),
+ ],
+ b11s16:[
+  F('Çevrənin uzunluğu və dairənin sahəsi','C = 2πr;  S = πr²','r — radius','r = 5: C = 10π, S = 25π','16',[T('Uzunluğu 18π olan çevrənin radiusu = ?','9','2r = 18.'),T('Sahəsi 49π olan dairənin diametri = ?','14','r = 7.')]),
+  F('Qövs və sektor','l = πrα/180°;  S = πr²α/360°','α — mərkəzi bucaq (dərəcə ilə)','r = 6, α = 60°: l = 2π, S = 6π','16',[T('r = 9, α = 40°. Qövsün uzunluğu = ? (π-nin əmsalı)','2','9 · 40/180.'),T('r = 4, α = 90°. Sektorun sahəsi = ? (π-nin əmsalı)','4','16/4.')]),
+  F('Daxilə çəkilmiş bucaq','Daxilə çəkilmiş bucaq = söykəndiyi qövsün yarısı = mərkəzi bucağın yarısı','Diametrə söykənən daxili bucaq 90°','Mərkəzi bucaq 100° ⇒ daxili bucaq 50°','16',[T('Daxilə çəkilmiş bucaq 35°-dir. Eyni qövsə söykənən mərkəzi bucaq = ?','70','2 · 35.'),T('Daxilə çəkilmiş dördbucaqlının bir bucağı 75°-dir. Qarşı bucaq = ?','105','180 − 75.')]),
+  F('Vətər və toxunan','AE · EB = CE · ED (kəsişən vətərlər);  MA² = MB · MC (toxunan və kəsən)','Bir nöqtədən çəkilən toxunanlar bərabərdir','AE = 4, EB = 6, CE = 3 ⇒ ED = 8','16',[T('Vətərlər kəsişir: AE = 6, EB = 4, CE = 8. ED = ?','3','24/8.'),T('Toxunanın uzunluğu MA = 6, kəsənin xarici hissəsi MB = 4. MC = ?','9','36/4.')]),
+  F('Daxili və xarici çevrə','Düzbucaqlı üçbucaq: r = (a + b − c)/2, R = c/2;  bərabərtərəfli: r = a√3/6, R = a√3/3','r — daxili, R — xarici çevrənin radiusu','Katetlər 6, 8: r = 2, R = 5','16',[T('Katetləri 5 və 12 olan üçbucağın daxilinə çəkilmiş çevrənin radiusu = ?','2','(5 + 12 − 13)/2.'),T('Tərəfi 6√3 olan bərabərtərəfli üçbucağın xaricinə çəkilmiş çevrənin radiusu = ?','6','6√3 · √3/3.')]),
+ ],
+ b11s19:[
+  F('Xətti funksiya','y = kx + b','k — bucaq əmsalı (k = tg α), b — Oy oxu ilə kəsişmə nöqtəsinin ordinatı','y = 2x − 3: Oy ilə (0; −3), Ox ilə (1,5; 0)','19',[T('y = 3x − 6 qrafikinin Ox oxu ilə kəsişmə nöqtəsinin absisi = ?','2','3x = 6.'),T('(1; 5) və (3; 9) nöqtələrindən keçən düz xəttin bucaq əmsalı = ?','2','(9 − 5)/(3 − 1).')]),
+  F('Kvadrat funksiyanın təpəsi','y = ax² + bx + c:  x₀ = −b/(2a),  y₀ = y(x₀)','a > 0 — qollar yuxarı (ən kiçik qiymət y₀)','y = x² − 4x + 1: təpə (2; −3)','19',[T('y = x² − 6x + 5 funksiyasının ən kiçik qiyməti = ?','−4','x₀ = 3.'),T('y = −2x² + 8x funksiyasının ən böyük qiyməti = ?','8','x₀ = 2.')]),
+  F('Tərs mütənasiblik','y = k/x','k ≠ 0; qrafik — hiperbola','y = 6/x qrafiki (2; 3)-dən keçir','19',[T('y = k/x qrafiki (−2; 5) nöqtəsindən keçir. k = ?','−10','5 · (−2).'),T('y = 12/x funksiyasının x = 4 olduqda qiyməti = ?','3','12/4.')]),
+  F('Cüt və tək funksiya','Cüt: f(−x) = f(x) (Oy-ə nəzərən simmetrik);  tək: f(−x) = −f(x) (başlanğıca nəzərən)','Təyin oblastı simmetrik olmalıdır','x² — cüt, x³ — tək','19',[M('Hansı funksiya təkdir?',['y = x³ − x','y = x² + 1','y = |x|','y = x² − x'],'f(−x) = −x³ + x = −f(x).'),M('Hansı funksiya cütdür?',['y = cos x + x²','y = sin x','y = x + 1','y = x³'],'f(−x) = f(x).')]),
+ ],
+ b11s20:[
+  F('Əsas triqonometrik eynilik','sin²α + cos²α = 1;  tg α · ctg α = 1;  1 + tg²α = 1/cos²α','α — istənilən bucaq','sin α = 3/5 (I rüb) ⇒ cos α = 4/5','20',[T('cos α = 5/13, α — I rüb. sin α = ? (kəsrlə)','12/13','√(1 − 25/169).'),T('tg α = 2. ctg α = ?','0,5','1/2.')]),
+  F('Dərəcə və radian','180° = π rad;  1 rad = 180°/π','α(rad) = α° · π/180','60° = π/3,  3π/4 = 135°','20',[T('5π/6 radian neçə dərəcədir?','150','5 · 30.'),M('210° radianla:',['7π/6','5π/6','7π/3','6π/7'],'210/180 = 7/6.')]),
+  F('Xüsusi bucaqların qiymətləri','sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2; cos — tərs ardıcıllıqla; tg 45° = 1','tg 30° = √3/3, tg 60° = √3','sin 30° + cos 60° = 1','20',[T('sin 30° · cos 60° = ?','0,25','½ · ½.'),T('tg 45° + cos 0° = ?','2','1 + 1.')]),
+  F('Funksiyaların dövrü','sin x, cos x: T = 2π;  tg x, ctg x: T = π;  sin kx: T = 2π/|k|','k ≠ 0','y = sin 3x: T = 2π/3','20',[M('y = cos 4x funksiyasının ən kiçik müsbət dövrü:',['π/2','π/4','2π','4π'],'2π/4.'),M('y = tg(x/2) funksiyasının ən kiçik müsbət dövrü:',['2π','π','π/2','4π'],'π/(1/2).')]),
+  F('Gətirmə düsturları','sin(π − α) = sin α;  cos(π − α) = −cos α;  sin(π/2 − α) = cos α','π/2, 3π/2 ilə funksiyanın adı dəyişir; işarəni ilkin funksiyanın rübü təyin edir','cos 120° = cos(180° − 60°) = −½','20',[T('sin 150° = ?','0,5','sin 30°.'),T('cos 135° · √2 = ?','−1','−√2/2 · √2.')]),
+ ],
+ b11s21:[
+  F('Toplama düsturları','sin(α ± β) = sin α cos β ± cos α sin β;  cos(α ± β) = cos α cos β ∓ sin α sin β','tg(α + β) = (tg α + tg β)/(1 − tg α tg β)','sin 75° = sin(45° + 30°) = (√6 + √2)/4','21',[T('sin 50° cos 40° + cos 50° sin 40° = ?','1','sin 90°.'),T('cos 70° cos 10° + sin 70° sin 10° = ?','0,5','cos 60°.')]),
+  F('İkiqat bucaq düsturları','sin 2α = 2sin α cos α;  cos 2α = cos²α − sin²α = 1 − 2sin²α = 2cos²α − 1','tg 2α = 2tg α/(1 − tg²α)','sin α = 0,6, cos α = 0,8 ⇒ sin 2α = 0,96','21',[T('2sin 15° cos 15° = ?','0,5','sin 30°.'),M('cos²22,5° − sin²22,5° =',['√2/2','1/2','√3/2','1'],'cos 45°.')]),
+  F('Yarımbucaq (dərəcəni aşağı salma)','sin²α = (1 − cos 2α)/2;  cos²α = (1 + cos 2α)/2','Kvadratı birinci dərəcəyə çevirir','cos²15° = (1 + cos 30°)/2','21',[T('2sin²15° + cos 30° = ?','1','1 − cos 30° + cos 30°.'),T('cos²75° + cos²15° = ?','1','cos 75° = sin 15°.')]),
+  F('Cəmin hasilə çevrilməsi','sin α + sin β = 2sin((α + β)/2)cos((α − β)/2);  cos α + cos β = 2cos((α + β)/2)cos((α − β)/2)','cos α − cos β = −2sin((α + β)/2)sin((α − β)/2)','sin 75° + sin 15° = 2sin 45° cos 30° = √6/2','21',[T('cos 80° + cos 40° − cos 20° = ?','0','2cos 60° cos 20° − cos 20°.'),M('sin 105° − sin 15° =',['√2/2','√3/2','1/2','√6/2'],'2cos 60° sin 45°.')]),
+ ],
+ b11s22:[
+  F('Ən sadə triqonometrik tənliklər','sin x = a: x = (−1)ⁿarcsin a + πn;  cos x = a: x = ±arccos a + 2πn;  tg x = a: x = arctg a + πn','|a| ≤ 1 (sin, cos üçün), n ∈ Z','cos x = ½ ⇒ x = ±π/3 + 2πn','22',[M('sin x = 1 tənliyinin həlli:',['π/2 + 2πn','π + 2πn','πn','π/2 + πn'],'Xüsusi hal.'),M('tg x = √3 tənliyinin həlli:',['π/3 + πn','π/6 + πn','±π/3 + 2πn','π/3 + 2πn'],'arctg √3 = π/3.')]),
+  F('Xüsusi hallar','sin x = 0 ⇔ x = πn;  cos x = 0 ⇔ x = π/2 + πn;  cos x = 1 ⇔ x = 2πn','n ∈ Z','sin 2x = 0 ⇒ x = πn/2','22',[M('cos x = 0 tənliyinin həlli:',['π/2 + πn','πn','2πn','π/2 + 2πn'],'Xüsusi hal.'),M('sin 3x = 0 tənliyinin həlli:',['πn/3','πn','3πn','π/3 + πn'],'3x = πn.')]),
+  F('Arksinus və arkkosinus','arcsin a ∈ [−π/2; π/2],  arccos a ∈ [0; π],  arccos(−a) = π − arccos a','|a| ≤ 1','arccos(−½) = π − π/3 = 2π/3','22',[M('arcsin(−√2/2) =',['−π/4','π/4','3π/4','−3π/4'],'Tək funksiya.'),M('arccos(−√3/2) =',['5π/6','π/6','−π/6','2π/3'],'π − π/6.')]),
+ ],
+ b11s23:[
+  F('Loqarifmin tərifi','log_a b = c ⇔ aᶜ = b','a > 0, a ≠ 1, b > 0','log₂ 32 = 5, çünki 2⁵ = 32','23',[T('log₃ 81 = ?','4','3⁴ = 81.'),T('log₅ (1/25) = ?','−2','5⁻² = 1/25.')]),
+  F('Loqarifmin xassələri','log_a(xy) = log_a x + log_a y;  log_a(x/y) = log_a x − log_a y;  log_a xⁿ = n log_a x','x, y > 0','lg 2 + lg 50 = lg 100 = 2','23',[T('log₆ 4 + log₆ 9 = ?','2','log₆ 36.'),T('log₂ 48 − log₂ 3 = ?','4','log₂ 16.')]),
+  F('Yeni əsasa keçid','log_a b = log_c b / log_c a;  log_a b = 1/log_b a;  a^(log_a b) = b','c > 0, c ≠ 1','log₄ 8 = log₂ 8/log₂ 4 = 3/2','23',[T('log₉ 27 = ?','1,5','3/2.'),T('5^(log₅ 7) = ?','7','Əsas eynilik.')]),
+  F('Üstlü funksiyanın monotonluğu','y = aˣ: a > 1 — artan,  0 < a < 1 — azalan','Qiymətlər oblastı (0; +∞)','2³ < 2⁵,  (1/2)³ > (1/2)⁵','23',[M('Hansı funksiya azalandır?',['y = 0,3ˣ','y = 3ˣ','y = 1,5ˣ','y = πˣ'],'0 < a < 1.'),M('y = log₀,₅ x funksiyası:',['azalandır','artandır','sabitdir','cütdür'],'Əsas 0,5 < 1.')]),
+ ],
+ b11s24:[
+  F('Üstlü tənlik','a^f(x) = a^g(x) ⇔ f(x) = g(x)','a > 0, a ≠ 1','2^(x + 1) = 8 ⇒ x + 1 = 3 ⇒ x = 2','24',[T('3^(2x − 1) = 27. x = ?','2','2x − 1 = 3.'),T('5^(x − 2) = 1. x = ?','2','x − 2 = 0.')]),
+  F('Loqarifmik tənlik','log_a f(x) = log_a g(x) ⇔ f(x) = g(x) > 0','Kökləri təyin oblastına görə yoxlamaq lazımdır','log₂(x − 1) = 3 ⇒ x − 1 = 8 ⇒ x = 9','24',[T('log₃(2x + 1) = 2. x = ?','4','2x + 1 = 9.'),T('lg(x + 6) = 1. x = ?','4','x + 6 = 10.')]),
+  F('Üstlü bərabərsizlik','a > 1: a^f > a^g ⇔ f > g;  0 < a < 1: a^f > a^g ⇔ f < g','Əsas 1-dən kiçikdirsə işarə dəyişir','(1/2)ˣ > 4 ⇒ x < −2','24',[M('2ˣ > 16 bərabərsizliyinin həlli:',['x > 4','x < 4','x > 8','x > 2'],'2ˣ > 2⁴.'),M('0,2ˣ ≤ 0,04 bərabərsizliyinin həlli:',['x ≥ 2','x ≤ 2','x ≥ −2','x ≤ −2'],'Əsas < 1.')]),
+  F('Loqarifmik bərabərsizlik','a > 1: log_a f > log_a g ⇔ f > g > 0;  0 < a < 1: ⇔ 0 < f < g','Təyin oblastı nəzərə alınır','log₂ x < 3 ⇔ 0 < x < 8','24',[T('log₃ x ≤ 2 bərabərsizliyinin neçə natural həlli var?','9','0 < x ≤ 9.'),M('log₀,₅ x > 1 bərabərsizliyinin həlli:',['0 < x < 0,5','x > 0,5','x < 0,5','x > 2'],'Əsas < 1.')]),
+ ],
+ b11s25:[
+  F('Rasional funksiyanın sonsuzluqda limiti','lim (aₙxⁿ + …)/(bₙxⁿ + …) = aₙ/bₙ (x → ∞)','Surətin dərəcəsi kiçikdirsə limit 0, böyükdürsə ∞','lim (3x² + 1)/(x² − 5) = 3','25',[T('lim(x→∞) (4x³ − x)/(2x³ + 7) = ?','2','4/2.'),T('lim(x→∞) (5x + 1)/(x² + 3) = ?','0','Surətin dərəcəsi kiçikdir.')]),
+  F('0/0 qeyri-müəyyənliyi','Surət və məxrəc vuruqlara ayrılıb ixtisar edilir','x → a olduqda (x − a) ixtisar olunur','lim(x→2) (x² − 4)/(x − 2) = 4','25',[T('lim(x→3) (x² − 9)/(x − 3) = ?','6','x + 3.'),T('lim(x→1) (x² + x − 2)/(x − 1) = ?','3','x + 2.')]),
+  F('Birinci möhtəşəm limit','lim(x→0) sin x / x = 1','lim(x→0) sin kx / x = k,  lim tg x / x = 1','lim(x→0) sin 5x / x = 5','25',[T('lim(x→0) sin 7x / x = ?','7','k = 7.'),T('lim(x→0) sin 6x / (2x) = ?','3','6/2.')]),
+ ],
+ b11s26:[
+  F('Əsas törəmələr','(xⁿ)′ = nxⁿ⁻¹;  (sin x)′ = cos x;  (cos x)′ = −sin x;  (eˣ)′ = eˣ;  (ln x)′ = 1/x','C′ = 0, (kx + b)′ = k','(x⁵)′ = 5x⁴','26',[T('f(x) = x³. f′(2) = ?','12','3 · 4.'),T('f(x) = 4√x. f′(4) = ?','1','2/√x.')]),
+  F('Hasilin və kəsrin törəməsi','(uv)′ = u′v + uv′;  (u/v)′ = (u′v − uv′)/v²','v ≠ 0','(x sin x)′ = sin x + x cos x','26',[T('f(x) = x · eˣ. f′(0) = ?','1','eˣ + xeˣ.'),T('f(x) = x/(x + 1). f′(0) = ?','1','1/(x + 1)².')]),
+  F('Mürəkkəb funksiyanın törəməsi','(f(g(x)))′ = f′(g(x)) · g′(x)','Daxili funksiyanın törəməsinə vurulur','((2x + 1)³)′ = 6(2x + 1)²','26',[T('f(x) = (3x − 1)². f′(1) = ?','12','2(3x − 1) · 3.'),T('f(x) = sin 2x. f′(0) = ?','2','2cos 2x.')]),
+  F('Toxunanın tənliyi','y = f(x₀) + f′(x₀)(x − x₀)','f′(x₀) — toxunanın bucaq əmsalı','f(x) = x², x₀ = 1: y = 2x − 1','26',[T('f(x) = x² + 3x qrafikinə x₀ = 1 nöqtəsində çəkilən toxunanın bucaq əmsalı = ?','5','2x + 3.'),T('f(x) = x³ qrafikinə x₀ = 1 nöqtəsində çəkilən toxunanın Oy oxu ilə kəsişmə nöqtəsinin ordinatı = ?','−2','y = 1 + 3(x − 1) = 3x − 2.')]),
+  F('Ekstremum','f′(x₀) = 0 və işarə + → − dəyişirsə — maksimum, − → + — minimum','f′ > 0 — artan, f′ < 0 — azalan','f(x) = x² − 4x: x = 2 minimum nöqtəsi','26',[T('f(x) = x³ − 3x funksiyasının maksimum nöqtəsi x = ?','−1','f′ = 3x² − 3.'),T('f(x) = x² − 8x + 1 funksiyasının minimum nöqtəsi x = ?','4','2x − 8 = 0.')]),
+  F('Törəmənin mexaniki mənası','v(t) = s′(t);  a(t) = v′(t) = s″(t)','s(t) — yol, v — sürət, a — təcil','s = t² + 3t ⇒ v(2) = 7','26',[T('s(t) = t³ − 2t. v(2) = ?','10','3t² − 2.'),T('s(t) = 2t² + t. a = ?','4','s″ = 4.')]),
+ ],
+ b11s27:[
+  F('İbtidai funksiya','F′(x) = f(x);  ∫xⁿdx = xⁿ⁺¹/(n + 1) + C;  ∫cos x dx = sin x + C','n ≠ −1;  ∫dx/x = ln|x| + C','∫3x²dx = x³ + C','27',[M('f(x) = 4x³ funksiyasının ibtidai funksiyası:',['x⁴ + C','12x² + C','4x⁴ + C','x³ + C'],'(x⁴)′ = 4x³.'),M('f(x) = sin x funksiyasının ibtidai funksiyası:',['−cos x + C','cos x + C','sin x + C','−sin x + C'],'(−cos x)′ = sin x.')]),
+  F('Nyuton–Leybnis düsturu','∫ₐᵇ f(x)dx = F(b) − F(a)','F — f-in ibtidai funksiyası','∫₀² 3x² dx = 8 − 0 = 8','27',[T('∫₁³ 2x dx = ?','8','9 − 1.'),T('∫₀¹ (4x³ + 1) dx = ?','2','1 + 1.')]),
+  F('Əyrixətli trapesiyanın sahəsi','S = ∫ₐᵇ f(x)dx (f ≥ 0);  iki əyri arası: S = ∫ₐᵇ (f − g)dx','f ≥ g aralıqda','y = x², x = 0, x = 3: S = 9','27',[T('y = x², y = 0, x = 3 xətləri ilə hüdudlanmış fiqurun sahəsi = ?','9','27/3.'),T('y = 2x, y = x² xətləri ilə hüdudlanmış fiqurun sahəsi = ? (kəsrlə)','4/3','∫₀² (2x − x²)dx = 4 − 8/3.')]),
+ ],
+ b11s28:[
+  F('Kompleks ədədlərin əməlləri','i² = −1;  (a + bi)(c + di) = (ac − bd) + (ad + bc)i','z = a + bi, a — həqiqi, b — xəyali hissə','(2 + i)(3 − i) = 7 + i','28',[T('i⁴ + i² = ?','0','1 − 1.'),M('(1 + i)² =',['2i','2','0','1 + 2i'],'1 + 2i − 1.')]),
+  F('Modul və qoşma','|z| = √(a² + b²);  z̄ = a − bi;  z · z̄ = |z|²','|z| — mənşədən məsafə','z = 3 − 4i: |z| = 5, z̄ = 3 + 4i','28',[T('z = 5 + 12i. |z| = ?','13','√169.'),T('z = 2 + 3i. z · z̄ = ?','13','4 + 9.')]),
+  F('Triqonometrik şəkil','z = r(cos φ + i sin φ);  zⁿ = rⁿ(cos nφ + i sin nφ)','r = |z|, φ — arqument (Muavr düsturu)','z = 1 + i = √2(cos 45° + i sin 45°)','28',[M('z = 2(cos 60° + i sin 60°) cəbri şəkildə:',['1 + √3 i','√3 + i','2 + 2i','1 + i'],'2 · ½ + 2 · √3/2 i.'),T('z = cos 30° + i sin 30°. z⁶-nın həqiqi hissəsi = ?','−1','cos 180°.')]),
+ ],
+ b11s29:[
+  F('Permutasiya','Pₙ = n! = 1 · 2 · … · n','n elementin düzülüşlərinin sayı; 0! = 1','5 kitabı rəfdə 5! = 120 üsulla düzmək olar','29',[T('4 nəfəri bir sırada neçə üsulla düzmək olar?','24','4!.'),T('6!/4! = ?','30','6 · 5.')]),
+  F('Yerləşdirmə','Aₙᵏ = n!/(n − k)!','n elementdən k-sı (sıra nəzərə alınır)','A₅² = 20','29',[T('10 nəfərdən sədr və müavin neçə üsulla seçilə bilər?','90','10 · 9.'),T('A₆³ = ?','120','6 · 5 · 4.')]),
+  F('Kombinasiya','Cₙᵏ = n!/(k!(n − k)!)','Sıra nəzərə alınmır; Cₙᵏ = Cₙⁿ⁻ᵏ','C₅² = 10','29',[T('8 nəfərdən 2 nəfərlik komanda neçə üsulla seçilə bilər?','28','8 · 7/2.'),T('C₇³ = ?','35','7 · 6 · 5/6.')]),
+  F('Klassik ehtimal','P(A) = m/n','m — əlverişli, n — bütün bərabərimkanlı hallar','Zərdə cüt ədəd: 3/6 = 1/2','29',[T('Zər atılır. 5-dən böyük xal düşməsi ehtimalı = ? (kəsrlə)','1/6','Yalnız 6.'),T('Qutuda 3 ağ, 7 qara kürə var. Təsadüfi kürənin ağ olma ehtimalı = ?','0,3','3/10.')]),
+  F('Ehtimalların vurulması','Asılı olmayan hadisələr: P(A · B) = P(A) · P(B)','Uyuşmayan hadisələr: P(A + B) = P(A) + P(B)','İki dəfə gerb: ½ · ½ = ¼','29',[T('Sikkə 3 dəfə atılır. Hər dəfə gerb düşməsi ehtimalı = ? (kəsrlə)','1/8','(½)³.'),T('Hədəfi vurma ehtimalları 0,8 və 0,5-dir. İkisinin də vurması ehtimalı = ?','0,4','0,8 · 0,5.')]),
+  F('Statistika: orta, moda, median','Orta = cəm/say;  moda — ən çox təkrarlanan;  median — sıralanmış sıranın ortası','Cüt sayda üçün median — iki ortadakının ortası','2, 3, 3, 5, 7: orta 4, moda 3, median 3','29',[T('1, 4, 4, 6, 10 sırasının medianı = ?','4','Ortadakı.'),T('2, 5, 7, 8 sırasının medianı = ?','6','(5 + 7)/2.')]),
+ ],
+ b11s30:[
+  F('Kvadrat və düzbucaqlı','S = a²;  S = ab;  kvadratın diaqonalı d = a√2, S = d²/2','Düzbucaqlının diaqonalı d² = a² + b²','Diaqonalı 6 olan kvadrat: S = 18','30',[T('Diaqonalı 10 olan kvadratın sahəsi = ?','50','100/2.'),T('Perimetri 28, bir tərəfi 6 olan düzbucaqlının sahəsi = ?','48','6 · 8.')]),
+  F('Bərabərtərəfli üçbucaq','S = a²√3/4;  h = a√3/2','a — tərəf','a = 4: S = 4√3','30',[M('Tərəfi 6 olan bərabərtərəfli üçbucağın sahəsi:',['9√3','36√3','18√3','3√3'],'36√3/4.'),M('Hündürlüyü 3√3 olan bərabərtərəfli üçbucağın tərəfi:',['6','3','9','2√3'],'a√3/2 = 3√3.')]),
+  F('Oxşar fiqurların sahələri','S₁/S₂ = k²','k — oxşarlıq əmsalı','k = 3 ⇒ sahələr nisbəti 9','30',[T('Oxşar üçbucaqların uyğun tərəfləri 4 və 12-dir. Kiçik üçbucağın sahəsi 5 olarsa, böyüyünün sahəsi = ?','45','5 · 9.'),T('Sahələri 16 və 49 olan oxşar fiqurların oxşarlıq əmsalı = ? (kəsrlə, kiçik/böyük)','4/7','√(16/49).')]),
+  F('Düzgün altıbucaqlı','S = 3√3a²/2;  R = a,  r = a√3/2','Altı bərabərtərəfli üçbucaqdan ibarətdir','a = 2: S = 6√3','30',[M('Tərəfi 4 olan düzgün altıbucaqlının sahəsi:',['24√3','16√3','48√3','12√3'],'3√3 · 16/2.'),T('Tərəfi 5 olan düzgün altıbucaqlının böyük diaqonalı = ?','10','2a.')]),
+ ],
+ b11s31:[
+  F('Nöqtələrin simmetriyası','Ox: (x; y) → (x; −y);  Oy: (x; y) → (−x; y);  O: (x; y) → (−x; −y);  y = x: (x; y) → (y; x)','Mərkəzə nəzərən simmetriyada mərkəz parçanın ortasıdır','A(2; −5) → O-ya nəzərən (−2; 5)','31',[M('A(3; −4) nöqtəsinə Oy oxuna nəzərən simmetrik nöqtə:',['(−3; −4)','(3; 4)','(−3; 4)','(−4; 3)'],'x işarəsini dəyişir.'),M('A(1; 6) nöqtəsinə y = x düz xəttinə nəzərən simmetrik nöqtə:',['(6; 1)','(−1; 6)','(1; −6)','(−6; −1)'],'Koordinatların yeri dəyişir.')]),
+  F('Paralel köçürmə','x′ = x + a,  y′ = y + b','(a; b) — köçürmə vektoru','A(1; 2), vektor (3; −1) ⇒ A′(4; 1)','31',[M('x′ = x − 2, y′ = y + 5 köçürməsində (4; −1) nöqtəsi keçir:',['(2; 4)','(6; −6)','(2; −6)','(6; 4)'],'4 − 2, −1 + 5.'),T('Köçürmədə A(1; 3) nöqtəsi B(4; 7)-yə keçir. Köçürmə vektorunun uzunluğu = ?','5','√(9 + 16).')]),
+  F('Oxşarlıq və homotetiya','Oxşar fiqurlarda: P₁/P₂ = k,  S₁/S₂ = k²;  homotetiyada OA′ = |k| · OA','Homotetiya mərkəzi O, əmsalı k','k = 2: perimetr 2 dəfə, sahə 4 dəfə artır','31',[T('Oxşar üçbucaqların perimetrləri 20 və 30-dur. Kiçiyinin bir tərəfi 6 olarsa, böyüyünün uyğun tərəfi = ?','9','6 · 1,5.'),T('k = 3 əmsallı homotetiyada sahəsi 4 olan fiqur sahəsi neçə olan fiqura keçir?','36','4 · 9.')]),
+ ],
+ b11s32:[
+  F('İki nöqtə arasında məsafə','d = √((x₂ − x₁)² + (y₂ − y₁)²)','Fəzada z koordinatı da əlavə olunur','A(1; 2), B(4; 6): d = 5','32',[T('A(−1; 3) və B(5; 11) nöqtələri arasındakı məsafə = ?','10','√(36 + 64).'),T('A(1; 2; 3) və B(3; 5; 9) nöqtələri arasındakı məsafə = ?','7','√(4 + 9 + 36).')]),
+  F('Parçanın ortası','M((x₁ + x₂)/2; (y₁ + y₂)/2)','Ucların koordinatlarının ədədi ortası','A(2; 4), B(6; −2): M(4; 1)','32',[T('A(−3; 5), B(7; 1). Orta nöqtənin absisi = ?','2','(−3 + 7)/2.'),T('M(2; 3) — AB-nin ortası, A(0; 1). B-nin ordinatı = ?','5','2 · 3 − 1.')]),
+  F('Çevrənin tənliyi','(x − a)² + (y − b)² = r²','(a; b) — mərkəz, r — radius','x² + y² − 6x + 8 = 0 ⇒ (x − 3)² + y² = 1','32',[T('(x + 2)² + (y − 1)² = 25 çevrəsinin radiusu = ?','5','r² = 25.'),T('x² + y² − 4x + 6y = 12 çevrəsinin radiusu = ?','5','(x − 2)² + (y + 3)² = 25.')]),
+  F('Vektorun koordinatları və uzunluğu','AB⃗ = (x₂ − x₁; y₂ − y₁);  |a⃗| = √(x² + y² (+ z²))','Kollinear vektorlar: x₁/x₂ = y₁/y₂','a⃗(3; −4): |a⃗| = 5','32',[T('a⃗(6; 8) vektorunun uzunluğu = ?','10','√100.'),T('a⃗(2; m) və b⃗(6; 9) kollineardır. m = ?','3','2/6 = m/9.')]),
+  F('Skalyar hasil','a⃗ · b⃗ = x₁x₂ + y₁y₂ (+ z₁z₂) = |a⃗||b⃗| cos φ','a⃗ ⊥ b⃗ ⇔ a⃗ · b⃗ = 0','a⃗(1; 2), b⃗(4; −2): a⃗ · b⃗ = 0 ⇒ perpendikulyar','32',[T('a⃗(3; −1), b⃗(2; 5). a⃗ · b⃗ = ?','1','6 − 5.'),T('a⃗(4; m), b⃗(3; −6) perpendikulyardır. m = ?','2','12 − 6m = 0.')]),
+  F('Düz xəttin tənliyi','y = kx + b;  paralel: k₁ = k₂;  perpendikulyar: k₁k₂ = −1','Nöqtədən düz xəttə məsafə: d = |ax₀ + by₀ + c|/√(a² + b²)','y = 2x + 1 ⊥ y = −x/2 + 3','32',[T('y = 3x − 1 düz xəttinə perpendikulyar düz xəttin bucaq əmsalı = ? (kəsrlə)','−1/3','k₁k₂ = −1.'),T('(0; 0) nöqtəsindən 3x + 4y − 10 = 0 düz xəttinə qədər məsafə = ?','2','10/5.')]),
+ ],
+ b11s33:[
+  F('Mail və proyeksiya','l² = h² + p²;  sin φ = h/l;  cos φ = p/l','h — perpendikulyar, l — mail, p — proyeksiya, φ — mailin müstəvi ilə bucağı','h = 5, l = 13 ⇒ p = 12','33',[T('Perpendikulyar 8, mail 17. Proyeksiya = ?','15','√(289 − 64).'),T('Mail 12, müstəvi ilə 30° bucaq əmələ gətirir. Nöqtədən müstəviyə qədər məsafə = ?','6','12 · ½.')]),
+  F('Üç perpendikulyar teoremi','Müstəvidəki düz xətt mailin proyeksiyasına perpendikulyardırsa, mailin özünə də perpendikulyardır (və tərsinə)','Kubda: BD₁ ⊥ AC','ABCD kvadratı, SA ⊥ (ABCD) ⇒ SB ⊥ BC','33',[M('ABCD kvadratının A təpəsindən AM ⊥ (ABCD) qaldırılıb. ∠MBC =',['90°','45°','60°','30°'],'BC ⊥ AB ⇒ BC ⊥ MB.'),M('Bu teorem nəyi müəyyən edir?',['mail ilə müstəvidəki düz xəttin perpendikulyarlığını','iki müstəvinin paralelliyini','iki mailin bərabərliyini','proyeksiyanın uzunluğunu'],'Üç perpendikulyar teoremi.')]),
+  F('Ortoqonal proyeksiyanın sahəsi','S_proy = S · cos φ','φ — fiqurun müstəvisi ilə proyeksiya müstəvisi arasındakı bucaq','S = 20, φ = 60° ⇒ S_proy = 10','33',[T('Sahəsi 30 olan üçbucaq müstəvi ilə 60° bucaq əmələ gətirir. Proyeksiyasının sahəsi = ?','15','30 · ½.'),T('Proyeksiyanın sahəsi 8, bucaq 60°-dir. Fiqurun sahəsi = ?','16','8 : ½.')]),
+  F('İkiüzlü bucaq','Nöqtə bir üzdə, tildən d məsafədə ⇒ o biri üzə qədər məsafə d · sin φ','φ — ikiüzlü bucaq (xətti bucağı ilə ölçülür)','φ = 30°, d = 10 ⇒ 5','33',[T('60°-li ikiüzlü bucağın bir üzündəki nöqtə tildən 8√3 məsafədədir. O biri üzə qədər məsafə = ?','12','8√3 · √3/2.'),T('Perpendikulyar müstəvilərin birindən 6, digərindən 8 məsafədə olan nöqtədən kəsişmə xəttinə qədər məsafə = ?','10','√(36 + 64).')]),
+ ],
+ b11s34:[
+  F('Prizma','V = S_otur · h;  S_yan = P_otur · h;  S_tam = S_yan + 2S_otur','Düz prizmada yan til = hündürlük','Kub: V = a³, S = 6a², d = a√3','34',[T('Tili 4 olan kubun tam səthinin sahəsi = ?','96','6 · 16.'),T('Oturacağının sahəsi 12, hündürlüyü 5 olan prizmanın həcmi = ?','60','12 · 5.')]),
+  F('Düzbucaqlı paralelepiped','V = abc;  S = 2(ab + bc + ac);  d² = a² + b² + c²','a, b, c — ölçülər','2, 3, 6: d = 7, V = 36','34',[T('Ölçüləri 1, 4, 8 olan paralelepipedin diaqonalı = ?','9','√81.'),T('Ölçüləri 2, 3, 4 olan paralelepipedin tam səthinin sahəsi = ?','52','2(6 + 12 + 8).')]),
+  F('Piramida','V = ⅓ S_otur · h;  düzgün piramidada S_yan = ½ P_otur · l','l — apofem','Oturacağı 6 × 6 kvadrat, h = 4: V = 48','34',[T('Oturacağının sahəsi 27, hündürlüyü 4 olan piramidanın həcmi = ?','36','⅓ · 27 · 4.'),T('Düzgün dördbucaqlı piramidanın oturacağının tərəfi 6, apofemi 5-dir. Yan səth = ?','60','½ · 24 · 5.')]),
+  F('Kəsik piramida','V = h(S₁ + S₂ + √(S₁S₂))/3;  S_yan = ½(P₁ + P₂)l','S₁, S₂ — oturacaqların sahələri','S₁ = 16, S₂ = 4, h = 3: V = 28','34',[T('S₁ = 25, S₂ = 9, h = 3 olan kəsik piramidanın həcmi = ?','49','25 + 9 + 15.'),T('Düzgün kəsik dördbucaqlı piramidanın oturacaq tərəfləri 2 və 6, apofemi 4-dür. Yan səth = ?','64','½ · (8 + 24) · 4.')]),
+  F('Düzgün tetraedr','V = a³√2/12;  S = a²√3;  h = a√6/3','a — til','a = 6: V = 18√2','34',[M('Tili 3 olan düzgün tetraedrin tam səthinin sahəsi:',['9√3','27√3','9√3/4','3√3'],'a²√3.'),M('Tili 6√2 olan düzgün tetraedrin həcmi:',['72','144√2','36','72√2'],'(6√2)³√2/12 = 432 · 2/12.')]),
+ ],
+ b11s35:[
+  F('Silindr','V = πr²h;  S_yan = 2πrh;  S_tam = 2πr(r + h)','r — radius, h — hündürlük','r = 3, h = 5: V = 45π','35',[T('r = 2, h = 7 olan silindrin həcmi = ? (π-nin əmsalı)','28','4 · 7.'),T('r = 4, h = 6 olan silindrin yan səthi = ? (π-nin əmsalı)','48','2 · 4 · 6.')]),
+  F('Konus','V = ⅓πr²h;  S_yan = πrl;  l² = r² + h²','l — doğuran','r = 3, h = 4: l = 5, S_yan = 15π, V = 12π','35',[T('r = 6, h = 8 olan konusun yan səthi = ? (π-nin əmsalı)','60','l = 10.'),T('r = 3, h = 7 olan konusun həcmi = ? (π-nin əmsalı)','21','⅓ · 9 · 7.')]),
+  F('Kəsik konus','V = πh(R² + Rr + r²)/3;  S_yan = π(R + r)l','R, r — oturacaqların radiusları','R = 4, r = 2, h = 3: V = 28π','35',[T('R = 5, r = 2, h = 3 olan kəsik konusun həcmi = ? (π-nin əmsalı)','39','25 + 10 + 4.'),T('R = 6, r = 3, l = 5 olan kəsik konusun yan səthi = ? (π-nin əmsalı)','45','9 · 5.')]),
+  F('Kürə və sfera','V = 4πR³/3;  S = 4πR²','Mərkəzdən d məsafədə kəsik: r² = R² − d²','R = 3: V = 36π, S = 36π','35',[T('R = 6 olan kürənin həcmi = ? (π-nin əmsalı)','288','4 · 216/3.'),T('Səthi 100π olan sferanın radiusu = ?','5','4R² = 100.')]),
+  F('Fırlanma cisimlərinin kombinasiyaları','Kubun xarici kürəsi R = a√3/2, daxili r = a/2;  bərabərtərəfli silindrə daxil kürə: V_sil : V_kür = 3 : 2','Bərabərtərəfli silindrdə h = 2r','a = 2 kub: R = √3, r = 1','35',[T('Silindrin daxilinə kürə çəkilib. Silindrin həcmi 12-dir. Kürənin həcmi = ?','8','12 · 2/3.'),T('Tili 6 olan kubun daxilinə çəkilmiş kürənin radiusu = ?','3','a/2.')]),
+ ],
+};/*B11F-end*/
 const FTP={};
 Object.keys(FORM).forEach(g=>Object.keys(FORM[g]).forEach(s=>{FORM[g][s].forEach((f,i)=>{f.id=s+'-f'+i;f.g=g;f.s=s;FTP['F-'+f.id]={id:'F-'+f.id,num:'📐',name:f.n,sets:[f.q]}})}));
 const allForms=()=>Object.keys(FORM).flatMap(g=>Object.keys(FORM[g]).flatMap(s=>FORM[g][s]));
@@ -23739,7 +23950,9 @@ let prog={};try{prog=JSON.parse(localStorage.getItem("mymath9")||"{}")}catch(e){
 const save=()=>{try{localStorage.setItem("mymath9",JSON.stringify(prog))}catch(e){}if(typeof hsSync==="function")hsSync()};
 const nT=c=>Math.ceil(c/10);
 const totalT=TOPICS.reduce((s,t)=>s+nT(t[1]),0);
-const TOPICS11=[["Natural ədədlər",190],["Adi və onluq kəsrlər",120],["Faiz. Nisbət. Tənasüb",190],["Həqiqi ədədlər",80],["Tam cəbri ifadələr",90],["Çoxhədlinin vuruqlara ayrılması",90],["Rasional kəsrlər",150],["Kvadrat köklər. Həqiqi üstlü qüvvət",250],["Birməchullu tənliklər və məsələlər",360],["Tənliklər sistemi",190],["Bərabərsizliklər və bərabərsizliklər sistemi",290],["Ədədi ardıcıllıqlar. Silsilələr",360],["Çoxluqlar",90],["Həndəsənin əsas anlayışları",130],["Üçbucaqlar",270],["Çoxbucaqlılar. Dördbucaqlılar",200],["Çevrə və dairə",310],["İsbat məsələləri",0],["Situasiya (I hissə)",100],["Funksiyalar və qrafiklər",360],["Trigonometrik funksiyalar",420],["Trigonometrik funksiyalar üçün toplama teoremi",290],["Trigonometrik tənliklər",220],["Üstlü və loqarifmik funksiyalar",330],["Üstlü, loqarifmik tənliklər və bərabərsizliklər",410],["Ardıcıllığın və funksiyanın limiti",160],["Törəmə və tətbiqləri",280],["İbtidai funksiya və inteqral",240],["Kompleks ədədlər",100],["Birləşmələr. Ehtimal nəzəriyyəsi və statistika",0],["Fiqurların sahəsi",440],["Hərəkət. Oxşarlıq",190],["Vektorlar. Koordinatlar metodu",320],["Fəzada düz xətlər və müstəvilər",220],["Çoxüzlülər, onların səthi və həcmi",290],["Fırlanma cisimləri",260],["Situasiya (II hissə)",0]];
+const TOPICS11=[["Natural ədədlər",190],["Adi və onluq kəsrlər",120],["Faiz. Nisbət. Tənasüb",190],["Həqiqi ədədlər",80],["Tam cəbri ifadələr",90],["Çoxhədlinin vuruqlara ayrılması",90],["Rasional kəsrlər",150],["Kvadrat köklər. Həqiqi üstlü qüvvət",250],["Birməchullu tənliklər və məsələlər",360],["Tənliklər sistemi",190],["Bərabərsizliklər və bərabərsizliklər sistemi",290],["Ədədi ardıcıllıqlar. Silsilələr",360],["Çoxluqlar",90],["Həndəsənin əsas anlayışları",130],["Üçbucaqlar",270],["Çoxbucaqlılar. Dördbucaqlılar",200],["Çevrə və dairə",310],["İsbat məsələləri",0],["Situasiya (I hissə)",100],["Funksiyalar və qrafiklər",360],["Trigonometrik funksiyalar",420],["Trigonometrik funksiyalar üçün toplama teoremi",290],["Trigonometrik tənliklər",220],["Üstlü və loqarifmik funksiyalar",330],["Üstlü, loqarifmik tənliklər və bərabərsizliklər",410],["Ardıcıllığın və funksiyanın limiti",160],["Törəmə və tətbiqləri",280],["İbtidai funksiya və inteqral",240],["Kompleks ədədlər",100],["Birləşmələr. Ehtimal nəzəriyyəsi və statistika",290],["Fiqurların sahəsi",440],["Hərəkət. Oxşarlıq",190],["Vektorlar. Koordinatlar metodu",320],["Fəzada düz xətlər və müstəvilər",220],["Çoxüzlülər, onların səthi və həcmi",290],["Fırlanma cisimləri",260],["Situasiya (II hissə)",0]];
+const B11G={id:"b11",name:"11 buraxılış",sub:"Mövzular üzrə",sections:TOPICS11.map((t,i)=>({id:"b11s"+i,name:t[0]}))};
+const GG=id=>GR.find(x=>x.id===id)||(id==="b11"?B11G:undefined);
 const ready11=i=>i===17?ISBAT.length>0:TOPICS11[i][1]>0&&BANK["e"+i+"-0"];
 const totalT11=TOPICS11.reduce((s,t)=>s+nT(t[1]),0);
 const GR=MR.DATA.grades;
@@ -23803,7 +24016,7 @@ function render0(){
  if(v==="grades"){head("Sinif dərslikləri","5–11-ci siniflər");
   app.innerHTML=`<h1>Sinifini seç</h1><p class="lead">Məktəb dərsliyinin mövzuları üzrə tapşırıqlar. Rəqəmlər dərslikdəkindən fərqlidir.</p><div class="grid">${GR.map(g=>`<button class="gblk" data-g="${g.id}"><span class="n">${g.id}</span><b>${g.name}</b><span class="s">${g.sub}</span><span class="tag">${g.sections.length} bölmə</span></button>`).join("")}</div><button class="big fbtn" id="fh">📐 Düsturlar — bax, əzbərlə, yoxla</button>`;
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go({v:"grade",g:b.dataset.g}));$("#fh").onclick=()=>go({v:"fhome"});return}
- const g=GR.find(x=>x.id===st.g);
+ const g=GG(st.g);
  if(v==="grade"){head(g.name,g.sub);
   app.innerHTML=`<h1>${g.name} · bölmələr</h1><p class="lead">Bölməni seçin.</p><div class="grid">${g.sections.map((s,i)=>{const ts=secTopics(s),d=ts.filter(t=>t.sets.some((_,k)=>prog[mrKey(t,k)])).length;return `<button class="gblk" data-s="${s.id}"><span class="n">${i+1}</span><b>${esc(s.name)}</b><span class="s">${ts.length} mövzu · ${s.part}</span><span class="tag">${d?d+"/"+ts.length+" mövzu başlanıb":"Hazırdır"}</span></button>`}).join("")}</div>`;
   app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>go({v:"sec",g:g.id,s:b.dataset.s}));return}
@@ -23824,18 +24037,18 @@ const fSec=t=>{const[a,b]=t.split("-");return a+"s"+b.split(".")[0]};
 const fCard=f=>`<div class="fcard ${prog["FR:"+f.id]?"rep":""}"><div class="fn">${esc(f.n)}${prog["FR:"+f.id]?' <span class="ftag">Təkrar et</span>':""}</div><div class="ff">${MR.fx(f.f)}</div><div class="fv">${MR.fx(f.v)}</div><div class="fe">Nümunə: ${MR.fx(f.e)}</div><div class="fbt"><button class="big" data-fq="${f.id}">Yoxla (${f.q.length} sual)</button><button class="big alt" data-ft="${f.id}">Mövzuya keç</button></div></div>`;
 function fBind(){
  app.querySelectorAll("[data-fq]").forEach(b=>b.onclick=()=>{const f=allForms().find(x=>x.id===b.dataset.fq);startQ({title:"📐 "+f.n,key:"F:"+f.id,qs:f.q.map(nq)})});
- app.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{const f=allForms().find(x=>x.id===b.dataset.ft),g=GR.find(x=>x.id===f.g),s=fSec(f.t),sec=g&&g.sections.find(x=>x.id===s),tp=sec&&secTopics(sec).find(x=>x.id===f.t);if(tp)go({v:"topic",g:f.g,s,t:f.t});else toast("Bu mövzu tapılmadı")});
+ app.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{const f=allForms().find(x=>x.id===b.dataset.ft);if(f.g==="b11"){const i=+f.t;if(ready11(i))go({v:"t11",i});else toast("Bu mövzu hazırlanır");return}const g=GR.find(x=>x.id===f.g),s=fSec(f.t),sec=g&&g.sections.find(x=>x.id===s),tp=sec&&secTopics(sec).find(x=>x.id===f.t);if(tp)go({v:"topic",g:f.g,s,t:f.t});else toast("Bu mövzu tapılmadı")});
 }
 function fRender(g){const v=st.v;
  if(v==="fhome"){head("📐 Düsturlar","Sinif üzrə");const q=(st.q||"").trim().toLowerCase(),hits=q?allForms().filter(f=>(f.n+" "+f.f+" "+f.v).toLowerCase().includes(q)):[];
-  app.innerHTML=`<h1>Düsturlar</h1><p class="lead">Sinifi seçin və ya düsturu axtarın.</p><input class="fsearch" id="fq" placeholder="Axtar: məs. sahə, silsilə, kök" value="${esc(st.q||"")}" autocomplete="off">`+(q?`<div>${hits.length?hits.map(f=>{const G=GR.find(x=>x.id===f.g);return `<p class="fsub">${G.name} · ${esc(G.sections.find(x=>x.id===f.s).name)}</p>`+fCard(f)}).join(""):'<p class="lead">Heç nə tapılmadı.</p>'}</div>`:`<div class="grid">${Object.keys(FORM).map(id=>{const x=GR.find(y=>y.id===id),n=Object.values(FORM[id]).reduce((a,b)=>a+b.length,0);return `<button class="gblk" data-fg="${id}"><span class="n">${id}</span><b>${x.name}</b><span class="s">${Object.keys(FORM[id]).length} bölmə</span><span class="tag">${n} düstur</span></button>`}).join("")}</div>`);
+  app.innerHTML=`<h1>Düsturlar</h1><p class="lead">Sinifi seçin və ya düsturu axtarın.</p><input class="fsearch" id="fq" placeholder="Axtar: məs. sahə, silsilə, kök" value="${esc(st.q||"")}" autocomplete="off">`+(q?`<div>${hits.length?hits.map(f=>{const G=GG(f.g);return `<p class="fsub">${G.name} · ${esc(G.sections.find(x=>x.id===f.s).name)}</p>`+fCard(f)}).join(""):'<p class="lead">Heç nə tapılmadı.</p>'}</div>`:`<div class="grid">${Object.keys(FORM).map(id=>{const x=GG(id),n=Object.values(FORM[id]).reduce((a,b)=>a+b.length,0);return `<button class="gblk" data-fg="${id}"><span class="n">${id==="b11"?"11B":id}</span><b>${x.name}</b><span class="s">${Object.keys(FORM[id]).length} bölmə</span><span class="tag">${n} düstur</span></button>`}).join("")}</div>`);
   const inp=$("#fq");inp.oninput=()=>{st.q=inp.value;const p=inp.selectionStart;fRender();const i2=$("#fq");i2.focus();i2.setSelectionRange(p,p)};
   app.querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>go({v:"fsec",g:b.dataset.fg}));fBind();return}
  if(v==="fsec"){head("📐 Düsturlar",g.name);
   app.innerHTML=`<h1>${g.name} · düsturlar</h1><p class="lead">Bölməni seçin.</p><div class="list">${g.sections.filter(s=>FORM[g.id][s.id]).map(s=>{const i=g.sections.indexOf(s)+1,fs=FORM[g.id][s.id],r=fs.filter(f=>prog["FR:"+f.id]).length;return row(i,esc(s.name),fs.length+" düstur"+(r?" · "+r+" təkrar":""),`data-fs="${s.id}"`)}).join("")}</div>`;
   app.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>go({v:"flist",g:g.id,fs:b.dataset.fs}));return}
- if(v==="flist"){const sec=g.sections.find(x=>x.id===st.fs),fs=FORM[g.id][st.fs];head("📐 "+sec.name,g.name);const nq=Math.min(10,fs.reduce((a,f)=>a+f.q.length,0)),p=prog["T:"+st.fs];
-  app.innerHTML=`<h1>${esc(sec.name)}</h1><div class="fbt top"><button class="big" id="flash">🧠 Əzbərlə</button><button class="big alt" id="ftest">📝 Bölmə testi (${nq} sual)${p?" · ✓ "+p.c+"/"+nq:""}</button></div>${fs.map(fCard).join("")}`;
+ if(v==="flist"){const sec=g.sections.find(x=>x.id===st.fs),fs=FORM[g.id][st.fs];head("📐 "+sec.name,g.name);const nqn=Math.min(10,fs.reduce((a,f)=>a+f.q.length,0)),p=prog["T:"+st.fs];
+  app.innerHTML=`<h1>${esc(sec.name)}</h1><div class="fbt top"><button class="big" id="flash">🧠 Əzbərlə</button><button class="big alt" id="ftest">📝 Bölmə testi (${nqn} sual)${p?" · ✓ "+p.c+"/"+nqn:""}</button></div>${fs.map(fCard).join("")}`;
   $("#flash").onclick=()=>{const rep=fs.filter(f=>prog["FR:"+f.id]),rest=fs.filter(f=>!prog["FR:"+f.id]);go({v:"flash",g:g.id,fs:st.fs,qu:rep.concat(MR.shuffle(rest)).map(f=>f.id),i:0,flip:false,ok:0,again:0})};
   $("#ftest").onclick=()=>startQ({title:"📐 "+sec.name+" · bölmə testi",key:"T:"+st.fs,qs:MR.shuffle(fs.flatMap(f=>f.q)).slice(0,10).map(nq)});fBind();return}
  if(v==="flash"){const sec=g.sections.find(x=>x.id===st.fs);
@@ -24231,7 +24444,7 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222184800";
+const HVER="20261222201833";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(f){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
