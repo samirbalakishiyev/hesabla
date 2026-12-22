@@ -275,6 +275,22 @@ header.home{display:none}
 .appstile{background:light-dark(#e2f6f0,#173a32)!important;color:var(--ink)!important}
 .appstile small{color:var(--mut)!important}
 #hnote:empty{display:none}
+.angrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ancard2{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;color:var(--ink);font:inherit;cursor:pointer;position:relative}
+.ancard2 b{font-size:14.5px}.ancard2 small{color:var(--mut);font-weight:700}
+.ancard2.soon{opacity:.55;cursor:default;min-height:84px;justify-content:flex-end}.ansoon{position:absolute;top:8px;right:8px;font-size:11px;font-weight:800;background:var(--g2);border-radius:999px;padding:2px 8px}
+.anthumb{width:100%;aspect-ratio:1/1.15;border-radius:10px;display:block}
+.anwrap{max-width:460px;margin:0 auto}
+.anstage{position:relative;width:100%;border-radius:18px;overflow:hidden;background:#0e2620;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.anstage canvas{display:block}
+.ancardo{position:absolute;left:8%;right:8%;top:62%;transform:translateY(12px);opacity:0;transition:opacity .35s,transform .35s;background:#f4e9c9;color:#1d2b25;border-radius:12px;padding:12px 14px;text-align:center;font-weight:800;font-size:20px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.35);border:2px solid #d6b25e}
+.ancardo.show{opacity:1;transform:none}.ancardo small{font-size:15px;font-weight:700;color:#41564d}.ancardo .anred{display:block;font-style:normal;color:#d9473a;font-size:17px;letter-spacing:.06em;margin-bottom:2px}
+.ancardo .fr{font-size:.8em}
+.ancap{position:absolute;left:5%;right:5%;bottom:3.5%;background:#f4e9c9;color:#1d2b25;border-radius:10px;padding:8px 12px;text-align:center;font-weight:700;font-size:14px;line-height:1.3;min-height:20px}
+.anbar{display:flex;justify-content:center;gap:12px;margin:14px 0 6px}.anbar button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}.anbar .anpl{background:#1f7a63;color:#fff;border-color:#1f7a63;width:60px;height:60px;font-size:24px}
+.andots{display:flex;justify-content:center;gap:7px;margin:6px 0 14px}.andots i{width:26px;height:6px;border-radius:3px;background:var(--line);cursor:pointer}.andots i.done{background:#7fbfae}.andots i.on{background:#1f7a63}
+.antry{width:100%}.anx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}.ansl{display:block;margin-bottom:12px;font-weight:700}.ansl input{width:100%;accent-color:#1f7a63;margin-top:6px}.anres{background:#f4e9c9;color:#1d2b25;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:18px;line-height:1.6;margin-top:6px}.anx .btn.g{width:100%;margin-bottom:10px}
+
 .tnot{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;border:1.5px solid var(--line,#dde3ee);background:var(--card,#fff);color:inherit;border-radius:14px;padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer}.tnot span{font-weight:800;font-size:14px}.tnot b{font-size:14px;font-weight:700}.tnot small{opacity:.7;font-size:12px}.tnot.hot{border-color:#f59e0b;background:#fff7e6}.tnot.hot b{color:#b45309}
 .newb{background:#16a34a;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800}
 .verb{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:9999;background:#1f4fbf;color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}.verb button{background:#fff;color:#1f4fbf;border:0;border-radius:8px;padding:6px 12px;font-weight:800}
@@ -385,6 +401,7 @@ header.home{display:none}
       <button class="blk" id="open11" style="--c:#e5487a"><span class="bi">11</span><span class="bt"><b>11 buraxılış</b><small id="b11s"></small><span class="bar"><i id="p11"></i></span></span><span class="chev">›</span></button>
       <button class="blk" id="openForm" style="--c:#1f6fd6"><span class="bi">📐</span><span class="bt"><b>Düsturlar</b><small>Bax, əzbərlə, yoxla · 8–11-ci siniflər</small></span><span class="chev">›</span></button>
       <button class="blk" id="openIz" style="--c:#0e8f8f"><span class="bi">💡</span><span class="bt"><b>Nəzəriyyə</b><small id="bizs">Mövzuların sadə dildə izahı</small></span><span class="chev">›</span></button>
+      <button class="blk" id="openAnim" style="--c:#1f7a63"><span class="bi">🎬</span><span class="bt"><b>Animasiyalı izahlar</b><small>Düsturlar canlı animasiya ilə · özün sına</small></span><span class="chev">›</span></button>
       <button class="blk soon" id="openSin" style="--c:#f2a516"><span class="bi">Σ</span><span class="bt"><b>Sınaqlar</b><small>Bütün mövzulardan qarışıq sınaqlar</small></span><span class="soonb">Tezliklə</span></button>
     </div>
     <div class="h2t"><button class="tile tdk" id="openFacts"><span class="ti">💡</span><b>Bunu bilirdinizmi?</b><span class="chev">›</span></button><button class="tile tyt" id="openYt"><span class="ti tiy"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9.5 7.5v9l7-4.5z"/></svg></span><b>YouTube videolar</b><span class="chev">›</span></button></div>
@@ -20298,7 +20315,7 @@ function ytView(){head("YouTube videolar",YT.length?YT.length+" video":"");let p
 const ACCV={tp:tpView,fb:fbView,facts:factsView,yt:ytView};
 
 $("#hNz").onclick=()=>go({v:"izah"});$("#hTp").onclick=()=>$(".blist").scrollIntoView({behavior:"smooth",block:"start"});$("#hSn").onclick=()=>toast("Sınaqlar bölməsi tezliklə əlavə olunacaq");
-$("#appLink").onclick=()=>{const u=APP_LINK,ok=()=>toast("Link kopyalandı ✓"),fb=()=>{const t=document.createElement("textarea");t.value=u;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){toast(u)}t.remove()};try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}};$("#openYt").onclick=()=>go({v:"yt"});$("#openFacts").onclick=()=>go({v:"facts"});$("#tS").onclick=e=>{e.stopPropagation();teacherOpen()};
+$("#appLink").onclick=()=>{const u=APP_LINK,ok=()=>toast("Link kopyalandı ✓"),fb=()=>{const t=document.createElement("textarea");t.value=u;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){toast(u)}t.remove()};try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}};$("#openYt").onclick=()=>go({v:"yt"});$("#openAnim").onclick=()=>go({v:"anim"});$("#openFacts").onclick=()=>go({v:"facts"});$("#tS").onclick=e=>{e.stopPropagation();teacherOpen()};
 accBoot();
 
 /* ================== ✏️ SUAL REDAKTORU (yalnız müəllim) ================== */
@@ -20335,7 +20352,7 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
 
 /* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
-const HVER="20261222071522";
+const HVER="20261222073411";
 function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
 function verCheck(){if(!/github\.io$/.test(location.hostname))return;
  fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
@@ -20359,6 +20376,121 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("pageshow",()=>liveTick(true));
 setInterval(()=>liveTick(false),2e4);
 setTimeout(()=>liveTick(true),1500);
+
+/* ---------- 🎬 Animasiyalı izahlar ---------- */
+const AN_C={bg:"#0e2620",bg2:"#123129",grid:"rgba(214,178,94,.13)",gold:"#e2b65a",cream:"#f4e9c9",ink:"#1d2b25",teal:"#2f8070",teal2:"#3fa28d",tealD:"#1f5a4e",white:"#f3f6f4",red:"#ff7b6b",mut:"#a9c2b9"};
+const anE=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const anL=(a,b,s)=>a+(b-a)*s;
+const anF=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+function anBg(c,W,H){c.fillStyle=AN_C.bg;c.fillRect(0,0,W,H);c.save();c.strokeStyle=AN_C.grid;c.lineWidth=1;
+ const cx=W/2,cy=H*1.08;for(let k=1;k<9;k++){c.beginPath();c.arc(cx,cy,H*0.16*k,Math.PI,2*Math.PI);c.stroke()}
+ for(let k=0;k<=12;k++){const a=Math.PI+k*Math.PI/12;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*H*1.6,cy+Math.sin(a)*H*1.6);c.stroke()}
+ c.strokeStyle="rgba(214,178,94,.35)";c.lineWidth=1.5;c.strokeRect(6,6,W-12,H-12);c.restore()}
+function anT(c,t,x,y,sz,col,al,wt){c.save();c.fillStyle=col||AN_C.white;c.font=`${wt||800} ${sz}px ${AN_FONT}`;c.textAlign=al||"center";c.textBaseline="middle";c.fillText(t,x,y);c.restore()}
+let AN_FONT="system-ui,sans-serif";
+function anTitle(c,W,u,t,col){anT(c,t,W/2,9*u,6.2*u,col||AN_C.gold)}
+/* ---- dairə: sektorlar ---- */
+function anSectors(c,u,n,s,o){const r=o.r,cx=o.cx,cy=o.cy,th=2*Math.PI/n,w=r*th,X0=cx-(Math.PI*r+w/2)/2;
+ for(let i=0;i<n;i++){const a0=-Math.PI/2+i*th+th/2,ev=i%2===0,tx=X0+w/2+i*w/2,
+   ta=ev?-Math.PI/2:Math.PI/2,ty=ev?cy+r/2*Math.cos(th/2):cy-r/2*Math.cos(th/2);
+   let a1=a0,d=ta-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+   const ax=anL(cx,tx,s),ay=anL(cy,ty,s),ang=a1+d*s;
+   c.beginPath();c.moveTo(ax,ay);c.arc(ax,ay,r,ang-th/2,ang+th/2);c.closePath();
+   c.fillStyle=ev?AN_C.teal:AN_C.teal2;c.globalAlpha=o.al==null?1:o.al;c.fill();c.globalAlpha=1;c.strokeStyle=AN_C.cream;c.lineWidth=Math.max(.6,1.4*u/4);c.stroke()}}
+function anBrace(c,x1,y1,x2,y2,lab,u,side){c.save();c.strokeStyle=AN_C.gold;c.lineWidth=.5*u;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+ const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L*side,ny=dx/L*side;[[x1,y1],[x2,y2]].forEach(([x,y])=>{c.beginPath();c.moveTo(x-nx*1.6*u,y-ny*1.6*u);c.lineTo(x+nx*1.6*u,y+ny*1.6*u);c.stroke()});
+ c.restore();anT(c,lab,(x1+x2)/2+nx*5*u,(y1+y2)/2+ny*5*u,4.6*u,AN_C.gold)}
+const AN_CIRCLE={id:"dairə",t:"Dairənin sahəsi",g:"Həndəsə",f:"S = πr²",
+ scenes:[
+ {d:3.6,cap:"Radiusu r olan dairəyə baxaq.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");const cx=50*u,cy=46*u,r=24*u;
+   c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+2*Math.PI*anE(Math.min(1,p*1.4)));c.strokeStyle=AN_C.cream;c.lineWidth=.8*u;c.stroke();
+   if(p>.45){c.globalAlpha=Math.min(1,(p-.45)*3);c.beginPath();c.arc(cx,cy,r,0,2*Math.PI);c.fillStyle=AN_C.teal;c.fill();c.globalAlpha=1;c.stroke()}
+   if(p>.65){c.save();c.setLineDash([2*u,1.5*u]);c.strokeStyle=AN_C.gold;c.lineWidth=.6*u;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+r,cy);c.stroke();c.restore();anT(c,"r",cx+r/2,cy-3.5*u,5.5*u,AN_C.gold);c.beginPath();c.arc(cx,cy,u,0,7);c.fillStyle=AN_C.gold;c.fill()}}},
+ {d:3.2,cap:"Dairəni 8 bərabər sektora bölək.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");anSectors(c,u,8,0,{r:24*u,cx:50*u,cy:46*u,al:Math.min(1,.4+p)})}},
+ {d:4.6,cap:"Sektorları növbə ilə üz-üzə düzək.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");anSectors(c,u,8,anE(p),{r:24*u,cx:50*u,cy:46*u})}},
+ {d:4.6,cap:"Sektor çox olduqca fiqur düzbucaqlıya bənzəyir.",draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");const n=p<.5?16:40;anSectors(c,u,n,1,{r:24*u,cx:50*u,cy:46*u});anT(c,n+" sektor",50*u,72*u,4.4*u,AN_C.mut)}},
+ {d:5.4,cap:"Uzunluğu yarım çevrə (πr), eni isə r-dir.",card:p=>p>.35?`S = πr · r = <b>πr²</b>`:null,draw(c,p,W,H,u){anTitle(c,W,u,"DAİRƏNİN SAHƏSİ");const r=24*u,cx=50*u,cy=42*u;anSectors(c,u,48,1,{r,cx,cy});
+   const L=Math.PI*r+r*Math.PI/48;const x1=cx-L/2,x2=cx+L/2;anBrace(c,x1,cy-r/2-3*u,x2,cy-r/2-3*u,"πr",u,-1);anBrace(c,x2+2.5*u,cy-r/2,x2+2.5*u,cy+r/2,"r",u,-1)}},
+ {d:5.6,cap:"Misal: radius 3 sm-dir.",card:p=>p<.45?`S = π · 3²`:`S = π · 3² = <b>9π</b> ≈ 28,26 sm²`,draw(c,p,W,H,u){anTitle(c,W,u,"MİSAL");const cx=50*u,cy=40*u,r=18*u;
+   c.beginPath();c.arc(cx,cy,r,0,7);c.fillStyle=AN_C.teal;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();c.strokeStyle=AN_C.gold;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+r,cy);c.stroke();anT(c,"3",cx+r/2,cy-3.5*u,5.5*u,AN_C.gold)}},
+ {d:4.2,cy:50,cap:"Diametr verilibsə, əvvəlcə onu 2-yə bölün.",card:()=>`<i class="anred">DİQQƏT</i>r = d : 2<br><small>d = 10 ⇒ r = 5 ⇒ S = 25π</small>`,draw(c,p,W,H,u){anTitle(c,W,u,"DİQQƏT",AN_C.red);const cx=50*u,cy=34*u,r=14*u;
+   c.beginPath();c.arc(cx,cy,r,0,7);c.strokeStyle=AN_C.cream;c.lineWidth=.6*u;c.stroke();c.strokeStyle=AN_C.red;c.beginPath();c.moveTo(cx-r,cy);c.lineTo(cx+r,cy);c.stroke();anT(c,"d",cx,cy-3.5*u,5*u,AN_C.red)}}],
+ sl:[{k:"r",t:"Radius r",min:1,max:8,st:.5,v:3}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const r=P.r*2.5*u;c.beginPath();c.arc(50*u,36*u,r,0,7);c.fillStyle=AN_C.teal;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.5*u;c.stroke();c.strokeStyle=AN_C.gold;c.beginPath();c.moveTo(50*u,36*u);c.lineTo(50*u+r,36*u);c.stroke();anT(c,"r = "+anN(P.r),50*u,36*u-r-4*u,4.4*u,AN_C.gold);
+   const cy=73*u;anSectors(c,u,40,1,{r,cx:50*u,cy});const L=Math.PI*r;anBrace(c,50*u-L/2,cy-r/2-2.5*u,50*u+L/2,cy-r/2-2.5*u,"π·"+anN(P.r),u,-1)},
+ res:P=>`S = π · ${anN(P.r)}² = <b>${anN(P.r*P.r)}π</b> ≈ ${anN(Math.round(Math.PI*P.r*P.r*100)/100)}`};
+/* ---- silindr ---- */
+function anCyl(c,u,o){const {cx,ty,h,r,ry,s,al}=o,N=72,x0=cx-Math.PI*r;const pt=(k,top)=>{const f=k/N*2*Math.PI;const x=anL(cx-r*Math.cos(f),x0+r*f,s),yo=anL(ry*Math.sin(f),0,s);return[x,(top?ty:ty+h)+yo]};
+ const quads=[];for(let k=0;k<N;k++){const f=(k+.5)/N*2*Math.PI;quads.push({k,front:Math.sin(f)>0||s>.98,sh:Math.sin(f)})}
+ quads.sort((a,b)=>(a.front-b.front));
+ if(s<.98){c.save();c.globalAlpha=(1-s)*(al??1);c.beginPath();c.ellipse(cx,ty+h,r,ry,0,0,2*Math.PI);c.fillStyle=AN_C.tealD;c.fill();c.restore()}
+ quads.forEach(q=>{const a=pt(q.k,1),b=pt(q.k+1,1),d=pt(q.k+1,0),e=pt(q.k,0);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.lineTo(...d);c.lineTo(...e);c.closePath();
+  const lum=s>.98?0:(1-s)*(q.sh<0?-.35:.15*(1-Math.abs(Math.cos((q.k+.5)/N*2*Math.PI))));c.fillStyle=lum<0?AN_C.tealD:(o.hi?AN_C.teal2:AN_C.teal);c.globalAlpha=al??1;c.fill();c.strokeStyle=c.fillStyle;c.lineWidth=.6;c.stroke();c.globalAlpha=1});
+ c.save();c.strokeStyle=AN_C.cream;c.lineWidth=.55*u;c.beginPath();for(let k=0;k<=N;k++){const[x,y]=pt(k,0);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+ c.beginPath();for(let k=0;k<=N;k++){const[x,y]=pt(k,1);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+ if(s<.98){c.globalAlpha=1-s;c.beginPath();c.ellipse(cx,ty,r,ry,0,0,2*Math.PI);c.fillStyle=AN_C.teal2;c.fill();c.stroke();c.globalAlpha=1}
+ const L0=pt(0,1),L1=pt(0,0),R0=pt(N,1),R1=pt(N,0);c.beginPath();c.moveTo(...L0);c.lineTo(...L1);c.stroke();if(s>.02){c.beginPath();c.moveTo(...R0);c.lineTo(...R1);c.stroke()}
+ if(s<.02){c.beginPath();c.moveTo(cx+r,ty);c.lineTo(cx+r,ty+h);c.stroke()}c.restore()}
+const AN_CYL={id:"silindr",t:"Silindrin yan səthi",g:"Həndəsə",f:"S = 2πrh",
+ scenes:[
+ {d:3.8,cap:"Radiusu r, hündürlüyü h olan silindr.",draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");const o={cx:50*u,ty:24*u,h:36*u,r:13*u,ry:4.2*u,s:0,al:Math.min(1,p*2)};anCyl(c,u,o);
+   if(p>.5){c.save();c.setLineDash([1.6*u,1.2*u]);c.strokeStyle=AN_C.gold;c.lineWidth=.5*u;c.beginPath();c.moveTo(o.cx,o.ty);c.lineTo(o.cx+o.r,o.ty);c.stroke();c.restore();anT(c,"r",o.cx+o.r/2,o.ty-3*u,5*u,AN_C.gold);anBrace(c,o.cx+o.r+3*u,o.ty,o.cx+o.r+3*u,o.ty+o.h,"h",u,-1)}}},
+ {d:3.6,cap:"Yan səthi şaquli xətt üzrə kəsək.",draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");const o={cx:50*u,ty:24*u,h:36*u,r:13*u,ry:4.2*u,s:0,hi:Math.sin(p*9)>0};anCyl(c,u,o);
+   c.save();c.strokeStyle=AN_C.red;c.lineWidth=.8*u;c.setLineDash([2*u,1.2*u]);c.beginPath();c.moveTo(o.cx-o.r,o.ty);c.lineTo(o.cx-o.r,o.ty+o.h*Math.min(1,p*1.6));c.stroke();c.restore();anT(c,"✂",o.cx-o.r-5*u,o.ty+o.h*Math.min(1,p*1.6),5*u,AN_C.red)}},
+ {d:5,cap:"Yan səthi açırıq…",draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");anCyl(c,u,{cx:50*u,ty:24*u,h:34*u,r:11*u,ry:3.6*u,s:anE(p)})}},
+ {d:5.4,cap:"Alınan düzbucaqlının uzunluğu oturacağın çevrəsinə bərabərdir: 2πr.",card:p=>p>.3?`S<sub>yan</sub> = 2πr · h`:null,draw(c,p,W,H,u){anTitle(c,W,u,"SİLİNDRİN YAN SƏTHİ");const r=11*u,ty=24*u,h=34*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:3.6*u,s:1});
+   const x0=50*u-Math.PI*r,x1=50*u+Math.PI*r;anBrace(c,x0,ty-3*u,x1,ty-3*u,"2πr",u,-1);anBrace(c,x1+2.5*u,ty,x1+2.5*u,ty+h,"h",u,-1)}},
+ {d:5.4,cap:"Tam səth üçün iki oturacağı (dairəni) da əlavə edirik.",card:p=>p>.35?`S<sub>tam</sub> = 2πrh + <b>2πr²</b>`:null,draw(c,p,W,H,u){anTitle(c,W,u,"TAM SƏTH");const r=8*u,ty=28*u,h=22*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:2.5*u,s:1});
+   const k=anE(Math.min(1,p*1.5));[[ty-r,1],[ty+h+r,1]].forEach(([y])=>{c.save();c.globalAlpha=k;c.beginPath();c.arc(50*u,y,r,0,7);c.fillStyle=AN_C.teal2;c.fill();c.strokeStyle=AN_C.cream;c.lineWidth=.55*u;c.stroke();c.restore()})}},
+ {d:6,cy:56,cap:"Misal: r = 2, h = 5.",card:p=>p<.4?`S<sub>yan</sub> = 2π · 2 · 5 = <b>20π</b>`:`S<sub>yan</sub> = 20π<br>S<sub>tam</sub> = 20π + 2π · 2² = <b>28π</b>`,draw(c,p,W,H,u){anTitle(c,W,u,"MİSAL");const o={cx:50*u,ty:18*u,h:24*u,r:9*u,ry:3*u,s:0};anCyl(c,u,o);anT(c,"r = 2",o.cx+o.r+9*u,o.ty,4.6*u,AN_C.gold);anT(c,"h = 5",o.cx+o.r+9*u,o.ty+o.h/2,4.6*u,AN_C.gold)}},
+ {d:4.2,cy:50,cap:"Yan səthə oturacaqlar daxil deyil!",card:()=>`<i class="anred">DİQQƏT</i>Yan səth = 2πrh<br><small>Tam səth = yan səth + 2 oturacaq</small>`,draw(c,p,W,H,u){anTitle(c,W,u,"DİQQƏT",AN_C.red);anCyl(c,u,{cx:50*u,ty:18*u,h:22*u,r:9*u,ry:3*u,s:0})}}],
+ sl:[{k:"r",t:"Radius r",min:1,max:6,st:.5,v:2},{k:"h",t:"Hündürlük h",min:1,max:10,st:.5,v:5}],
+ ex(c,P,W,H,u){anBg(c,W,H);anTitle(c,W,u,"ÖZÜN SINA");const r=Math.min(P.r*2.2*u,13*u),h=Math.min(P.h*4.4*u,44*u),ty=20*u;anCyl(c,u,{cx:50*u,ty,h,r,ry:Math.max(1.2*u,r*.3),s:P.s});
+   if(P.s>.98){const x0=50*u-Math.PI*r,x1=50*u+Math.PI*r;anBrace(c,x0,ty-3*u,x1,ty-3*u,"2π·"+anN(P.r),u,-1);anBrace(c,x1+2.5*u,ty,x1+2.5*u,ty+h,anN(P.h),u,-1)}},
+ res:P=>`S<sub>yan</sub> = 2π · ${anN(P.r)} · ${anN(P.h)} = <b>${anN(2*P.r*P.h)}π</b><br>S<sub>tam</sub> = ${anN(2*P.r*P.h)}π + ${anN(2*P.r*P.r)}π = <b>${anN(2*P.r*P.h+2*P.r*P.r)}π</b>`,
+ tog:{k:"s",on:"Silindr",off:"Açılış"}};
+function anN(x){return String(Math.round(x*100)/100).replace(".",",")}
+const ANIMS=[AN_CIRCLE,AN_CYL];
+const AN_PLAN=[["Kvadrat və düzbucaqlının sahəsi","S = a · b"],["Perimetr","P = 2(a + b)"],["Çevrənin uzunluğu","C = 2πr"],["Kubun həcmi","V = a³"],["Kub və paralelepipedin səthi","S = 2(ab + bc + ac)"],["Silindrin həcmi","V = πr²h"],["Konusun yan səthi","S = πrl"],["Konusun həcmi","V = ⅓πr²h"],["Kürənin səthi və həcmi","S = 4πr²"],["Pifaqor teoremi","c² = a² + b²"],["Üçbucağın bucaqlarının cəmi","180°"],["Trapesin sahəsi","S = (a + b)h/2"],["Vahid çevrə və sinusoid","y = sin x"]];
+/* ---- siyahı ---- */
+function animList(){head("Animasiyalı izahlar",ANIMS.length+" izah hazırdır");
+ app.innerHTML=`<h1>🎬 Animasiyalı izahlar</h1><p class="lead">Düsturun haradan gəldiyini canlı animasiya ilə gör, sonra özün sına.</p><h2 class="sec">Həndəsə</h2><div class="angrid">${ANIMS.map((a,i)=>`<button class="ancard2" data-an="${i}"><canvas class="anthumb" data-th="${i}"></canvas><b>${esc(a.t)}</b><small>${esc(a.f)}</small></button>`).join("")}${AN_PLAN.map(a=>`<div class="ancard2 soon"><span class="ansoon">Tezliklə</span><b>${esc(a[0])}</b><small>${esc(a[1])}</small></div>`).join("")}</div>`;
+ app.querySelectorAll("[data-an]").forEach(b=>b.onclick=()=>go({v:"an",i:+b.dataset.an}));
+ AN_FONT=getComputedStyle(document.body).fontFamily||AN_FONT;
+ app.querySelectorAll("[data-th]").forEach(cv=>{const A=ANIMS[+cv.dataset.th],W=cv.clientWidth||150,H=W*1.15,dp=devicePixelRatio||1;cv.width=W*dp;cv.height=H*dp;const c=cv.getContext("2d");c.scale(dp,dp);const u=W/100;anBg(c,W,H);const s=A.scenes[A.scenes.length>4?4:0];try{s.draw(c,1,W,H,u)}catch(e){}})}
+/* ---- pleyer ---- */
+let ANP=null;
+function animView(){const A=ANIMS[st.i];head(A.t,"Animasiyalı izah");AN_FONT=getComputedStyle(document.body).fontFamily||AN_FONT;
+ app.innerHTML=`<div class="anwrap"><div class="anstage" id="anS"><canvas id="anC"></canvas><div class="ancardo" id="anK"></div><div class="ancap" id="anCap"></div></div>
+ <div class="anbar"><button id="anPrev" aria-label="Əvvəlki">⏮</button><button id="anPlay" class="anpl" aria-label="Oynat">⏸</button><button id="anNext" aria-label="Növbəti">⏭</button><button id="anRe" aria-label="Yenidən">↺</button></div>
+ <div class="andots" id="anD">${A.scenes.map((s,k)=>`<i data-k="${k}"></i>`).join("")}</div>
+ <button class="btn p antry" id="anTry">🎛 Özün sına</button><div id="anX" class="anx hidden"></div></div>`;
+ const cv=$("#anC"),stg=$("#anS"),dp=devicePixelRatio||1;let W=Math.min(stg.clientWidth,460),H=Math.round(W*1.18);cv.style.width=W+"px";cv.style.height=H+"px";stg.style.height=H+"px";cv.width=W*dp;cv.height=H*dp;
+ const c=cv.getContext("2d");c.scale(dp,dp);const u=W/100,tot=A.scenes.reduce((a,s)=>a+s.d,0);
+ if(ANP&&ANP.raf)cancelAnimationFrame(ANP.raf);
+ ANP={A,T:0,play:true,last:performance.now(),ex:false,P:Object.fromEntries((A.sl||[]).map(s=>[s.k,s.v]).concat(A.tog?[[A.tog.k,0]]:[])),kH:null,cH:null};
+ const at=T=>{let a=0;for(let k=0;k<A.scenes.length;k++){if(T<a+A.scenes[k].d)return[k,(T-a)/A.scenes[k].d];a+=A.scenes[k].d}return[A.scenes.length-1,1]};
+ const st0=k=>A.scenes.slice(0,k).reduce((a,s)=>a+s.d,0);
+ const frame=now=>{if(st.v!=="an"||ANP.A!==A)return;const dt=(now-ANP.last)/1000;ANP.last=now;
+  if(ANP.ex){A.ex(c,ANP.P,W,H,u);setK(null);setCap("Sürgüləri hərəkət etdir");}
+  else{if(ANP.play){ANP.T+=dt;if(ANP.T>=tot){ANP.T=tot;ANP.play=false;$("#anPlay").textContent="▶"}}
+   const[k,p]=at(ANP.T),S=A.scenes[k];anBg(c,W,H);S.draw(c,Math.min(1,p),W,H,u);setK(S.card?S.card(p):null);setCap(S.cap);
+   $("#anD").querySelectorAll("i").forEach((d,j)=>d.className=j<k?"done":j===k?"on":"")}
+  ANP.raf=requestAnimationFrame(frame)};
+ const setK=h=>{if(h===ANP.kH)return;ANP.kH=h;const K=$("#anK");const[k0]=at(ANP.T);K.style.top=((A.scenes[k0]||{}).cy||58)+"%";if(!h){K.classList.remove("show");return}K.innerHTML=h;K.classList.add("show")};
+ const setCap=h=>{if(h===ANP.cH)return;ANP.cH=h;$("#anCap").textContent=h};
+ $("#anPlay").onclick=()=>{if(ANP.ex)return;if(ANP.T>=tot)ANP.T=0;ANP.play=!ANP.play;$("#anPlay").textContent=ANP.play?"⏸":"▶"};
+ $("#anRe").onclick=()=>{ANP.ex=false;$("#anX").classList.add("hidden");ANP.T=0;ANP.play=true;$("#anPlay").textContent="⏸"};
+ $("#anPrev").onclick=()=>{ANP.ex=false;$("#anX").classList.add("hidden");const[k]=at(ANP.T);ANP.T=st0(Math.max(0,k-(at(ANP.T)[1]<.15?1:0)));ANP.play=true;$("#anPlay").textContent="⏸"};
+ $("#anNext").onclick=()=>{ANP.ex=false;$("#anX").classList.add("hidden");const[k]=at(ANP.T);ANP.T=k+1<A.scenes.length?st0(k+1):tot-.001;ANP.play=true;$("#anPlay").textContent="⏸"};
+ $("#anD").querySelectorAll("i").forEach(d=>d.onclick=()=>{ANP.ex=false;$("#anX").classList.add("hidden");ANP.T=st0(+d.dataset.k);ANP.play=true;$("#anPlay").textContent="⏸"});
+ $("#anTry").onclick=()=>{ANP.ex=!ANP.ex;const X=$("#anX");if(!ANP.ex){X.classList.add("hidden");return}ANP.play=false;$("#anPlay").textContent="▶";
+  X.classList.remove("hidden");X.innerHTML=(A.sl||[]).map(s=>`<label class="ansl"><span>${esc(s.t)}: <b id="anv_${s.k}">${anN(ANP.P[s.k])}</b></span><input type="range" min="${s.min}" max="${s.max}" step="${s.st}" value="${ANP.P[s.k]}" data-k="${s.k}"></label>`).join("")+(A.tog?`<button class="btn g" id="anTog">${A.tog.off} göstər</button>`:"")+`<div class="anres" id="anR">${A.res(ANP.P)}</div>`;
+  X.querySelectorAll("input").forEach(i=>i.oninput=()=>{ANP.P[i.dataset.k]=+i.value;$("#anv_"+i.dataset.k).textContent=anN(+i.value);$("#anR").innerHTML=A.res(ANP.P)});
+  const tg=$("#anTog");if(tg)tg.onclick=()=>{const k=A.tog.k,to=ANP.P[k]>.5?0:1,from=ANP.P[k],t0=performance.now();tg.textContent=(to?A.tog.on:A.tog.off)+" göstər";const step=n=>{const q=Math.min(1,(n-t0)/1200);ANP.P[k]=anL(from,to,anE(q));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  X.scrollIntoView({behavior:"smooth",block:"nearest"})};
+ ANP.raf=requestAnimationFrame(frame)}
+ACCV.anim=animList;ACCV.an=animView;
 
 // BOARD
 const cv=$("#cv"),cx=cv.getContext("2d");let color="#16182b",strokes=[],strokesBy={},syBy={},drawing=null,sy=0,scr=null;const ptrs=new Map();
