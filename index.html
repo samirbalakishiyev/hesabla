@@ -275,6 +275,9 @@ header.home{display:none}
 .appstile{background:light-dark(#e2f6f0,#173a32)!important;color:var(--ink)!important}
 .appstile small{color:var(--mut)!important}
 #hnote:empty{display:none}
+.tnot{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;border:1.5px solid var(--line,#dde3ee);background:var(--card,#fff);color:inherit;border-radius:14px;padding:11px 14px;margin:8px 0;font:inherit;cursor:pointer}.tnot span{font-weight:800;font-size:14px}.tnot b{font-size:14px;font-weight:700}.tnot small{opacity:.7;font-size:12px}.tnot.hot{border-color:#f59e0b;background:#fff7e6}.tnot.hot b{color:#b45309}
+.newb{background:#16a34a;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800}
+.verb{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:9999;background:#1f4fbf;color:#fff;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}.verb button{background:#fff;color:#1f4fbf;border:0;border-radius:8px;padding:6px 12px;font-weight:800}
 .note{background:light-dark(#fff6e3,#3a2e14);border:1px solid light-dark(#f6d796,#6b5520);border-radius:16px;padding:12px 14px;margin:12px 0 4px}
 .note h3{margin:0 0 4px;font-size:16px}.note p{margin:0 0 10px;white-space:pre-wrap;line-height:1.45}
 .note button{background:#f39a1e;color:#fff;border:none;border-radius:10px;padding:8px 16px;font-weight:800}
@@ -19567,9 +19570,10 @@ const app=$("#app");
 
 function head(t,s){$("#crumb").innerHTML=esc(t)+(s?`<small>${esc(s)}</small>`:"");const h=st.v==="home";document.querySelector("header").classList.toggle("home",h);$("#back").style.display=$("#homeB").style.display=h?"none":"grid"}
 function views(v){$("#v-home").classList.toggle("hidden",v!=="home");$("#app").classList.toggle("hidden",v==="home"||v==="quiz");$("#v-quiz").classList.toggle("hidden",v!=="quiz");if(v!=="quiz"){hideKB();$("#openBoard").classList.add("hidden")}}
-function go(s){hist.push(st);st=s;render();scrollTo(0,0)}
-$("#back").onclick=()=>{st=hist.pop()||{v:"home"};render();scrollTo(0,0)};
-$("#homeB").onclick=()=>{hist=[];st={v:"home"};render();scrollTo(0,0)};
+function tnLeave(n){if(st.v==="tp"&&(st.tab||"u")==="u"&&!(n.v==="tp"&&(n.tab||"u")==="u")){tnSeen();tnCalc()}}
+function go(s){tnLeave(s);hist.push(st);st=s;render();scrollTo(0,0)}
+$("#back").onclick=()=>{const n=hist.pop()||{v:"home"};tnLeave(n);st=n;render();scrollTo(0,0)};
+$("#homeB").onclick=()=>{tnLeave({v:"home"});hist=[];st={v:"home"};render();scrollTo(0,0)};
 function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 const row=(num,t,r,attr,cls="")=>`<button class="row ${cls}" ${attr}><span class="num">${num}</span><span class="t">${t}</span><span class="r">${r}</span><span class="chev">›</span></button>`;
 const doneT=(key,n)=>{let d=0;for(let k=0;k<n;k++)if(prog[key(k)])d++;return d};
@@ -19887,7 +19891,7 @@ function loadNote(){apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-no
 function homeExtras(){const h=$("#hnote");if(!h)return;let s="";
  if(NOTE&&NOTE.at&&lsG("hs-note-r",0)!==NOTE.at)s+=`<div class="note"><h3>📢 ${esc(NOTE.t||"Elan")}</h3><p>${esc(NOTE.x||"")}</p><button id="ntR">Oxudum</button></div>`;
  if(SHEET_URL&&AST&&!AST.blok&&!AST.lim&&AST.end&&!PK){const d=daysLeft(AST.end);s+=`<div class="stp ${AST.kind}">${AST.kind==="pay"?`✅ Abunə aktivdir: ${fD(AST.end)}-dək (${d} gün)`:`🎁 Pulsuz istifadə: ${d} gün qalıb`}</div>`}
- h.innerHTML=s;const b=$("#ntR");if(b)b.onclick=()=>{lsS("hs-note-r",NOTE.at);homeExtras()}}
+ s+=tnCard();h.innerHTML=s;const tc=$("#tnC");if(tc)tc.onclick=()=>go({v:"tp",tab:TN.u?"u":"f"});const b=$("#ntR");if(b)b.onclick=()=>{lsS("hs-note-r",NOTE.at);homeExtras()}}
 
 /* ---------- ☁️ irəliləyiş ---------- */
 let syT=0,syOn=false;
@@ -19912,21 +19916,21 @@ function tpLoad(what){if(PK==="demo"){TPD.u=HDEMO.u;TPD.f=HDEMO.f;return Promise
  const ps=[];if(what!=="f")ps.push(api({a:"users",key:PK}).then(r=>{if(r.error==="key"){PK="";lsS("hs-pk","");throw new Error("key")}if(r.ok)TPD.u=r.rows}));
  if(what!=="u")ps.push(api({a:"fbs",key:PK}).then(r=>{if(r.ok)TPD.f=r.rows}));
  if(what!=="u"&&what!=="f")ps.push(apiGet("cfg").then(r=>{if(r.ok){NOTE=r.note||null;lsS("hs-note-c",NOTE);if(Array.isArray(r.yt)){YT=r.yt;lsS("hs-yt",YT)}}}));
- return Promise.all(ps)}
+ return Promise.all(ps).then(()=>{tnCalc()})}
 function uStat(u){const n=Date.now();if(u.tch)return["tch","Müəllim"];if(u.end&&u.end>n&&!u.blok)return["pay",`Abunə: ${fD(u.end)}-dək · ${daysLeft(u.end)} gün`];
  if(u.blok)return["blk","Bloklanıb · "+(u.ab==="avto"?"sınaq bitib":u.ab==="müddət"?"abunə bitib":"əl ilə")];const e=u.qeyd+TRIAL*864e5;return e>n?["trl",`Sınaq: ${daysLeft(e)} gün qalıb`]:["blk","Bloklanıb · sınaq bitib"]}
 async function tpAct(o,msg){if(PK==="demo"){toast("Dizayn baxışı: GitHub versiyasında işləyəcək");return}
  try{const r=await api(Object.assign({key:PK},o));if(!r.ok)throw new Error(r.error);if(msg)toast(msg);await tpLoad(st.tab==="f"?"f":"u");render()}catch(e){toast("Alınmadı: "+e.message)}}
 function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Dizayn baxışı":"HESABLA");
  const nNew=(TPD.f||[]).filter(f=>f.st!=="Oxundu").length;
- const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button><button data-t="y" class="${tab==="y"?"on":""}">▶️ Videolar</button><button id="tpRf" class="rf">🔄 Yenilə</button></nav>`;
+ const tabs=`<nav class="tpt"><button data-t="u" class="${tab==="u"?"on":""}">👥 İstifadəçilər${TN&&TN.u?` <i>${TN.u}</i>`:""}</button><button data-t="f" class="${tab==="f"?"on":""}">✍️ Rəylər${nNew?` <i>${nNew}</i>`:""}</button><button data-t="n" class="${tab==="n"?"on":""}">📢 Elan</button><button data-t="y" class="${tab==="y"?"on":""}">▶️ Videolar</button><button id="tpRf" class="rf">🔄 Yenilə</button></nav>`;
  if(TPD.u===null||TPD.f===null){app.innerHTML=`<h1>Müəllim paneli</h1>${tabs}<p class="lead">Yüklənir…</p>`;tpLoad().then(render).catch(e=>{if(e.message==="key"){toast("Yenidən daxil olun");go({v:"home"})}else app.innerHTML+=`<p class="accerr">Bağlantı alınmadı.</p>`});bindT();return}
  let body="";
- if(tab==="u"){const U=TPD.u.slice().sort((a,b)=>b.son-a.son),cnt={all:U.length,trl:0,pay:0,blk:0};U.forEach(u=>{const k=uStat(u)[0];if(cnt[k]!==undefined)cnt[k]++});
+ if(tab==="u"){const SU=TNS.u,U=TPD.u.slice().sort((a,b)=>((b.qeyd>SU)-(a.qeyd>SU))||b.son-a.son),cnt={all:U.length,trl:0,pay:0,blk:0};U.forEach(u=>{const k=uStat(u)[0];if(cnt[k]!==undefined)cnt[k]++});
   const q=TPD.q.toLowerCase(),L=U.filter(u=>(TPD.flt==="all"||uStat(u)[0]===TPD.flt)&&(!q||(u.ad+" "+u.soyad+" "+u.tel).toLowerCase().includes(q)));
   body=`<div class="tpc">${[["all","Hamısı"],["trl","Sınaqda"],["pay","Abunəçi"],["blk","Bloklu"]].map(([k,n])=>`<button data-f="${k}" class="${TPD.flt===k?"on":""}">${n} <b>${cnt[k]}</b></button>`).join("")}</div>
   <input class="fsearch" id="tpQ" placeholder="Axtar: ad, soyad, nömrə" value="${esc(TPD.q)}">
-  ${L.map(u=>{const[k,s]=uStat(u);return`<div class="tpu u${k}"><div class="tpn"><b>${esc(u.ad)} ${esc(u.soyad)}</b><a href="https://wa.me/994${u.tel}" target="_blank" rel="noopener">+994 ${fmtTel(u.tel)}</a></div>
+  ${L.map(u=>{const[k,s]=uStat(u);return`<div class="tpu u${k}"><div class="tpn"><b>${u.qeyd>SU?`<span class="newb">🆕 Yeni</span> `:""}${esc(u.ad)} ${esc(u.soyad)}</b><a href="https://wa.me/994${u.tel}" target="_blank" rel="noopener">+994 ${fmtTel(u.tel)}</a></div>
    <div class="tps"><span class="pill2 u${k}">${s}</span><small>Qeydiyyat: ${fD(u.qeyd)} · Son giriş: ${fDT(u.son)}</small><small>📱 Cihaz: ${u.dv||0}/${u.lim||2}${(u.dvl||[]).length?" · "+u.dvl.map(d=>esc(d.n||"?")).join(", "):""}</small></div>
    ${TPD.payFor===u.tel?`<div class="tpm"><span>Neçə aylıq?</span>${[1,2,4,6].map(m=>`<button data-pm="${m}" data-tel="${u.tel}">${m} ay</button>`).join("")}<button data-x="1">✕</button></div>`:""}
    ${TPD.delFor===u.tel?`<div class="tpm del"><span>Silinsin?</span><button data-del2="${u.tel}">Bəli, sil</button><button data-x="1">Xeyr</button></div>`:""}
@@ -19957,7 +19961,7 @@ function tpView(){const tab=st.tab||"u";head("Müəllim paneli",PK==="demo"?"Diz
  const nD=$("#nD");if(nD)nD.onclick=async()=>{if(PK==="demo"){NOTE=null;homeExtras();render();return}try{await api({a:"note",key:PK,note:null});NOTE=null;lsS("hs-note-c",null);homeExtras();render()}catch(e){toast("Alınmadı")}};
  const lc=$("#lnkC");if(lc)lc.onclick=()=>{const i=$("#lnk");i.select();try{navigator.clipboard.writeText(i.value).then(()=>toast("Link kopyalandı"))}catch(e){document.execCommand("copy");toast("Link kopyalandı")}};
  const tO=$("#tpO");if(tO)tO.onclick=()=>{PK="";lsS("hs-pk","");TPD.u=TPD.f=null;go({v:"home"});if(SHEET_URL)accBoot()}}
-function bindT(){app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;TPD.payFor=TPD.delFor="";render()});const rf=$("#tpRf");if(rf)rf.onclick=()=>{rf.disabled=true;rf.textContent="⏳ Yenilənir…";tpLoad().then(()=>{render();toast("Yeniləndi ✓")}).catch(()=>{toast("Bağlantı alınmadı");render()})}}
+function bindT(){app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tnLeave({v:"tp",tab:b.dataset.t});st.tab=b.dataset.t;TPD.payFor=TPD.delFor="";render()});const rf=$("#tpRf");if(rf)rf.onclick=()=>{rf.disabled=true;rf.textContent="⏳ Yenilənir…";tpLoad().then(()=>{tnCalc();homeExtras();render();toast("Yeniləndi ✓")}).catch(()=>{toast("Bağlantı alınmadı");render()})}}
 
 /* ---------- ✍️ Təklif və rəylər (şagird) ---------- */
 let FBM=lsG("hs-fb",[]);
@@ -20031,6 +20035,31 @@ function qxEditor(){const cur=Q.qs[Q.i],q=cur.__orig||cur,has=!!QX[cur.__id];
   else{v.f=[...o.querySelectorAll("[data-fa]")].map(i=>i.value.trim());if(v.f.some(t=>!t)){toast("Cavabı yazın");return}}
   put(v)};
  const rb=o.querySelector("#qeR");if(rb)rb.onclick=()=>put(null)}
+
+/* ---------- 🔄 avtomatik yeniləmə + müəllim bildirişləri ---------- */
+const HVER="20261222064942";
+function verURL(v){const u=new URL(location.href);u.searchParams.set("v",v);return u.pathname+u.search+u.hash}
+function verCheck(){if(!/github\.io$/.test(location.hostname))return;
+ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=(v||"").trim();if(!v||v===HVER||!/^\d{8,}$/.test(v))return;
+  if(st.v==="quiz"||document.querySelector("#board:not(.hidden)"))verBar(v);else location.replace(verURL(v))}).catch(()=>{})}
+function verBar(v){if($("#verB"))return;const d=document.createElement("div");d.id="verB";d.className="verb";d.innerHTML='🔄 Tətbiqin yeni versiyası hazırdır <button>Yenilə</button>';document.body.appendChild(d);d.querySelector("button").onclick=()=>location.replace(verURL(v))}
+let TN=null,TNS=lsG("hs-tns",null)||{u:Date.now(),f:0};
+function tnCalc(){if(!TPD.u||!TPD.f)return;TN={u:TPD.u.filter(u=>u.qeyd>TNS.u&&!u.tch).length,f:TPD.f.filter(f=>f.st!=="Oxundu").length,n:TPD.u.length}}
+function tnCard(){if(!PK||PK==="demo"||!TN)return"";
+ return`<button class="tnot${TN.u||TN.f?" hot":""}" id="tnC"><span>👩‍🏫 Müəllim paneli</span><b>👥 ${TN.u?TN.u+" yeni istifadəçi":"Yeni istifadəçi yoxdur"}</b><b>✍️ ${TN.f?TN.f+" yeni rəy":"Yeni rəy yoxdur"}</b><small>Cəmi ${TN.n} istifadəçi · toxunun ›</small></button>`}
+let tnBusy=false;
+function tnLoad(){if(!SHEET_URL||!PK||PK==="demo"||tnBusy)return;tnBusy=true;
+ Promise.all([api({a:"users",key:PK}),api({a:"fbs",key:PK})]).then(([u,f])=>{if(u&&u.ok)TPD.u=u.rows;if(f&&f.ok)TPD.f=f.rows;tnCalc();homeExtras();
+  if(st.v==="tp"&&(st.tab||"u")!=="n"&&(st.tab||"u")!=="y"&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))&&!TPD.payFor&&!TPD.delFor)render()}).catch(()=>{}).finally(()=>{tnBusy=false})}
+function tnSeen(){if(st.v==="tp"&&(st.tab||"u")==="u"&&TPD.u){TNS.u=Date.now();lsS("hs-tns",TNS)}}
+let tnT=0,verT=0;
+function liveTick(force){if(document.visibilityState!=="visible")return;const n=Date.now();
+ if(force||n-verT>3e5){verT=n;verCheck()}
+ if(force||n-tnT>6e4){tnT=n;tnLoad()}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(st.v!=="tp")tnSeen();liveTick(true)}else tnSeen()});
+window.addEventListener("pageshow",()=>liveTick(true));
+setInterval(()=>liveTick(false),2e4);
+setTimeout(()=>liveTick(true),1500);
 
 // BOARD
 const cv=$("#cv"),cx=cv.getContext("2d");let color="#16182b",strokes=[],strokesBy={},syBy={},drawing=null,sy=0,scr=null;const ptrs=new Map();
